@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Signoff — Human-in-the-loop intake &amp; workflow systems for operations teams</title>
   <meta name="description" content="Signoff turns messy inbound emails, POs, quotes, and requests into structured drafts, checks them with deterministic rules, and holds every action in a staged queue until a person signs off.">
-  <meta name="theme-color" content="#0a1118">
+  <meta name="theme-color" content="#0d1210">
   <meta property="og:title" content="Signoff — Cut the re-keying. Keep the signoff.">
   <meta property="og:description" content="Human-in-the-loop intake and workflow automation for operations, logistics, and manufacturing teams. Synthetic testing first. No blind automation.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23b9f26b'/%3E%3Cpath d='M8 16.5l5 5L24 10.5' fill='none' stroke='%230b1508' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d7e87a'/%3E%3Cpath d='M8 16.5l5 5L24 10.5' fill='none' stroke='%230b1508' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <script>
     /* Theme + JS flag are applied before first paint to avoid a flash. */
     (function () {
@@ -37,25 +37,25 @@
       color-scheme: dark;
 
       /* Core palette (dark slate default) */
-      --bg-primary: #0a1118;
-      --bg-inset: #0b141d;
-      --bg-surface: #101a24;
-      --bg-surface-2: #142230;
-      --bg-elevated: #162635;
-      --panel: #0d1721;
-      --panel-2: #12202d;
-      --panel-border: #223343;
-      --text-primary: #f3f0e8;
-      --text-secondary: #b3bfcb;
-      --text-muted: #8493a3;
-      --border: #223343;
-      --border-strong: #344b60;
-      --accent: #b9f26b;
-      --accent-fill: #b9f26b;
-      --accent-fill-hover: #ccff88;
-      --accent-contrast: #0b1508;
-      --accent-soft: rgba(185, 242, 107, 0.10);
-      --accent-line: rgba(185, 242, 107, 0.36);
+      --bg-primary: #0d1210;
+      --bg-inset: #101614;
+      --bg-surface: #141b19;
+      --bg-surface-2: #192321;
+      --bg-elevated: #1b2624;
+      --panel: #111816;
+      --panel-2: #16201e;
+      --panel-border: #273432;
+      --text-primary: #f2eee6;
+      --text-secondary: #b8c2bc;
+      --text-muted: #8a9690;
+      --border: #273432;
+      --border-strong: #3a4b47;
+      --accent: #d7e87a;
+      --accent-fill: #d7e87a;
+      --accent-fill-hover: #e6f29a;
+      --accent-contrast: #0d1408;
+      --accent-soft: rgba(215, 232, 122, 0.10);
+      --accent-line: rgba(215, 232, 122, 0.34);
       --warning: #f5b84b;
       --warning-soft: rgba(245, 184, 75, 0.12);
       --danger: #ff847a;
@@ -67,9 +67,9 @@
       --focus-ring: #d2ff96;
 
       /* Structure & effects */
-      --header-bg: rgba(10, 17, 24, 0.84);
-      --grid-line: rgba(170, 200, 230, 0.055);
-      --panel-glow: rgba(185, 242, 107, 0.11);
+      --header-bg: rgba(13, 18, 16, 0.86);
+      --grid-line: rgba(200, 220, 210, 0.05);
+      --panel-glow: rgba(215, 232, 122, 0.10);
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
       --shadow-md: 0 18px 48px rgba(0, 0, 0, 0.32);
       --shadow-lg: 0 32px 90px rgba(0, 0, 0, 0.46);
@@ -189,6 +189,18 @@
       text-rendering: optimizeLegibility;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/feTurbulence%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+    body > * { position: relative; z-index: 1; }
+    @media (prefers-color-scheme: light) { /* no-op: theme is explicit */ }
     body.menu-open { overflow: hidden; }
     img, svg { display: block; max-width: 100%; }
     a { color: inherit; text-decoration: none; }
@@ -272,8 +284,29 @@
     .lead-mono { font-family: var(--font-mono); font-size: 0.88em; color: var(--text-primary); background: var(--bg-surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
 
     /* Reveal on scroll — only active once JS confirms IntersectionObserver support. */
-    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.65s cubic-bezier(.2,.65,.25,1), transform 0.65s cubic-bezier(.2,.65,.25,1); transition-delay: var(--delay, 0ms); }
+    .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.7s cubic-bezier(.16,.84,.24,1), transform 0.65s cubic-bezier(.2,.65,.25,1); transition-delay: var(--delay, 0ms); }
     .js .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* Hero load orchestration */
+    @keyframes riseIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slipIn { from { opacity: 0; transform: translateY(22px) rotate(3deg); } to { opacity: 1; transform: translateY(0) rotate(1.4deg); } }
+    .hero .eyebrow-pill { animation: riseIn 0.7s cubic-bezier(.16,.84,.24,1) both; animation-delay: 0.05s; }
+    .hero .hero-kicker { animation: riseIn 0.7s cubic-bezier(.16,.84,.24,1) both; animation-delay: 0.12s; }
+    .hero h1 .line:nth-child(1) { animation: riseIn 0.8s cubic-bezier(.16,.84,.24,1) both; animation-delay: 0.18s; }
+    .hero h1 .line:nth-child(2) { animation: riseIn 0.8s cubic-bezier(.16,.84,.24,1) both; animation-delay: 0.26s; }
+    .hero h1 .line-rule { animation: riseIn 0.8s cubic-bezier(.16,.84,.24,1) both; animation-delay: 0.34s; transform-origin: left center; }
+    .hero h1 .line:nth-child(4) { animation: riseIn 0.8s cubic-bezier(.16,.84,.24,1) both; animation-delay: 0.38s; }
+    .hero .hero-lede { animation: riseIn 0.8s cubic-bezier(.16,.84,.24,1) both; animation-delay: 0.48s; }
+    .hero .hero-actions { animation: riseIn 0.8s cubic-bezier(.16,.84,.24,1) both; animation-delay: 0.58s; }
+    .hero .hero-micro { animation: riseIn 0.8s cubic-bezier(.16,.84,.24,1) both; animation-delay: 0.66s; }
+    .hero .approval-slip { animation: slipIn 1s cubic-bezier(.16,.84,.24,1) both; animation-delay: 0.42s; }
+    .hero .float-chip--top { animation: riseIn 0.8s cubic-bezier(.16,.84,.24,1) both; animation-delay: 0.82s; }
+    .hero .float-chip--bottom { animation: riseIn 0.8s cubic-bezier(.16,.84,.24,1) both; animation-delay: 0.92s; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero .eyebrow-pill, .hero .hero-kicker, .hero h1 .line, .hero h1 .line-rule,
+      .hero .hero-lede, .hero .hero-actions, .hero .hero-micro, .hero .approval-slip,
+      .hero .float-chip--top, .hero .float-chip--bottom { animation: none !important; }
+    }
 
     /* ============================================================
        3. BUTTONS & PILLS
@@ -450,7 +483,7 @@
       mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 62%, transparent 100%);
     }
     .hero > .container { position: relative; z-index: 1; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: center; gap: 58px; padding-bottom: 62px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: end; gap: 34px; padding-bottom: 58px; min-height: min(68vh, 720px); }
     .eyebrow-pill {
       display: inline-flex;
       align-items: center;
@@ -475,21 +508,42 @@
       box-shadow: 0 0 0 4px var(--accent-soft);
     }
     .hero h1 {
-      margin: 0 0 24px;
+      margin: 0 0 28px;
       font-family: var(--font-display);
-      font-size: clamp(2.9rem, 6.1vw, 5.35rem);
-      font-weight: 760;
-      letter-spacing: -0.058em;
-      line-height: 0.98;
+      font-size: clamp(3.4rem, 7.4vw, 6.8rem);
+      font-weight: 780;
+      letter-spacing: -0.062em;
+      line-height: 0.92;
       text-wrap: balance;
+      max-width: 10.5ch;
+    }
+    .hero h1 .line { display: block; }
+    .hero h1 .line-rule {
+      display: block;
+      width: min(100%, 5.8ch);
+      height: 0.075em;
+      margin: 0.18em 0 0.2em;
+      background: linear-gradient(90deg, var(--accent-fill) 0%, rgba(215, 232, 122, 0.18) 72%, transparent 100%);
+      border-radius: 99px;
     }
     .hero h1 em { display: inline-block; padding-right: 0.06em; }
+    .hero-kicker {
+      margin: 0 0 20px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
     .hero-lede {
-      max-width: 37rem;
+      max-width: 34rem;
       margin: 0;
       color: var(--text-secondary);
-      font-size: clamp(1.02rem, 1.4vw, 1.14rem);
-      line-height: 1.7;
+      font-size: 1.02rem;
+      line-height: 1.78;
+      padding-left: 18px;
+      border-left: 1px solid var(--accent-line);
     }
     .hero-lede strong { color: var(--text-primary); font-weight: 620; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
@@ -644,7 +698,7 @@
     .float-chip--bottom { bottom: -2px; left: -12px; transform: rotate(-2deg); }
     .float-chip--bottom .icon { color: var(--success); }
 
-    /* Founder pillars strip */
+    /* Founder pillars strip ? ruled index, not icon-card grid */
     .pillars {
       position: relative;
       z-index: 1;
@@ -652,20 +706,39 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       margin: 0;
       padding: 0;
-      overflow: hidden;
       list-style: none;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: var(--bg-surface);
-      box-shadow: var(--shadow-sm);
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border);
     }
-    .pillar { display: flex; align-items: flex-start; gap: 13px; padding: 21px 21px; border-right: 1px solid var(--border); }
-    .pillar:last-child { border-right: 0; }
-    .pillar-icon { display: grid; place-items: center; width: 35px; height: 35px; flex: none; border: 1px solid var(--accent-line); border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
-    .pillar-icon .icon { width: 17px; height: 17px; }
-    .pillar strong { display: block; margin-bottom: 3px; color: var(--text-primary); font-size: 0.9rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.35; }
-    .pillar > div > span { display: block; color: var(--text-secondary); font-size: 0.79rem; line-height: 1.5; }
-    .pillar .lead-mono { font-size: 0.9em; padding: 0 4px; }
+    .pillar {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: start;
+      gap: 0 14px;
+      padding: 22px 24px 20px 0;
+      margin-right: 24px;
+      border-right: 1px solid var(--border);
+    }
+    .pillar:last-child { border-right: 0; margin-right: 0; padding-right: 0; padding-left: 24px; }
+    .pillar:not(:first-child):not(:last-child) { padding-left: 24px; }
+    .pillar:nth-child(3) { padding-left: 24px; }
+    .pillar-mark {
+      grid-row: span 2;
+      display: inline-flex;
+      align-items: flex-start;
+      padding-top: 2px;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.4;
+      user-select: none;
+    }
+    .pillar-mark::before { content: "0"; }
+    .pillar strong { display: block; margin-bottom: 5px; color: var(--text-primary); font-size: 0.9rem; font-weight: 660; letter-spacing: -0.01em; line-height: 1.35; }
+    .pillar > div > span { display: block; color: var(--text-secondary); font-size: 0.8rem; line-height: 1.6; max-width: 28ch; }
+    .pillar .lead-mono { font-size: 0.88em; padding: 0 4px; }
     /* ============================================================
        6. HOW IT WORKS
        ============================================================ */
@@ -1264,8 +1337,10 @@
       .case-row { grid-template-columns: 64px minmax(0, 1fr); }
     }
     @media (max-width: 560px) {
-      .hero { padding: 38px 0 24px; }
-      .hero h1 { font-size: clamp(2.65rem, 13.2vw, 3.7rem); }
+      .hero { padding: 42px 0 24px; }
+      .hero::after { font-size: 7.2rem; bottom: auto; top: 54px; right: -8px; opacity: 0.7; }
+      .hero-grid { min-height: 0; gap: 22px; padding-bottom: 34px; }
+      .hero h1 { font-size: clamp(3rem, 14.5vw, 4.2rem); max-width: 100%; margin-bottom: 22px; }
       .hero-actions { flex-direction: column; align-items: stretch; }
       .hero-actions .btn { width: 100%; }
       .hero-art { min-height: 0; padding: 14px 4px 24px; }
@@ -1420,7 +1495,13 @@
               <span class="pulse" aria-hidden="true"></span>
               Founder <span aria-hidden="true">•</span> Human-in-the-Loop Intake &amp; Workflow Systems
             </p>
-            <h1 id="hero-title">Cut the re-keying.<br>Keep the <em>signoff.</em></h1>
+            <p class="hero-kicker">Inbound orders / requests / exceptions</p>
+            <h1 id="hero-title">
+              <span class="line">Cut the</span>
+              <span class="line">re-keying.</span>
+              <span class="line-rule" aria-hidden="true"></span>
+              <span class="line">Keep the <em>signoff.</em></span>
+            </h1>
             <p class="hero-lede">
               Signoff saves operations teams hours of repetitive data entry and exception chasing on inbound emails, POs, quotes, schedules, and invoices. It extracts what’s there, flags what isn’t, runs <strong>deterministic rule checks</strong>, and holds every next step in a staged queue until a person approves it.
             </p>
@@ -1491,19 +1572,19 @@
 
         <ul class="pillars reveal" aria-label="How Signoff works at a glance">
           <li class="pillar">
-            <span class="pillar-icon" aria-hidden="true"><svg class="icon"><use href="#i-user"></use></svg></span>
+            <span class="pillar-mark" aria-hidden="true">1</span>
             <div><strong>Human signoff required</strong><span>No external action leaves <span class="lead-mono">draft_staging</span> without a person.</span></div>
           </li>
           <li class="pillar">
-            <span class="pillar-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span>
+            <span class="pillar-mark" aria-hidden="true">2</span>
             <div><strong>Deterministic rule checks</strong><span>Dates, fields, totals, typos, and duplicates checked by code.</span></div>
           </li>
           <li class="pillar">
-            <span class="pillar-icon" aria-hidden="true"><svg class="icon"><use href="#i-lock"></use></svg></span>
+            <span class="pillar-mark" aria-hidden="true">3</span>
             <div><strong>Staged by default</strong><span>Drafts and proposed actions wait in a review queue, not an outbox.</span></div>
           </li>
           <li class="pillar">
-            <span class="pillar-icon" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span>
+            <span class="pillar-mark" aria-hidden="true">4</span>
             <div><strong>Safe synthetic testing first</strong><span>Prove the workflow on fake or anonymized examples before live systems.</span></div>
           </li>
         </ul>
@@ -2073,7 +2154,7 @@
          Theme toggle: dark (default) → light → high contrast
          ------------------------------------------------------------ */
       var THEMES = {
-        dark: { label: 'Dark', full: 'dark', icon: 'i-moon', color: '#0a1118' },
+        dark: { label: 'Dark', full: 'dark', icon: 'i-moon', color: '#0d1210' },
         light: { label: 'Light', full: 'light', icon: 'i-sun', color: '#f4f1e9' },
         contrast: { label: 'Contrast', full: 'high contrast', icon: 'i-contrast', color: '#000000' }
       };
