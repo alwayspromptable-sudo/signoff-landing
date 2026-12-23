@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Signoff — Human-in-the-loop intake &amp; workflow systems for operations teams</title>
-  <meta name="description" content="Signoff turns messy inbound emails, POs, quotes, and requests into structured drafts, checks them with deterministic rules, and holds every action in a staged queue until a person signs off.">
+  <meta name="description" content="Signoff turns messy inbound emails, POs, quotes, and requests into structured drafts, checks them against your rules, and holds every action for human approval before anything is sent.">
   <meta name="theme-color" content="#0d1210">
   <meta property="og:title" content="Signoff — Cut the re-keying. Keep the signoff.">
-  <meta property="og:description" content="Human-in-the-loop intake and workflow automation for operations, logistics, and manufacturing teams. Synthetic testing first. No blind automation.">
+  <meta property="og:description" content="Human-reviewed intake automation for operations, logistics, and manufacturing teams. Nothing goes out without approval.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d7e87a'/%3E%3Cpath d='M8 16.5l5 5L24 10.5' fill='none' stroke='%230b1508' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <script>
@@ -1478,9 +1478,10 @@
     <a href="#faq">FAQ <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
     <div class="mobile-nav-actions">
       <a class="btn btn--primary btn--block" href="#contact">Book a discovery conversation</a>
+      <a class="btn btn--secondary btn--block" href="tel:+13178839690">Call / text (317) 883-9690</a>
       <a class="btn btn--secondary btn--block" href="mailto:hello@example.com">Email Signoff</a>
     </div>
-    <p class="mobile-nav-note">Founder-led. Human signoff stays in the loop.</p>
+    <p class="mobile-nav-note">Human-reviewed. Practical. Built for operations.</p>
   </nav>
 
   <main id="main">
@@ -1514,7 +1515,7 @@
             </div>
             <p class="hero-micro">
               <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
-              No live data needed to start. Synthetic or anonymized examples are welcome.
+              Start safely with sample or anonymized data. No live access required.
             </p>
           </div>
 
@@ -1523,7 +1524,7 @@
             <div class="approval-slip" aria-hidden="true">
               <div class="slip-head">
                 <span class="slip-kicker">Staged action</span>
-                <span class="staged-badge"><svg class="icon"><use href="#i-lock"></use></svg> draft_staging</span>
+                <span class="staged-badge"><svg class="icon"><use href="#i-lock"></use></svg> Held for review</span>
               </div>
               <div class="slip-title-row">
                 <div>
@@ -1547,7 +1548,7 @@
                 </li>
                 <li>
                   <span class="slip-check-icon is-hold"><svg class="icon"><use href="#i-clock"></use></svg></span>
-                  <span class="slip-check-copy"><strong>External action</strong><span>Confirmation + order record wait here</span></span>
+                  <span class="slip-check-copy"><strong>External action</strong><span>Nothing moves until approved</span></span>
                   <span class="slip-check-state is-hold">HELD</span>
                 </li>
               </ul>
@@ -1573,11 +1574,11 @@
         <ul class="pillars reveal" aria-label="How Signoff works at a glance">
           <li class="pillar">
             <span class="pillar-mark" aria-hidden="true">1</span>
-            <div><strong>Human signoff required</strong><span>No external action leaves <span class="lead-mono">draft_staging</span> without a person.</span></div>
+            <div><strong>Human approval required</strong><span>Nothing is sent or updated without a person?s signoff.</span></div>
           </li>
           <li class="pillar">
             <span class="pillar-mark" aria-hidden="true">2</span>
-            <div><strong>Deterministic rule checks</strong><span>Dates, fields, totals, typos, and duplicates checked by code.</span></div>
+            <div><strong>Built-in rule checks</strong><span>Missing fields, date issues, totals, and duplicates are flagged automatically.</span></div>
           </li>
           <li class="pillar">
             <span class="pillar-mark" aria-hidden="true">3</span>
@@ -1585,7 +1586,7 @@
           </li>
           <li class="pillar">
             <span class="pillar-mark" aria-hidden="true">4</span>
-            <div><strong>Safe synthetic testing first</strong><span>Prove the workflow on fake or anonymized examples before live systems.</span></div>
+            <div><strong>Safe to start</strong><span>Test on sample or anonymized examples before touching live workflows.</span></div>
           </li>
         </ul>
       </div>
@@ -1598,7 +1599,7 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">01 — How it works</p>
-          <h2 id="how-title">Three steps. A person <em>at the gate.</em></h2>
+          <h2 id="how-title">Automated prep. <em>Human control.</em></h2>
           <p class="section-lede">
             Signoff is not an “agent” loose in your inbox. It’s a bounded pipeline: extract carefully, check explicitly, then stop and wait for a human decision.
           </p>
@@ -1613,7 +1614,7 @@
             <h3>Extract &amp; Draft</h3>
             <p>Reads unstructured inbound emails, POs, and requests into structured fields and reply drafts—explicitly marking missing or ambiguous values instead of guessing.</p>
             <ul class="step-list">
-              <li>Works from <strong>emails, pasted text, PDFs, or sample exports</strong>.</li>
+              <li>Works from <strong>emails, text, PDFs, or sample exports</strong>.</li>
               <li>Returns typed fields plus a reply draft for a person to review.</li>
               <li>Leaves gaps visible as <span class="lead-mono">needs_review</span>; never fills them with “probably.”</li>
             </ul>
@@ -1628,13 +1629,13 @@
               <span class="step-num">STEP 02</span>
               <span class="step-tag">Check</span>
             </div>
-            <h3>Deterministic Checks</h3>
+            <h3>Rule Checks</h3>
             <p>Evaluates explicit rules instead of relying on blind AI trust. Every result is explainable—and tied to a reason a reviewer can inspect.</p>
             <ul class="step-list">
-              <li>Dates in the past, missing weights or quantities, and conflicting part numbers.</li>
-              <li>OCR and typo confusions such as <strong>0/O, 1/l, 8/B</strong>, and comma decimals.</li>
+              <li>Catches missing fields, conflicting dates, and mismatched details.</li>
+              <li>Flags common typos and formatting issues.</li>
               <li><strong>Idempotent handling</strong>: duplicate message IDs or content fingerprints don’t get processed twice.</li>
-              <li>Each check returns <strong>pass, warning, or blocking</strong> with an audit entry.</li>
+              <li>Shows clear pass, warning, or blocking results.</li>
             </ul>
             <div class="step-snippet" aria-label="Example: the PO line part conflicts with the email body part and returns a blocking result.">
               <div class="snippet-row"><span class="snippet-key">po_line.part</span><span class="snippet-arrow">→</span><span class="snippet-danger">BR-6205-2RS</span></div>
@@ -1648,12 +1649,12 @@
               <span class="step-num">STEP 03</span>
               <span class="step-tag">Approve</span>
             </div>
-            <h3>Human Signoff First</h3>
-            <p>Proposed actions and drafts wait in <span class="lead-mono">draft_staging</span>—a staged queue where an operator reviews before anything external happens.</p>
+            <h3>Human Signoff</h3>
+            <p>Proposed actions and drafts wait in <span class="lead-mono">Held for review</span>—a staged queue where an operator reviews before anything external happens.</p>
             <ul class="step-list">
               <li>See the <strong>source, extracted fields, rule findings, and draft reply side by side</strong>.</li>
-              <li>Edit the draft or review note, then <strong>Sign off</strong> to release only the approved action.</li>
-              <li><strong>Hold</strong> records why and performs no external action. Every decision is logged.</li>
+              <li>Edit, then <strong>sign off</strong> to release only the approved action.</li>
+              <li><strong>Hold</strong> stops the action and keeps a clear record of the decision.</li>
             </ul>
             <div class="gate-snippet" aria-label="Example gate status: awaiting signoff, external action held.">
               <div class="gate-row"><span class="gate-key"><span class="live-dot"></span>status</span><span class="gate-val">awaiting_signoff</span></div>
@@ -1666,27 +1667,27 @@
         <div class="boundary reveal" aria-label="What Signoff handles today versus what is scoped per team">
           <div class="boundary-col">
             <p class="boundary-kicker boundary-kicker--now"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Reliable today</p>
-            <h3>What the system does without pretending otherwise</h3>
+            <h3>What Signoff handles today</h3>
             <ul class="boundary-list boundary-list--now">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Structured extraction from emails, text, and sample documents into typed fields</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Deterministic rule checks and duplicate detection with explicit pass, warning, or blocking results</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Idempotent handling, reply-draft preparation, and an audit trail of before/after values</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Staged review in <span class="lead-mono">draft_staging</span> where a named human signs off or holds</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Structured extraction from emails, text, and sample documents</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Rule checks and duplicate detection with clear results</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Reply-draft preparation and a clear decision record</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Staged review where a person approves or holds every action</span></li>
             </ul>
           </div>
           <div class="boundary-col">
             <p class="boundary-kicker boundary-kicker--later"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg> Scoped per team</p>
             <h3>What takes deliberate integration work—never switched on by default</h3>
             <ul class="boundary-list boundary-list--later">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg><span>Live ERP, CRM, order-management, or helpdesk connections</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg><span>Sending email or writing to production systems on your behalf</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg><span>Your item master, pricing tables, customer rules, and approval hierarchy</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg><span>Production deployment, access controls, and phased rollout</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg><span>Live ERP, CRM, or order-management connections</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg><span>Automatic sending or live system updates</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg><span>Customer-specific rules and approvals</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg><span>Rollout and access setup</span></li>
             </ul>
           </div>
           <p class="boundary-foot">
             <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
-            <span><strong>No fantasy integrations.</strong> The right-hand column is mapped, tested on synthetic data, and connected only when the workflow earns it—with <span class="lead-mono">draft_staging</span> and human signoff kept intact.</span>
+            <span><strong>No fantasy integrations.</strong> The right-hand column is mapped, tested on synthetic data, and connected only when the workflow earns it—with <span class="lead-mono">Held for review</span> and human signoff kept intact.</span>
           </p>
         </div>
       </div>
@@ -1698,9 +1699,9 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">02 — Interactive sample</p>
-          <h2 id="queue-title">Look inside a <em>staged approval.</em></h2>
+          <h2 id="queue-title">See it <em>in action.</em></h2>
           <p class="section-lede">
-            Pick a synthetic scenario. Inspect the extracted fields and deterministic rule results, then sign off, hold, or resolve a blocker yourself. Nothing here touches a real inbox, ERP, or customer.
+            Try a sample scenario. Review the extracted details, see the flagged issues, then approve or hold. Sample data only.
           </p>
         </div>
 
@@ -1739,7 +1740,7 @@
                 <span class="queue-crumb" id="queue-crumb">/ Inbound intake / Sample A</span>
               </div>
               <div class="queue-top-meta">
-                <span class="badge badge--accent"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>draft_staging</span>
+                <span class="badge badge--accent"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>Held for review</span>
                 <span class="badge" id="queue-code-badge">SAMPLE A</span>
                 <span class="badge badge--warning" id="queue-state-badge">
                   <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span id="queue-state-text">Awaiting review</span>
@@ -1774,7 +1775,7 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">03 — Where teams save time most</p>
-          <h2 id="workflows-title">Where the hours <em>come back.</em></h2>
+          <h2 id="workflows-title">Built for the work that <em>slows teams down.</em></h2>
           <p class="section-lede">
             The work is rarely one big bottleneck. It’s the same fifteen-minute copy-paste and exception chase, repeated all day by capable people. These are the four places Signoff usually earns its keep first.
           </p>
@@ -1787,7 +1788,7 @@
               <span class="use-kicker">Inbound · Email &amp; PO intake</span>
             </div>
             <h3>Email &amp; PO Intake</h3>
-            <p>Stop reading order emails and re-typing line items, quantities, dates, and addresses into another system. Signoff turns the message into structured fields and a clean draft first.</p>
+            <p>Turn order emails into structured fields and a clean draft, without the manual re-keying.</p>
             <div class="case-compare">
               <div class="case-row">
                 <span class="case-tag">Today</span>
@@ -1806,7 +1807,7 @@
               <span class="use-kicker">Exceptions · Dates &amp; specs</span>
             </div>
             <h3>Exception &amp; Date Triage</h3>
-            <p>Catch conflicting dates, missing weights, ambiguous phrasing, and mismatched part numbers <em>before</em> they turn into a missed delivery or a credit memo.</p>
+            <p>Catch missing or conflicting details before they become costly mistakes.</p>
             <div class="case-compare">
               <div class="case-row">
                 <span class="case-tag">Today</span>
@@ -1873,23 +1874,23 @@
         <div class="discovery-grid">
           <div class="discovery-copy reveal">
             <p class="eyebrow">04 — Discovery &amp; rollout</p>
-            <h2 id="discovery-title">A low-risk way to find out <em>if this fits.</em></h2>
+            <h2 id="discovery-title">Simple, low-risk <em>rollout.</em></h2>
             <p class="section-lede">
               I’m a solo founder building Signoff with operators, not a sales team with a script. The first conversation is about your workflow—where the re-keying hurts, what breaks, and who has to approve. If Signoff isn’t a fit, I’ll say so plainly.
             </p>
 
             <figure class="founder-note">
               <blockquote>“The goal isn’t to remove people from the process. It’s to move their attention from typing and chasing to deciding and approving.”</blockquote>
-              <figcaption>Founder, Signoff</figcaption>
+              <figcaption>Signoff</figcaption>
             </figure>
 
             <div class="fit-box">
-              <h3>A good first project looks like this</h3>
+              <h3>A good fit</h3>
               <ul class="fit-list">
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>One repetitive inbound queue: orders, quotes, schedule changes, or invoice questions.</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>A repetitive inbound queue (orders, quotes, schedule changes, or invoices).</span></li>
                 <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Requests that take roughly 5–20 minutes of manual handling each, with avoidable re-entry.</span></li>
                 <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>A clear definition of “done” and a named person who owns the signoff.</span></li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Five to ten synthetic, redacted, or anonymized examples we can use to test safely.</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>A few sample or anonymized examples to test safely.</span></li>
               </ul>
               <p class="fit-anti"><strong>Probably not a fit</strong> if you want fully autonomous sending, day-one ERP write access, or a “set it and forget it” black box. That’s not what this is built to be.</p>
             </div>
@@ -1900,7 +1901,7 @@
               <div class="rollout-num" aria-hidden="true">01</div>
               <article class="rollout-card">
                 <div class="rollout-meta"><span>Listen first</span><span class="pill pill--neutral">30 minutes · no deck</span></div>
-                <h3>Walk the workflow as it is today</h3>
+                <h3>Review the workflow</h3>
                 <p>Show me where requests land, who retypes what, where exceptions get noticed, and what “approved” means on your team. Bring a real bottleneck—or just describe it. No preparation required, and no commitment to build anything.</p>
               </article>
             </div>
@@ -1909,16 +1910,16 @@
               <div class="rollout-num" aria-hidden="true">02</div>
               <article class="rollout-card">
                 <div class="rollout-meta"><span>Start small</span><span class="pill pill--neutral">Synthetic or anonymized data</span></div>
-                <h3>Test one path on safe examples</h3>
-                <p>Pick one high-friction workflow. We define the fields, rules, warnings, and blocking conditions together, then run <strong>synthetic or anonymized examples</strong> through it. You see actual extracted fields, rule findings, and drafts before any live inbox or customer data is involved.</p>
+                <h3>Test safely</h3>
+                <p>We run one workflow on sample or anonymized examples so you can see the results before using live data.</p>
               </article>
             </div>
 
             <div class="rollout-step">
               <div class="rollout-num" aria-hidden="true">03</div>
               <article class="rollout-card">
-                <div class="rollout-meta"><span>Connect deliberately</span><span class="pill pill--accent">draft_staging stays on</span></div>
-                <h3>Earn the integration, one system at a time</h3>
+                <div class="rollout-meta"><span>Connect deliberately</span><span class="pill pill--accent">review queue stays on</span></div>
+                <h3>Connect when ready</h3>
                 <p>Only after the workflow is understood and trusted do we scope connections to email, ERP, CRM, or document tools. That’s explicit integration work—auth, field mapping, failure handling, rollback—<strong>never switched on by default</strong>. Throughout rollout, actions stay staged and a person signs off.</p>
               </article>
             </div>
@@ -1934,7 +1935,7 @@
         <div class="faq-grid">
           <div class="faq-aside reveal">
             <p class="eyebrow">05 — Straight answers</p>
-            <h2 id="faq-title">The questions ops leaders <em>actually ask.</em></h2>
+            <h2 id="faq-title">Common <em>questions.</em></h2>
             <p class="section-lede">No “it depends” if a plain answer will do. Here’s how Signoff handles judgment, integrations, messy inputs, and first steps.</p>
             <div class="faq-aside-card">
               <p><strong>Still unsure whether your workflow fits?</strong> Send two or three sentences about the queue that’s costing you time. I’ll reply with honest questions—or a straight “not a fit.”</p>
@@ -1946,15 +1947,15 @@
             <article class="faq-item is-open">
               <h3>
                 <button class="faq-question" id="faq-q1" type="button" aria-expanded="true" aria-controls="faq-a1">
-                  <span>Does this replace human judgment or automate things blindly?</span>
+                  <span>Does this automate things without human approval?</span>
                   <span class="faq-toggle-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"></use></svg></span>
                 </button>
               </h3>
               <div class="faq-panel" id="faq-a1" role="region" aria-labelledby="faq-q1" aria-hidden="false">
                 <div class="faq-panel-inner">
                   <div class="faq-answer">
-                    <p><strong>No. Signoff is built around human-in-the-loop approval.</strong> The system extracts fields, runs explicit checks, and prepares drafts. It does not guess missing values, send external messages on its own, or write to live systems without a person deciding to release that action.</p>
-                    <p>Proposed actions sit in <span class="lead-mono">draft_staging</span> until a named reviewer signs off. A <strong>Hold</strong> always means no external action happens, and the reason is recorded. The aim is to remove typing and chasing—not accountability.</p>
+                    <p><strong>No.</strong> Signoff prepares drafts and flags issues, but a person reviews and approves every action before anything is sent or updated.</p>
+                    <p>Proposed actions sit in <span class="lead-mono">Held for review</span> until a named reviewer signs off. A <strong>Hold</strong> always means no external action happens, and the reason is recorded. The aim is to remove typing and chasing—not accountability.</p>
                   </div>
                 </div>
               </div>
@@ -1963,7 +1964,7 @@
             <article class="faq-item">
               <h3>
                 <button class="faq-question" id="faq-q2" type="button" aria-expanded="false" aria-controls="faq-a2">
-                  <span>Are live ERP or CRM integrations included out of the box?</span>
+                  <span>Do you connect to our ERP or CRM right away?</span>
                   <span class="faq-toggle-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"></use></svg></span>
                 </button>
               </h3>
@@ -1988,7 +1989,7 @@
                 <div class="faq-panel-inner">
                   <div class="faq-answer">
                     <p><strong>Explicitly—never silently.</strong> Missing values are left blank and marked <span class="lead-mono">needs_review</span>. Vague timing like “ASAP” or “end of next week” may be normalized into a candidate date for convenience, but it is flagged so a person confirms it. Shipping weights, quantities, and prices are not invented.</p>
-                    <p>Deterministic rules catch OCR and typo confusions such as <strong>0/O, 1/l, 8/B</strong>, and comma decimals. Conflicting dates or mismatched parts raise <strong>blocking</strong> issues that prevent signoff until corrected. Duplicate message IDs or content fingerprints are flagged or ignored so the same instruction isn’t processed twice.</p>
+                    <p>Deterministic rules catch Flags common typos and formatting issues. Conflicting dates or mismatched parts raise <strong>blocking</strong> issues that prevent signoff until corrected. Duplicate message IDs or content fingerprints are flagged or ignored so the same instruction isn’t processed twice.</p>
                   </div>
                 </div>
               </div>
@@ -1997,15 +1998,15 @@
             <article class="faq-item">
               <h3>
                 <button class="faq-question" id="faq-q4" type="button" aria-expanded="false" aria-controls="faq-a4">
-                  <span>How do we start without risking live operations or sensitive data?</span>
+                  <span>How do we start safely?</span>
                   <span class="faq-toggle-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"></use></svg></span>
                 </button>
               </h3>
               <div class="faq-panel" id="faq-a4" role="region" aria-labelledby="faq-q4" aria-hidden="true" inert>
                 <div class="faq-panel-inner">
                   <div class="faq-answer">
-                    <p><strong>Start with synthetic or anonymized examples.</strong> Pick one workflow and five to ten sample inputs with real customer names, email addresses, prices, and order numbers removed or replaced. We test outside your live systems and review every field, rule, and draft with you.</p>
-                    <p>Nothing is connected to your inbox, ERP, or CRM until you decide the workflow is worth a controlled pilot. You keep the off-switch at every stage, and every proposed action still waits for human signoff.</p>
+                    <p><strong>Start with sample or anonymized examples.</strong> We test outside your live systems and only move forward when you?re comfortable.</p>
+                    <p>No live connections are required to begin, and human approval remains in place.</p>
                   </div>
                 </div>
               </div>
@@ -2014,7 +2015,7 @@
             <article class="faq-item">
               <h3>
                 <button class="faq-question" id="faq-q5" type="button" aria-expanded="false" aria-controls="faq-a5">
-                  <span>What happens in a first discovery call?</span>
+                  <span>What happens first?</span>
                   <span class="faq-toggle-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"></use></svg></span>
                 </button>
               </h3>
@@ -2045,7 +2046,11 @@
               Tell me what lands in your inbox, what your team re-types by hand, and where exceptions slip through. I’ll reply with honest questions and a practical next step—or tell you plainly if Signoff isn’t the right fit yet.
             </p>
             <div class="contact-actions">
-              <a class="btn btn--primary btn--lg" href="mailto:hello@example.com?subject=Discovery%20conversation%20about%20a%20workflow%20bottleneck">
+              <a class="btn btn--primary btn--lg" href="tel:+13178839690">
+                <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+                Call / text for a demo
+              </a>
+              <a class="btn btn--secondary btn--lg" href="mailto:hello@example.com?subject=Discovery%20conversation%20about%20a%20workflow%20bottleneck">
                 <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
                 Email Signoff
               </a>
@@ -2056,7 +2061,7 @@
             </div>
             <p class="contact-micro">
               <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
-              No sales sequence, no obligation. Bring a bottleneck, not a spec.
+              No pressure. Just a practical conversation.
             </p>
             <p class="sr-only" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
           </div>
@@ -2069,6 +2074,14 @@
                 <a class="contact-detail-value" href="mailto:hello@example.com">hello@example.com</a>
               </span>
             </div>
+            <div class="contact-detail">
+              <span class="contact-detail-icon" aria-hidden="true"><svg class="icon"><use href="#i-send"></use></svg></span>
+              <span class="contact-detail-copy">
+                <span class="contact-detail-label">Call / text for a demo</span>
+                <a class="contact-detail-value" href="tel:+13178839690">(317) 883-9690</a>
+              </span>
+            </div>
+
             <div class="contact-detail">
               <span class="contact-detail-icon" aria-hidden="true"><svg class="icon"><use href="#i-link"></use></svg></span>
               <span class="contact-detail-copy">
@@ -2113,7 +2126,7 @@
             </span>
             <span class="brand-word">Signoff<span class="brand-dot">.</span></span>
           </a>
-          <p>Human-in-the-loop intake and workflow systems for operations, logistics, and manufacturing teams. Built carefully by a solo founder.</p>
+          <p>Human-reviewed intake automation for operations, logistics, and manufacturing teams.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <a href="#how-it-works">How It Works</a>
@@ -2409,20 +2422,20 @@
           draft: 'Hi Dana,\n\nThanks for PO NS-20481. We’ve staged 40 × BR-6204-2RS sealed bearings at $18.50 each ($740.00), shipping standard ground to Dock 3, 4200 Foundry Row, Columbus, OH 43228, with delivery requested by 24 Mar 2026.\n\nWe’ll confirm dispatch once the order is released.\n\nBest,\n[Your team]',
           ackLabel: '',
           approveLabel: 'Sign off & release confirmation',
-          approveHint: 'Signing off queues the confirmation for release (simulated) and records your decision in the audit trail.',
+          approveHint: 'Signing off queues the confirmation for release (simulated) and records the decision.',
           approved: {
             title: 'Signed off & released',
-            detail: 'Before: awaiting human review, nothing released. After: the confirmation moved to the sample outbox and the decision was written to the audit trail.'
+            detail: 'Before: awaiting human review, nothing released. After: the confirmation moved to the sample outbox and the decision was recorded.'
           },
           held: {
             title: 'Held — nothing was released',
-            detail: 'The confirmation stays in draft_staging and no external action occurs. Resume review whenever you are ready.'
+            detail: 'The confirmation stays in review queue and no external action occurs. Resume review whenever you are ready.'
           },
           correction: null,
           initialAudit: [
             { time: '09:12', actor: 'Signoff system', text: 'Inbound email received. Message ID and content fingerprint recorded.' },
             { time: '09:12', actor: 'Signoff system', text: '8 fields extracted; all values were explicit in the source.' },
-            { time: '09:12', actor: 'Rule engine', text: '6 deterministic checks run: 6 passed, 0 warnings, 0 blocking. Confirmation + order record staged in draft_staging.' }
+            { time: '09:12', actor: 'Rule engine', text: '6 deterministic checks run: 6 passed, 0 warnings, 0 blocking. Confirmation and order record prepared for review.' }
           ],
           message: {
             from: 'Dana Ortiz <dana.ortiz@northstar-fab.example>',
@@ -2455,7 +2468,7 @@
             { state: 'pass', title: 'Ship-to address complete', detail: 'Street, city, state, and ZIP are all present.' },
             { state: 'pass', title: 'No duplicate found', detail: 'Message fingerprint is unique across the sample queue.' }
           ],
-          systemNote: 'Draft held for four missing or ambiguous details: PO number, exact part variant, shipping weight, and a firm delivery date. No values were guessed. The reply draft asks for all four in one message.',
+          systemNote: 'Four details need review before this order can move forward: PO number, part variant, shipping weight, and a firm delivery date. The draft reply asks for all four.',
           defaultNote: 'Reply drafted to request the PO number, exact M8 variant, shipping weight per case, and a firm delivery date. Keep the order on hold until Sam confirms.',
           draft: 'Hi Sam,\n\nThanks for the request. To get this moving, could you send:\n\n1. The PO number, or confirm it will follow.\n2. The exact M8 zinc-plated fastener variant — we have two similar items.\n3. The shipping weight per case.\n4. A firm delivery date.\n\nOnce we have those details, we’ll confirm pricing, freight, and timing. The order stays on hold until then.\n\nBest,\n[Your team]',
           ackLabel: 'I reviewed the 4 warnings and understand this signoff releases only the reply draft — not the order.',
@@ -2467,13 +2480,13 @@
           },
           held: {
             title: 'Held — nothing was sent',
-            detail: 'Both the reply draft and the order record stay in draft_staging. Resume review whenever you are ready.'
+            detail: 'Both the reply draft and the order stay on hold. Resume review whenever you are ready.'
           },
           correction: null,
           initialAudit: [
             { time: '10:04', actor: 'Signoff system', text: 'Inbound email received. Ambiguous phrases recorded as ambiguous; no values were guessed.' },
             { time: '10:04', actor: 'Signoff system', text: '7 fields extracted: 3 clean, 4 flagged. Shipping weight confirmed absent from the source.' },
-            { time: '10:04', actor: 'Rule engine', text: '7 deterministic checks run: 3 passed, 4 warnings, 0 blocking. Follow-up reply staged; order record held.' }
+            { time: '10:04', actor: 'Rule engine', text: '7 deterministic checks run: 3 passed, 4 warnings, 0 blocking. Follow-up reply prepared; order kept on hold.' }
           ],
           message: {
             from: 'Sam Rivera <sam.rivera@harborline.example>',
@@ -2516,11 +2529,11 @@
           approveHint: 'Signing off releases the corrected order confirmation (simulated) and records the revised PO values alongside the originals.',
           approved: {
             title: 'Signed off after 2 corrections',
-            detail: 'Before: two blocking conflicts, nothing staged for release. After: reviewer-recorded PO values (BR-6204-2RS, 20 Mar 2026) were used for the confirmation, which moved to the sample outbox. Original values remain in the audit trail.'
+            detail: 'Before: two blocking conflicts, nothing released. After: reviewer-recorded PO values (BR-6204-2RS, 20 Mar 2026) were used for the confirmation, which moved to the sample outbox. Original values remain in the audit trail.'
           },
           held: {
             title: 'Held — nothing was released',
-            detail: 'The original and revised PO values remain in the review record. No reply or order confirmation left draft_staging. Resume review whenever you are ready.'
+            detail: 'The original and revised PO values remain in the review record. No reply or order confirmation left review queue. Resume review whenever you are ready.'
           },
           correction: {
             prompt: 'Both conflicts must be corrected before signoff. In a real workflow, the revised PO would come from the customer or your team; here you can simulate that step.',
@@ -2536,7 +2549,7 @@
           initialAudit: [
             { time: '11:26', actor: 'Signoff system', text: 'Inbound email received. PO line values compared with the email body and sample quote Q-3318.' },
             { time: '11:26', actor: 'Signoff system', text: '8 fields extracted; 2 conflicts marked blocking. No value was chosen automatically.' },
-            { time: '11:26', actor: 'Rule engine', text: '6 deterministic checks run: 4 passed, 0 warnings, 2 blocking. All actions held at draft_staging.' }
+            { time: '11:26', actor: 'Rule engine', text: '6 deterministic checks run: 4 passed, 0 warnings, 2 blocking. All actions kept on hold for review.' }
           ],
           message: {
             from: 'Priya Nair <priya.nair@crestpoint.example>',
@@ -2672,7 +2685,7 @@
           '<div class="draft-body">' +
           '<label class="sr-only" for="draft-reply">Staged draft reply (editable until signoff)</label>' +
           '<textarea class="draft-note" id="draft-reply" rows="7" spellcheck="true"' + disabledAttr + '>' + esc(state.draft) + '</textarea>' +
-          '<p class="draft-meta">' + icon('i-lock') + '<span>Edits stay in <span class="lead-mono">draft_staging</span>. Nothing sends until a human signs off.</span></p>' +
+          '<p class="draft-meta">' + icon('i-lock') + '<span>Edits stay in <span class="lead-mono">Held for review</span>. Nothing sends until a human signs off.</span></p>' +
           '</div>' +
           '</section>';
       }
@@ -2809,7 +2822,7 @@
             tone: 'warning'
           });
         } else {
-          items.push({ time: 'now', actor: 'Waiting on a person', text: 'Awaiting human signoff. Nothing has left draft_staging.', tone: 'pending' });
+          items.push({ time: 'now', actor: 'Waiting on a person', text: 'Awaiting human signoff. Nothing has been sent or changed.', tone: 'pending' });
         }
         return items.map(function (item) {
           return '<li class="audit-item' + (item.tone ? ' is-' + item.tone : '') + '">' +
