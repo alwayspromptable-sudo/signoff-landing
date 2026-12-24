@@ -514,58 +514,69 @@
     /* SCROLL STORY (the "unlock" section) */
     .story {
       position: relative;
-      background: #1F1F1D;
+      background: #1C1C1A;
       color: #F5F4F0;
       border-top: 1px solid #2A2A28;
       border-bottom: 1px solid #2A2A28;
       padding: 0;
+      /* Height is set by JS to create the scroll "wall". */
+      min-height: 100svh;
     }
     .story-sticky {
+      position: sticky;
+      top: 0;
       min-height: 100svh;
       display: flex;
       align-items: center;
-      padding: 96px 0;
-      position: relative;
+      padding: 92px 0 72px;
       overflow: clip;
+      isolation: isolate;
     }
     .story-glow {
       position: absolute;
-      width: 50vw; height: 50vw;
-      max-width: 700px; max-height: 700px;
-      right: -10vw; top: 10%;
+      width: 56vw; height: 56vw;
+      max-width: 780px; max-height: 780px;
+      right: -12vw; top: 8%;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(104, 163, 136, 0.18) 0%, rgba(104,163,136,0.0) 68%);
+      background: radial-gradient(circle, rgba(104, 163, 136, 0.22) 0%, rgba(104,163,136,0.0) 68%);
       pointer-events: none;
-      filter: blur(10px);
+      filter: blur(12px);
+      transition: transform 600ms var(--ease-out), opacity 600ms ease;
+    }
+    .story-grain {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
     }
     .story-layout {
       display: grid;
       grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr);
-      gap: 40px;
+      gap: 44px;
       align-items: start;
       width: 100%;
+      position: relative;
     }
     .story-side { padding-top: 10px; position: relative; }
     .story-side .eyebrow { color: #A7B3AC; margin-bottom: 20px; }
     .story-side .eyebrow-line { background: #6F8A7F; }
     .story-side-title {
       font-family: var(--serif);
-      font-size: clamp(28px, 3.2vw, 40px);
-      line-height: 1.18;
-      letter-spacing: -0.02em;
+      font-size: clamp(28px, 3.2vw, 42px);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
       color: #F1F1EE;
       margin-bottom: 18px;
       font-weight: 400;
-      max-width: 320px;
+      max-width: 340px;
     }
     .story-side p {
       font-size: 16px;
-      line-height: 1.8;
+      line-height: 1.85;
       color: #A8ACA8;
       max-width: 300px;
     }
     .story-progress {
-      margin-top: 32px;
+      margin-top: 34px;
       display: flex;
       align-items: center;
       gap: 14px;
@@ -576,67 +587,245 @@
       color: #8E9A95;
     }
     .story-progress-track {
-      width: 120px;
+      width: 132px;
       height: 2px;
       background: rgba(255,255,255,0.12);
       border-radius: 999px;
       overflow: hidden;
       position: relative;
+      flex-shrink: 0;
     }
     .story-progress-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #8CBFA8, #D8EAE2);
+      background: linear-gradient(90deg, #7FB89D, #D8EAE2);
       border-radius: 999px;
-      transition: width 120ms linear;
+      transition: width 220ms var(--ease-out);
     }
-    .story-lines { padding: 10px 0; }
+    .story-step-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .story-step-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      border: 0;
+      padding: 0;
+      transition: transform 260ms var(--ease), background-color 260ms var(--ease), box-shadow 260ms var(--ease);
+    }
+    .story-step-dot.is-done { background: rgba(157, 201, 180, 0.55); }
+    .story-step-dot.is-current {
+      background: #A8D6C0;
+      transform: scale(1.35);
+      box-shadow: 0 0 0 4px rgba(168, 214, 192, 0.10);
+    }
+
+    .story-lines { padding: 6px 0; position: relative; min-height: min(62vh, 640px); }
     .story-line {
       font-family: var(--serif);
-      font-size: clamp(30px, 4.4vw, 58px);
-      line-height: 1.18;
-      letter-spacing: -0.03em;
+      font-size: clamp(34px, 4.8vw, 66px);
+      line-height: 1.12;
+      letter-spacing: -0.034em;
       font-weight: 400;
       color: #F3F2EE;
-      margin: 0 0 0.28em;
-      transition: opacity 500ms var(--ease-out), transform 600ms var(--ease-out), filter 600ms var(--ease-out), color 500ms ease;
+      margin: 0;
+      padding: 0.16em 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.38em;
+      transition:
+        opacity 650ms var(--ease-out),
+        transform 750ms var(--ease-out),
+        filter 750ms var(--ease-out),
+        color 500ms ease,
+        max-height 700ms var(--ease-out),
+        margin 700ms var(--ease-out),
+        padding 700ms var(--ease-out);
       will-change: opacity, transform, filter;
+      max-height: 4.2em;
+      overflow: hidden;
     }
-    .story-line:last-child { margin-bottom: 0; }
-    .story-line .muted { color: #8EA39A; font-style: italic; }
-    .story-line.is-locked {
-      opacity: 0.16;
-      filter: blur(4px);
-      transform: translateY(10px);
+    .story-line-index {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #7F948B;
+      min-width: 2.2em;
+      padding-top: 1.45em;
+      flex-shrink: 0;
+      transition: color 500ms ease, opacity 500ms ease, transform 500ms var(--ease-out);
+      opacity: 0.85;
     }
-    .story-line.is-active {
+    .story-line-text { display: inline-block; }
+    .story-line .muted { color: #8EA39A; font-style: italic; transition: color 500ms ease; }
+
+    /* No-JS/default: all lines readable. The "wall" only activates when JS adds .story-js. */
+    .story.story-js .story-line.is-locked {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(28px) scale(0.985);
+      max-height: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      margin: 0;
+      pointer-events: none;
+    }
+    /* The very next locked line peeks through as a faint teaser behind the "wall" */
+    .story.story-js .story-line.is-next {
+      opacity: 0.12;
+      filter: blur(7px);
+      transform: translateY(16px) scale(0.99);
+      max-height: 2.8em;
+      padding: 0.1em 0;
+    }
+    .story.story-js .story-line.is-active {
       opacity: 1;
       filter: blur(0);
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
+      color: #F7F7F4;
+      max-height: 4.2em;
+      text-shadow: 0 0 120px rgba(168, 214, 192, 0.08);
     }
-    .story-line.is-past {
-      opacity: 0.52;
-      filter: blur(0);
-      transform: translateY(0);
+    .story.story-js .story-line.is-active .story-line-index {
+      color: #A8D2C0;
+      opacity: 1;
     }
-    .story-line.final-line.is-active {
-      color: #F5F6F3;
+    .story.story-js .story-line.is-past {
+      opacity: 0.22;
+      filter: blur(0.2px);
+      transform: translateY(0) scale(1);
+      color: #BFC4C1;
+      max-height: 4.2em;
     }
-    .story-line.final-line.is-active .muted { color: #9BC7B2; }
+    .story.story-js .story-line.is-past .story-line-index { color: #6F827A; opacity: 0.7; }
+    .story.story-js .story-line.final-line.is-active { color: #F8F8F5; }
+    .story.story-js .story-line.final-line.is-active .muted { color: #A8D8C2; }
+    .story.story-js .story-line.final-line.is-past .muted { color: #8EA39A; }
 
-    /* Small supporting line under story */
+    /* Lock indicator */
+    .story-lock {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.03);
+      border-radius: 999px;
+      color: #AAB6B0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: border-color 400ms ease, background-color 400ms ease, color 400ms ease, transform 400ms ease, box-shadow 400ms ease;
+      box-shadow: 0 0 0 0 rgba(168, 214, 192, 0);
+    }
+    .story.is-in-wall .story-lock {
+      border-color: rgba(152, 196, 173, 0.20);
+      box-shadow: 0 0 0 4px rgba(168, 214, 192, 0.04);
+    }
+    .story-lock-icon {
+      position: relative;
+      width: 18px; height: 18px;
+      color: #A9D1BE;
+      flex-shrink: 0;
+    }
+    .story-lock-icon svg {
+      position: absolute; inset: 0;
+      transition: opacity 350ms ease, transform 450ms var(--ease-out);
+    }
+    .story-lock-open { opacity: 0; transform: translateY(4px) scale(0.9); }
+    .story-lock-closed { opacity: 1; transform: translateY(0) scale(1); }
+    .story-lock.is-unlocked {
+      color: #BBD8CA;
+      border-color: rgba(152, 196, 173, 0.28);
+      background: rgba(104, 163, 136, 0.08);
+    }
+    .story-lock.is-unlocked .story-lock-closed { opacity: 0; transform: translateY(-4px) scale(0.9); }
+    .story-lock.is-unlocked .story-lock-open { opacity: 1; transform: translateY(0) scale(1); }
+    .story-lock-label { white-space: nowrap; }
+    .story-lock-label::after { content: ""; }
+
+    /* Gate hint */
+    .story-gate {
+      margin-top: 34px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #9CA7A1;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: opacity 400ms ease, transform 400ms ease;
+      min-height: 20px;
+    }
+    .story-gate-track {
+      width: 160px;
+      height: 1px;
+      background: rgba(255,255,255,0.14);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .story-gate-track::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -30%;
+      width: 30%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(180, 220, 202, 0.95), transparent);
+      animation: gateSweep 1.8s ease-in-out infinite;
+    }
+    @keyframes gateSweep {
+      0% { transform: translateX(0); opacity: 0; }
+      15% { opacity: 1; }
+      100% { transform: translateX(620%); opacity: 0; }
+    }
+    .story.is-complete .story-gate {
+      opacity: 0.55;
+      transform: translateY(0);
+    }
+    .story.is-complete .story-gate-track::after { animation: none; opacity: 0; }
+
     .story-cta-row {
-      margin-top: 44px;
+      margin-top: 30px;
       display: flex;
       align-items: center;
       gap: 20px 28px;
       flex-wrap: wrap;
       opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+      transform: translateY(18px);
+      transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+      pointer-events: none;
     }
-    .story-cta-row.is-visible { opacity: 1; transform: translateY(0); }
+    .story-cta-row.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
     .story-cta-note { font-size: 15px; color: #A8ACA8; line-height: 1.7; }
+    .story-skip {
+      margin-top: 22px;
+      font-size: 12px;
+      color: #7F8A85;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(127,138,133,0.45);
+      cursor: pointer;
+      align-self: flex-start;
+      transition: color var(--transition), opacity 300ms ease;
+    }
+    .story-skip:hover { color: #B7C4BE; text-decoration-color: rgba(183,196,190,0.55); }
+    .story.is-complete .story-skip { opacity: 0.35; }
     .btn-outline-light {
       background: transparent;
       color: #F0F2EF;
@@ -1100,6 +1289,9 @@
       .faq-layout { grid-template-columns: 1fr; gap: 32px; }
       .final-cta-box { flex-direction: column; align-items: flex-start; padding: 44px 30px; }
       .hero-proof { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .story-layout { grid-template-columns: 1fr; gap: 28px; }
+      .story-side-title { max-width: 680px; }
+      .story-lines { min-height: auto; }
     }
     @media (max-width: 760px) {
       .container { width: min(100% - 40px, var(--max)); }
@@ -1118,8 +1310,14 @@
       .result-head { flex-direction: column; align-items: flex-start; }
       .result-actions { flex-direction: column; align-items: flex-start; }
       .section { padding: 80px 0; }
-      .story-sticky { padding: 76px 0; min-height: auto; }
-      .story-line { font-size: clamp(30px, 8.2vw, 46px); }
+      .story-sticky { padding: 76px 0; min-height: 100svh; }
+      .story-layout { grid-template-columns: 1fr; gap: 22px; }
+      .story-side-title { max-width: none; }
+      .story-side p { max-width: none; }
+      .story-lines { min-height: auto; }
+      .story-line { font-size: clamp(30px, 8.4vw, 48px); line-height: 1.14; }
+      .story-line-index { padding-top: 1.1em; }
+      .story-gate-track { width: 110px; }
       .service-card { padding: 28px 24px; }
       .feature-visual { padding: 20px; min-height: 320px; }
       .compare-card { padding: 24px; }
@@ -1359,34 +1557,57 @@
     <!-- SCROLL STORY / UNLOCK -->
     <section class="story" id="story" aria-labelledby="story-heading">
       <div class="story-sticky">
-        <div class="story-glow" aria-hidden="true"></div>
+        <div class="story-glow" id="story-glow" aria-hidden="true"></div>
+        <div class="story-grain" aria-hidden="true"></div>
         <div class="container">
           <div class="story-layout">
             <div class="story-side reveal">
               <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>The reality</p>
               <h2 class="story-side-title" id="story-heading">The inbox never slows down.</h2>
               <p>But the important details shouldn&rsquo;t get lost in it.</p>
-              <div class="story-progress" aria-hidden="true">
+
+              <div class="story-lock" id="story-lock" aria-hidden="true">
+                <div class="story-lock-icon">
+                  <svg class="story-lock-closed" width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2.2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  <svg class="story-lock-open" width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2.2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 7.7-1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </div>
+                <span class="story-lock-label">Scroll to unlock</span>
+              </div>
+
+              <div class="story-progress" aria-label="Story progress">
                 <span id="story-progress-label">01 / 05</span>
-                <div class="story-progress-track">
+                <div class="story-progress-track" aria-hidden="true">
                   <div class="story-progress-bar" id="story-progress-bar"></div>
                 </div>
               </div>
+              <div class="story-step-dots" id="story-step-dots" aria-hidden="true">
+                <span class="story-step-dot is-current"></span>
+                <span class="story-step-dot"></span>
+                <span class="story-step-dot"></span>
+                <span class="story-step-dot"></span>
+                <span class="story-step-dot"></span>
+              </div>
+              <button type="button" class="story-skip" id="story-skip">Skip to details</button>
             </div>
 
             <div class="story-lines" id="story-lines">
-              <p class="story-line is-locked" data-step="1">Orders come in.</p>
-              <p class="story-line is-locked" data-step="2">Quotes need answers.</p>
-              <p class="story-line is-locked" data-step="3">Requests get buried in <span class="muted">busy threads.</span></p>
-              <p class="story-line is-locked" data-step="4">Your team spends time sorting instead of moving.</p>
-              <p class="story-line is-locked final-line" data-step="5">Signoff turns it into work <span class="muted">ready for review.</span></p>
+              <p class="story-line is-active" data-step="1"><span class="story-line-index">01</span><span class="story-line-text">Orders come in.</span></p>
+              <p class="story-line is-locked" data-step="2"><span class="story-line-index">02</span><span class="story-line-text">Quotes need answers.</span></p>
+              <p class="story-line is-locked" data-step="3"><span class="story-line-index">03</span><span class="story-line-text">Requests get buried in <span class="muted">busy threads.</span></span></p>
+              <p class="story-line is-locked" data-step="4"><span class="story-line-index">04</span><span class="story-line-text">Your team spends time sorting instead of moving.</span></p>
+              <p class="story-line is-locked final-line" data-step="5"><span class="story-line-index">05</span><span class="story-line-text">Signoff turns it into work <span class="muted">ready for review.</span></span></p>
+
+              <div class="story-gate" id="story-gate" aria-live="polite">
+                <span class="story-gate-track" aria-hidden="true"></span>
+                <span id="story-gate-text">Scroll to unlock what comes next.</span>
+              </div>
 
               <div class="story-cta-row" id="story-cta-row">
                 <a class="btn btn-primary" href="https://calendar.app.google/xL8CntRyj2Uc421BA" target="_blank" rel="noopener noreferrer">
                   Book a call
                   <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
-                <p class="story-cta-note">See if Signoff is a fit for your team.</p>
+                <p class="story-cta-note">Now see how Signoff handles it.</p>
               </div>
             </div>
           </div>
@@ -1894,43 +2115,234 @@
         });
       });
 
-      // Scroll story: unlock lines as they enter view
+      // Scroll story: HARD WALL that unlocks line-by-line as you scroll.
+      // The section is sticky and very tall, so the page physically holds the reader here.
+      // On top of the tall scroll distance, wheel/touch deltas are clamped while pinned
+      // so you can't fling past unread lines (a real "wall" feel). Skip button is the escape hatch.
+      var story = document.getElementById('story');
       var storyLines = Array.prototype.slice.call(document.querySelectorAll('.story-line'));
       var storyBar = document.getElementById('story-progress-bar');
       var storyLabel = document.getElementById('story-progress-label');
       var storyCta = document.getElementById('story-cta-row');
-      function updateStory() {
-        if (!storyLines.length) return;
+      var storyGate = document.getElementById('story-gate');
+      var storyGateText = document.getElementById('story-gate-text');
+      var storyDots = Array.prototype.slice.call(document.querySelectorAll('.story-step-dot'));
+      var storyGlow = document.getElementById('story-glow');
+      var storySkip = document.getElementById('story-skip');
+      var storyLock = document.getElementById('story-lock');
+      var storyResizeTimer = null;
+      var storyTouchY = null;
+      if (story) story.classList.add('story-js');
+
+      function setStoryHeight() {
+        if (!story) return;
         if (prefersReduced) {
-          storyLines.forEach(function (line) { line.classList.remove('is-locked'); line.classList.add('is-active'); });
+          story.style.minHeight = '';
+          return;
+        }
+        // The "wall": each line gets its own full viewport worth of scroll.
+        // Intentionally long so you cannot breeze past it.
+        var base = window.innerHeight;
+        var perStep = Math.max(base * 1.15, 760);
+        var introHold = Math.max(base * 0.55, 340);
+        var outroHold = Math.max(base * 0.65, 420);
+        var total = Math.round(base + introHold + (storyLines.length * perStep) + outroHold);
+        story.style.minHeight = total + 'px';
+      }
+
+      function getStoryMetrics() {
+        if (!story) return null;
+        var rect = story.getBoundingClientRect();
+        var vh = window.innerHeight || 800;
+        var totalScrollable = Math.max(1, rect.height - vh);
+        var scrolled = Math.min(Math.max(-rect.top, 0), totalScrollable);
+        var progress = scrolled / totalScrollable;
+        var inZone = rect.top <= 0 && rect.bottom > vh + 2; // sticky is pinned
+        var atStart = rect.top > 0;
+        var pastEnd = rect.bottom <= vh + 2;
+        return { rect: rect, vh: vh, totalScrollable: totalScrollable, scrolled: scrolled, progress: progress, inZone: inZone, atStart: atStart, pastEnd: pastEnd };
+      }
+
+      function getStoryStep(progress) {
+        var intro = 0.06;
+        var outro = 0.08;
+        var usable = Math.max(0.0001, 1 - intro - outro);
+        var t = Math.min(Math.max((progress - intro) / usable, 0), 1);
+        var stepFloat = t * storyLines.length;
+        var index = Math.floor(stepFloat);
+        if (index < 0) index = 0;
+        if (index >= storyLines.length) index = storyLines.length - 1;
+        var unlockedCount = (progress < intro) ? 1 : Math.min(storyLines.length, Math.max(1, Math.floor(stepFloat + 0.001) + 1));
+        return { index: index, unlockedCount: unlockedCount, t: t, stepFloat: stepFloat };
+      }
+
+      function storyWallActive() {
+        if (!story || prefersReduced) return false;
+        var m = getStoryMetrics();
+        if (!m || !m.inZone) return false;
+        return m.progress < 0.992;
+      }
+
+      function clampStoryScroll(deltaY) {
+        // Allow scrolling back up freely. For forward scroll while pinned in the wall,
+        // cap the delta so you can't fling past unread lines.
+        if (!storyWallActive()) return deltaY;
+        if (deltaY <= 0) return deltaY;
+        var m = getStoryMetrics();
+        if (!m) return deltaY;
+        // Hard wall: cap forward movement per gesture so the reader moves through the copy,
+        // not past it. Trackpads emit many small events; this still allows steady progress.
+        var perStepPx = m.totalScrollable * ((1 - 0.06 - 0.08) / Math.max(1, storyLines.length));
+        var maxForward = Math.max(90, Math.min(perStepPx * 0.42, 320, m.vh * 0.28));
+        var remaining = m.totalScrollable - m.scrolled;
+        var cap = Math.min(maxForward, Math.max(0, remaining));
+        return Math.min(deltaY, cap);
+      }
+
+      function renderStory(index, progress, unlockedCount) {
+        storyLines.forEach(function (line, i) {
+          var isActive = i === index;
+          var isPast = i < index;
+          var isLocked = i > index;
+          // The next locked line peeks through as a faint teaser; deeper locked lines are withheld.
+          var isNext = i === index + 1;
+          line.classList.toggle('is-locked', isLocked);
+          line.classList.toggle('is-active', isActive);
+          line.classList.toggle('is-past', isPast);
+          line.classList.toggle('is-next', isNext);
+          line.setAttribute('aria-hidden', isLocked ? 'true' : 'false');
+        });
+        storyDots.forEach(function (dot, i) {
+          dot.classList.toggle('is-current', i === index);
+          dot.classList.toggle('is-done', i < index);
+        });
+        var shown = Math.max(1, unlockedCount);
+        var pct = Math.max(0, Math.min(100, progress * 100));
+        if (storyBar) storyBar.style.width = pct + '%';
+        if (storyLabel) storyLabel.textContent = String(shown).padStart(2, '0') + ' / ' + String(storyLines.length).padStart(2, '0');
+
+        var lastIndex = storyLines.length - 1;
+        var onLast = index >= lastIndex;
+        var complete = onLast && progress >= 0.992;
+        var nearEnd = onLast && progress >= 0.90;
+
+        if (storyCta) storyCta.classList.toggle('is-visible', nearEnd);
+        if (story) {
+          story.classList.toggle('is-complete', complete);
+          story.classList.toggle('is-near-end', nearEnd);
+          story.classList.toggle('is-in-wall', progress > 0.01 && !complete);
+        }
+        if (storyLock) {
+          storyLock.classList.toggle('is-unlocked', nearEnd);
+          var lockLabel = storyLock.querySelector('.story-lock-label');
+          if (lockLabel) {
+            lockLabel.textContent = nearEnd ? 'Unlocked' : 'Scroll to unlock';
+          }
+        }
+        if (storyGateText) {
+          if (complete) {
+            storyGateText.textContent = 'Unlocked. Keep going.';
+          } else if (nearEnd) {
+            storyGateText.textContent = 'One more scroll.';
+          } else if (onLast) {
+            storyGateText.textContent = 'Read this. Then keep scrolling.';
+          } else if (index <= 0) {
+            storyGateText.textContent = 'Scroll to unlock what comes next.';
+          } else {
+            var remaining = storyLines.length - (index + 1);
+            storyGateText.textContent = remaining === 1 ? 'Keep scrolling. 1 more.' : 'Keep scrolling to unlock.';
+          }
+        }
+        if (storyGlow) {
+          var shift = (index / Math.max(1, storyLines.length - 1));
+          storyGlow.style.transform = 'translate3d(' + (-shift * 40).toFixed(1) + 'px,' + (shift * 90).toFixed(1) + 'px,0) scale(' + (1 + shift * 0.08).toFixed(3) + ')';
+          storyGlow.style.opacity = (0.60 + (progress * 0.40)).toFixed(2);
+        }
+      }
+
+      function updateStory() {
+        if (!story || !storyLines.length) return;
+        if (prefersReduced) {
+          storyLines.forEach(function (line) { line.classList.remove('is-locked', 'is-next'); line.classList.add('is-active'); line.setAttribute('aria-hidden','false'); });
+          storyDots.forEach(function (dot, i) { dot.classList.toggle('is-current', i === storyLines.length - 1); dot.classList.toggle('is-done', i < storyLines.length - 1); });
           if (storyBar) storyBar.style.width = '100%';
           if (storyLabel) storyLabel.textContent = storyLines.length + ' / ' + storyLines.length;
           if (storyCta) storyCta.classList.add('is-visible');
+          if (storyGateText) storyGateText.textContent = 'Unlocked.';
+          if (storyLock) { storyLock.classList.add('is-unlocked'); var ll = storyLock.querySelector('.story-lock-label'); if (ll) ll.textContent = 'Unlocked'; }
+          story.classList.add('is-complete');
           return;
         }
-        var vh = window.innerHeight || 800;
-        var trigger = vh * 0.72;
-        var activeIndex = -1;
-        storyLines.forEach(function (line, i) {
-          var rect = line.getBoundingClientRect();
-          if (rect.top < trigger) activeIndex = i;
-        });
-        storyLines.forEach(function (line, i) {
-          line.classList.toggle('is-locked', i > activeIndex);
-          line.classList.toggle('is-active', i === activeIndex);
-          line.classList.toggle('is-past', i < activeIndex);
-        });
-        var count = Math.max(0, activeIndex + 1);
-        var pct = (count / storyLines.length) * 100;
-        if (storyBar) storyBar.style.width = pct + '%';
-        if (storyLabel) storyLabel.textContent = String(Math.max(1, count)).padStart(2, '0') + ' / ' + String(storyLines.length).padStart(2, '0');
-        if (storyCta) {
-          if (count >= storyLines.length) storyCta.classList.add('is-visible');
-          else storyCta.classList.remove('is-visible');
-        }
+
+        var m = getStoryMetrics();
+        if (!m) return;
+        var progress = m.progress;
+        var step = getStoryStep(progress);
+        renderStory(step.index, progress, step.unlockedCount);
       }
+
+      if (storySkip) {
+        storySkip.addEventListener('click', function () {
+          var target = document.getElementById('services');
+          if (!target) return;
+          var headerH = header ? header.offsetHeight : 0;
+          var top = target.getBoundingClientRect().top + window.scrollY - headerH - 16;
+          window.scrollTo({ top: Math.max(top, 0), behavior: prefersReduced ? 'auto' : 'smooth' });
+        });
+      }
+
+      // Hard-wall feel: when the story is pinned and not yet unlocked, cap forward scroll
+      // so a fast wheel flick can't skip unread lines. (Backscroll is never blocked.)
+      window.addEventListener('wheel', function (e) {
+        if (!storyWallActive()) return;
+        if (e.ctrlKey) return; // allow browser zoom gesture
+        var dy = e.deltaY;
+        if (dy <= 0) return; // backscroll allowed
+        // Normalize deltaMode: 0=pixel, 1=line, 2=page
+        if (e.deltaMode === 1) dy = dy * 16;
+        else if (e.deltaMode === 2) dy = dy * window.innerHeight;
+        var clamped = clampStoryScroll(dy);
+        if (clamped === dy) return; // within cap
+        e.preventDefault();
+        window.scrollBy(0, clamped);
+      }, { passive: false });
+
+      // Touch: same idea for mobile swipe momentum.
+      window.addEventListener('touchstart', function (e) {
+        if (!e.touches || !e.touches.length) return;
+        storyTouchY = e.touches[0].clientY;
+      }, { passive: true });
+
+      window.addEventListener('touchmove', function (e) {
+        if (storyTouchY == null || !e.touches || !e.touches.length) return;
+        var currentY = e.touches[0].clientY;
+        var dy = storyTouchY - currentY; // positive = scrolling down
+        if (!storyWallActive() || dy <= 0) {
+          storyTouchY = currentY;
+          return;
+        }
+        var clamped = clampStoryScroll(dy);
+        if (clamped === dy) {
+          storyTouchY = currentY;
+          return;
+        }
+        e.preventDefault();
+        window.scrollBy(0, clamped);
+        storyTouchY = currentY;
+      }, { passive: false });
+
+      window.addEventListener('touchend', function () { storyTouchY = null; }, { passive: true });
+
       window.addEventListener('scroll', updateStory, { passive: true });
-      window.addEventListener('resize', updateStory);
+      window.addEventListener('resize', function () {
+        clearTimeout(storyResizeTimer);
+        storyResizeTimer = setTimeout(function () {
+          setStoryHeight();
+          updateStory();
+        }, 80);
+      });
+
+      setStoryHeight();
       updateStory();
 
       // Compare toggle
