@@ -4,38 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Signoff | Hand off the busywork. Keep the final say.</title>
-  <meta name="description" content="Signoff takes the messy work off your plate and brings back clear, ready-to-approve results &mdash; so you can stay focused on building.">
-  <meta name="theme-color" content="#F6F5F1">
+  <meta name="description" content="Signoff takes the messy, time-eating work off your plate and brings back clear, ready-to-approve results. You stay focused on building.">
+  <meta name="theme-color" content="#F6F4EF">
   <meta name="color-scheme" content="light">
   <meta property="og:title" content="Signoff | Hand off the busywork. Keep the final say.">
-  <meta property="og:description" content="Signoff takes the messy work off your plate and brings back clear, ready-to-approve results &mdash; so you can stay focused on building.">
+  <meta property="og:description" content="Signoff takes the messy, time-eating work off your plate and brings back clear, ready-to-approve results. You stay focused on building.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='9' width='32' height='32' fill='%232E6A56'/%3E%3Cpath d='M9 16.5l4.2 4.2L23 11' stroke='%23F7F6F3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='9' width='32' height='32' fill='%232F6A57'/%3E%3Cpath d='M9 16.5l4.2 4.2L23 11' stroke='%23F7F6F3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #F6F5F1;
-      --bg-warm: #F2F0EB;
+      --bg: #F6F4EF;
+      --bg-warm: #F2EFEB;
       --bg-soft: #FBFAF7;
       --paper: #FFFFFF;
-      --paper-dim: #FCFCFA;
-      --ink: #1F1F1D;
-      --ink-muted: #5E5D58;
-      --ink-soft: #6F6E69;
-      --line: #E4E1DA;
+      --ink: #191917;
+      --ink-muted: #5B5A56;
+      --ink-soft: #6D6C67;
+      --line: #E3E0D9;
       --line-light: #ECEAE5;
-      --accent: #2E6A56;
+      --line-dark: #D6D2CA;
+      --accent: #2F6A57;
       --accent-hover: #245343;
       --accent-pale: #E8F1EC;
-      --accent-line: #D4E4DA;
+      --accent-line: #D2E3D9;
+      --accent-deep: #1D3D33;
       --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --max: 1280px;
-      --shadow: 0 1px 2px rgba(30,30,28,0.04), 0 10px 28px rgba(30,30,28,0.05);
-      --shadow-lg: 0 8px 24px rgba(30,30,28,0.06), 0 24px 60px rgba(30,30,28,0.08);
-      --shadow-xl: 0 16px 40px rgba(30,30,28,0.08), 0 36px 80px rgba(30,30,28,0.1);
-      --radius: 16px;
+      --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --max: 1640px;
+      --wide: 1800px;
+      --shadow: 0 1px 2px rgba(25,25,23,0.04), 0 10px 28px rgba(25,25,23,0.05);
+      --shadow-lg: 0 8px 24px rgba(25,25,23,0.06), 0 24px 60px rgba(25,25,23,0.08);
+      --shadow-xl: 0 18px 50px rgba(25,25,23,0.1), 0 40px 90px rgba(25,25,23,0.1);
+      --radius: 18px;
       --transition: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-smooth: cubic-bezier(0.45, 0, 0.15, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -48,9 +51,10 @@
     p, h1, h2, h3, h4, h5, h6 { margin: 0; }
     ul, ol { margin: 0; padding: 0; list-style: none; }
     figure { margin: 0; }
+    input, textarea, select { font: inherit; color: inherit; margin: 0; }
     ::selection { background: #DCE9E2; color: #183C30; }
 
-    /* Grain */
+    /* Subtle grain */
     body::before {
       content: "";
       position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.028;
@@ -58,61 +62,65 @@
       background-size: 180px 180px;
     }
 
-    .container { width: min(100% - 48px, var(--max)); margin: 0 auto; position: relative; }
-    .section { padding: 112px 0; position: relative; }
+    .container { width: min(100% - 64px, var(--max)); margin: 0 auto; position: relative; }
+    .container-wide { width: min(100% - 64px, var(--wide)); margin: 0 auto; position: relative; }
+    .section { padding: 128px 0; position: relative; }
     .section-soft { background: var(--bg-soft); }
+    .section-cream { background: #F2EFEB; }
 
     /* Buttons */
     .btn {
-      display: inline-flex; align-items: center; gap: 12px;
-      padding: 17px 30px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 18px 32px;
       font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
-      border-radius: 11px; border: 1px solid transparent;
+      border-radius: 12px; border: 1px solid transparent;
       transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
       white-space: nowrap; position: relative;
       will-change: transform;
     }
-    .btn:hover { transform: translateY(-1px); }
+    .btn:hover { transform: translateY(-2px); }
     .btn:active { transform: translateY(0); }
     .btn-primary { background: var(--accent); color: #F7FAF8; box-shadow: 0 1px 2px rgba(47,106,87,0.18); }
-    .btn-primary:hover { background: var(--accent-hover); box-shadow: 0 4px 14px rgba(47,106,87,0.2); }
+    .btn-primary:hover { background: var(--accent-hover); box-shadow: 0 8px 24px rgba(47,106,87,0.22); }
     .btn-outline { background: transparent; color: var(--ink); border-color: #CFCBC3; }
-    .btn-outline:hover { background: rgba(31,31,29,0.035); border-color: #AFAAA0; }
-    .btn .arr { transition: transform 220ms var(--ease-out); }
-    .btn:hover .arr { transform: translateX(4px); }
-    .btn:focus-visible, .nav-links a:focus-visible, .nav-cta:focus-visible, .menu-toggle:focus-visible, .faq-q:focus-visible, .compare-toggle-btn:focus-visible, .inbox-item:focus-visible, .btn-approve:focus-visible, .btn-hold:focus-visible, .story-skip:focus-visible, .footer-links a:focus-visible, .footer-contact a:focus-visible, .faq-contact a:focus-visible, .final-cta-note a:focus-visible {
+    .btn-outline:hover { background: rgba(25,25,23,0.035); border-color: #AFAAA0; }
+    .btn-dark { background: #191917; color: #F6F5F1; }
+    .btn-dark:hover { background: #2C2C29; box-shadow: 0 8px 24px rgba(25,25,23,0.16); }
+    .btn .arr { transition: transform 260ms var(--ease-out); }
+    .btn:hover .arr { transform: translateX(5px); }
+    .btn:focus-visible, .nav-links a:focus-visible, .nav-cta:focus-visible, .menu-toggle:focus-visible, .faq-q:focus-visible, .compare-toggle-btn:focus-visible, .demo-item:focus-visible, .btn-approve:focus-visible, .btn-hold:focus-visible, .footer-links a:focus-visible, .footer-contact a:focus-visible, .faq-contact a:focus-visible, .final-cta-note a:focus-visible, .story-jump:focus-visible {
       outline: 2px solid rgba(46,106,86,0.55);
       outline-offset: 3px;
     }
 
     /* Header */
     .site-header {
-      position: fixed; top: 0; left: 0; width: 100%; z-index: 200;
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 300;
       padding: 0; background: transparent; border-bottom: 1px solid transparent;
       transition: background-color 320ms ease, border-color 320ms ease, box-shadow 320ms ease, backdrop-filter 320ms ease;
     }
     .site-header.is-scrolled {
-      background: rgba(246, 245, 241, 0.92);
-      border-bottom-color: rgba(42,42,39,0.08);
-      box-shadow: 0 1px 0 rgba(42,42,39,0.04);
-      backdrop-filter: saturate(120%) blur(14px);
-      -webkit-backdrop-filter: saturate(120%) blur(14px);
+      background: rgba(246, 244, 239, 0.9);
+      border-bottom-color: rgba(25,25,23,0.08);
+      box-shadow: 0 1px 0 rgba(25,25,23,0.04);
+      backdrop-filter: saturate(120%) blur(16px);
+      -webkit-backdrop-filter: saturate(120%) blur(16px);
     }
     .nav {
       min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
     }
     .brand {
       display: inline-flex; align-items: center; gap: 12px;
-      font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink);
+      font-size: 24px; font-weight: 700; letter-spacing: -0.025em; color: var(--ink);
       position: relative; z-index: 5; flex-shrink: 0;
     }
     .brand-mark {
-      width: 32px; height: 32px; background: var(--accent); border-radius: 9px;
+      width: 34px; height: 34px; background: var(--accent); border-radius: 10px;
       display: flex; align-items: center; justify-content: center; color: #F3F8F6;
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.2); flex-shrink: 0;
     }
-    .brand-mark svg { width: 16px; height: 16px; }
-    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .brand-mark svg { width: 17px; height: 17px; }
+    .nav-links { display: flex; align-items: center; gap: 36px; }
     .nav-links a {
       font-size: 15px; color: #5E5D58; transition: color var(--transition);
       padding: 6px 0; position: relative;
@@ -126,17 +134,17 @@
     .nav-links a:hover::after { transform: scaleX(1); }
     .nav-actions { display: flex; align-items: center; gap: 16px; }
     .nav-cta {
-      padding: 13px 24px; font-size: 14px; font-weight: 600;
+      padding: 14px 24px; font-size: 14px; font-weight: 600;
       background: var(--accent); color: #F7FAF8; border-radius: 10px;
       transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
     }
-    .nav-cta:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .nav-cta:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(47,106,87,0.2); }
     .menu-toggle {
       display: none; width: 48px; height: 48px; border-radius: 10px;
       border: 1px solid var(--line); background: transparent; color: var(--ink);
       align-items: center; justify-content: center; position: relative; z-index: 5; flex-shrink: 0;
     }
-    .menu-toggle:hover { background: rgba(31,31,29,0.035); }
+    .menu-toggle:hover { background: rgba(25,25,23,0.035); }
     .menu-toggle span {
       display: block; width: 18px; height: 1.5px; background: currentColor; border-radius: 2px;
       position: absolute; transition: transform 220ms ease, opacity 220ms ease;
@@ -147,7 +155,7 @@
     .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: rotate(45deg); }
     .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
     .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: rotate(-45deg); }
-    .mobile-menu { display: none; padding: 10px 0 28px; border-top: 1px solid var(--line); }
+    .mobile-menu { display: none; padding: 10px 0 28px; border-top: 1px solid var(--line); background: rgba(246,244,239,0.98); }
     .mobile-menu.is-open { display: block; }
     .mobile-menu nav { display: flex; flex-direction: column; padding: 10px 0 20px; }
     .mobile-menu nav a {
@@ -158,52 +166,48 @@
 
     /* HERO */
     .hero {
-      padding: 152px 0 28px;
-      background: var(--bg);
+      padding: 148px 0 0;
+      background: #F5F3EE;
       position: relative;
       overflow: clip;
-      min-height: 100svh;
-      display: flex;
-      align-items: flex-start;
     }
     .hero-bg {
       position: absolute; inset: 0; pointer-events: none;
       background:
-        radial-gradient(ellipse 60% 55% at 74% 28%, rgba(205, 225, 214, 0.72) 0%, rgba(205,225,214,0) 70%),
-        radial-gradient(ellipse 40% 40% at 10% 74%, rgba(236, 228, 214, 0.78) 0%, rgba(236,228,214,0) 72%),
+        radial-gradient(ellipse 55% 50% at 72% 22%, rgba(198, 222, 209, 0.75) 0%, rgba(198,222,209,0) 72%),
+        radial-gradient(ellipse 35% 35% at 12% 68%, rgba(236, 227, 213, 0.9) 0%, rgba(236,227,213,0) 72%),
         linear-gradient(180deg, #F7F6F2 0%, #F3F1EC 100%);
     }
     .hero-bg::after {
       content: "";
       position: absolute; inset: 0;
-      background-image: linear-gradient(rgba(46,106,86,0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(46,106,86,0.018) 1px, transparent 1px);
-      background-size: 72px 72px;
-      mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, black 0%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, black 0%, transparent 100%);
+      background-image: linear-gradient(rgba(46,106,86,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(46,106,86,0.02) 1px, transparent 1px);
+      background-size: 88px 88px;
+      mask-image: radial-gradient(ellipse 75% 75% at 50% 25%, black 0%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 25%, black 0%, transparent 100%);
     }
-    /* moving aurora blob */
     .hero-aurora {
       position: absolute;
-      width: min(52vw, 680px); height: min(52vw, 680px);
-      right: 2vw; top: 10vh;
+      width: min(52vw, 780px); height: min(52vw, 780px);
+      right: -2vw; top: 6vh;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, rgba(180, 220, 200, 0.55), rgba(210, 228, 214, 0.18) 45%, transparent 72%);
+      background: radial-gradient(circle at 30% 30%, rgba(170, 214, 192, 0.45), rgba(210, 228, 214, 0.12) 45%, transparent 72%);
       filter: blur(10px);
       pointer-events: none;
-      animation: auroraFloat 14s ease-in-out infinite;
+      animation: auroraFloat 16s ease-in-out infinite;
       transform-origin: 50% 50%;
     }
     @keyframes auroraFloat {
       0%, 100% { transform: translate3d(0,0,0) scale(1); }
-      33% { transform: translate3d(-2vw, 2vh, 0) scale(1.04); }
-      66% { transform: translate3d(1.5vw, -1.5vh, 0) scale(0.97); }
+      33% { transform: translate3d(-2.5vw, 2.5vh, 0) scale(1.05); }
+      66% { transform: translate3d(2vw, -1.5vh, 0) scale(0.97); }
     }
     .hero-orbit {
       position: absolute;
-      width: min(56vw, 760px);
+      width: min(60vw, 900px);
       aspect-ratio: 1;
-      right: -6vw;
-      top: 8vh;
+      right: -8vw;
+      top: 4vh;
       border-radius: 50%;
       border: 1px solid rgba(47,106,87,0.08);
       pointer-events: none;
@@ -216,494 +220,384 @@
       inset: 12%;
     }
     .hero-orbit::after { inset: 26%; }
-    .hero-grid {
+
+    .hero-top {
       display: grid;
-      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-      gap: 42px;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 32px;
       align-items: end;
+      padding-bottom: 54px;
       position: relative;
-      width: 100%;
+      z-index: 2;
     }
-    .hero-copy { max-width: 660px; padding: 10px 0 20px; position: relative; z-index: 2; }
+    .hero-copy { max-width: 980px; padding: 10px 0 0; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 12px;
-      font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-      color: #6C7A73; margin-bottom: 28px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: #6A766F; margin-bottom: 28px;
     }
-    .eyebrow-line { width: 28px; height: 1px; background: #8FA197; flex-shrink: 0; }
+    .eyebrow-line { width: 30px; height: 1px; background: #8FA197; flex-shrink: 0; }
     .hero h1 {
       font-family: var(--serif);
-      font-size: clamp(46px, 6.2vw, 86px);
-      line-height: 0.96;
-      letter-spacing: -0.042em;
+      font-size: clamp(52px, 7.2vw, 112px);
+      line-height: 0.92;
+      letter-spacing: -0.048em;
       font-weight: 400;
-      color: var(--ink);
-      margin-bottom: 28px;
+      color: #191917;
+      margin: 0;
       text-wrap: balance;
+      max-width: 1080px;
     }
     .hero h1 .line { display: block; }
     .hero h1 .accent-word { color: #5E7067; font-style: italic; }
+    .hero-side { max-width: 500px; justify-self: end; padding-bottom: 14px; }
     .hero-lead {
-      font-size: 20px; line-height: 1.8; color: var(--ink-muted);
-      max-width: 540px; margin-bottom: 36px; text-wrap: pretty;
+      font-size: 20px; line-height: 1.85; color: #585753;
+      margin-bottom: 30px; text-wrap: pretty;
     }
-    .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
-    .hero-note { font-size: 14px; color: #77716A; display: flex; align-items: center; gap: 10px; }
+    .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+    .hero-note { font-size: 14px; color: #746F68; display: flex; align-items: center; gap: 10px; }
     .hero-note svg { flex-shrink: 0; color: var(--accent); }
     .hero-proof {
-      margin-top: 42px;
-      padding-top: 26px;
-      border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px 28px;
-      max-width: 620px;
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(25,25,23,0.1);
+      display: flex; flex-wrap: wrap; gap: 10px 26px;
     }
-    .proof-item { min-width: 0; }
-    .proof-value {
-      font-family: var(--serif);
-      font-size: 22px; line-height: 1.2; color: #3E4A45;
-      letter-spacing: -0.02em; margin-bottom: 6px;
-    }
-    .proof-label { font-size: 13px; line-height: 1.7; color: #74706A; }
-    .scroll-cue {
-      margin-top: 40px;
-      display: inline-flex; align-items: center; gap: 12px;
-      font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #7C7770;
-    }
-    .scroll-cue-line {
-      width: 1px; height: 34px; background: linear-gradient(to bottom, #8FA79C, transparent);
-      position: relative; overflow: hidden;
-    }
-    .scroll-cue-line::after {
-      content: "";
-      position: absolute; left: 0; top: -8px; width: 1px; height: 10px;
-      background: #4D7F6D;
-      animation: scrollDrop 1.8s ease-in-out infinite;
-    }
-    @keyframes scrollDrop {
-      0% { transform: translateY(0); opacity: 0; }
-      20% { opacity: 1; }
-      100% { transform: translateY(38px); opacity: 0; }
-    }
+    .proof-pill { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: #5E5D58; }
+    .proof-pill::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #8FA89B; flex-shrink: 0; }
 
     /* Hero visual */
-    .hero-visual { position: relative; min-width: 0; padding: 10px 0 0; z-index: 2; }
-    .hero-card {
-      background: #FFFFFF;
-      border: 1px solid #DCD8D1;
-      border-radius: 28px;
+    .hero-visual { position: relative; z-index: 2; padding: 0 0 34px; }
+    .hero-visual-frame {
+      background: linear-gradient(180deg, #E7EBE7 0%, #DDE5DF 100%);
+      border: 1px solid #D5DAD5;
+      border-radius: 34px;
+      padding: 24px;
       box-shadow: var(--shadow-xl);
-      overflow: hidden;
-      transform-origin: 50% 100%;
-      will-change: transform;
       position: relative;
-      transition: box-shadow 400ms ease;
+      overflow: hidden;
+      transform-origin: 50% 40%;
+      will-change: transform;
+      transition: box-shadow 500ms ease;
     }
-    .hero-card::after {
+    .hero-visual-frame::before {
+      content: "";
+      position: absolute; width: 60%; height: 70%; right: -5%; top: -10%;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.0) 70%);
+      pointer-events: none;
+    }
+    .hero-visual-frame::after {
       content: "";
       position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 30%), rgba(232, 243, 238, 0.55), transparent 55%);
+      background: radial-gradient(800px circle at var(--mx, 50%) var(--my, 30%), rgba(255,255,255,0.35), transparent 55%);
       opacity: 0; transition: opacity 400ms ease;
     }
-    .hero-card:hover::after { opacity: 1; }
-    .hero-card:hover { box-shadow: 0 20px 50px rgba(30,30,28,0.1), 0 40px 90px rgba(30,30,28,0.12); }
+    .hero-visual-frame:hover::after { opacity: 1; }
 
-    .hero-card-top {
-      padding: 16px 22px;
-      border-bottom: 1px solid var(--line-light);
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      background: #FCFBF8;
+    .product-window {
+      background: #FCFCFA;
+      border: 1px solid rgba(25,25,23,0.1);
+      border-radius: 24px;
+      box-shadow: 0 18px 50px rgba(25,25,23,0.12);
+      overflow: hidden;
+      position: relative;
     }
-    .hero-card-top-left { display: flex; align-items: center; gap: 14px; }
+    .pw-top {
+      padding: 16px 22px;
+      border-bottom: 1px solid #E7E5E0;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      background: #FBFAF7;
+    }
+    .pw-top-left { display: flex; align-items: center; gap: 16px; }
     .window-dots { display: flex; gap: 7px; }
     .window-dots span { width: 9px; height: 9px; border-radius: 50%; background: #DDD8D1; }
-    .window-dots span:nth-child(1) { background: #ECCFC1; }
+    .window-dots span:nth-child(1) { background: #EBCFC2; }
     .window-dots span:nth-child(2) { background: #EFE2BC; }
     .window-dots span:nth-child(3) { background: #D4E5D8; }
-    .hero-card-top-title { font-size: 13px; font-weight: 700; color: #6A665F; letter-spacing: -0.01em; }
-    .pill-live {
-      display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
-      color: #366C58; background: var(--accent-pale); border: 1px solid var(--accent-line);
-      border-radius: 999px;
-      position: relative; overflow: hidden;
+    .pw-title { font-size: 13px; font-weight: 700; color: #5F5D58; letter-spacing: -0.01em; }
+    .pw-pills { display: flex; align-items: center; gap: 8px; }
+    .pw-pill {
+      padding: 7px 12px; font-size: 11px; font-weight: 700; color: #6A6862;
+      background: #F3F2EE; border: 1px solid #E6E4DF; border-radius: 999px;
     }
-    .pill-live::after {
-      content: "";
-      position: absolute; top: 0; bottom: 0; left: -40%; width: 40%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
-      transform: skewX(-20deg);
-      animation: pillShimmer 3.6s ease-in-out infinite;
+    .pw-pill.live { color: #366C58; background: var(--accent-pale); border-color: var(--accent-line); position: relative; overflow: hidden; }
+    .pw-pill.live::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 40%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent);
+      transform: skewX(-20deg); animation: pillShimmer 3.8s ease-in-out infinite;
     }
     @keyframes pillShimmer { 0% { left: -40%; } 45%,100% { left: 140%; } }
-    .pill-live-dot { width: 6px; height: 6px; border-radius: 50%; background: #5AA482; box-shadow: 0 0 0 4px rgba(90,164,130,0.12); position: relative; z-index: 1; }
-    .hero-card-body {
-      padding: 24px; display: grid; gap: 16px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #FCFCFA 100%);
-    }
-    .msg-card { padding: 20px; background: #F8F7F4; border: 1px solid #EBE8E2; border-radius: 16px; }
-    .msg-label {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-      color: #7C7770; margin-bottom: 14px;
-    }
-    .msg-meta { font-size: 13px; color: #746F68; margin-bottom: 10px; line-height: 1.6; }
-    .msg-meta strong { color: #3E3C38; font-weight: 650; }
-    .msg-text { font-family: var(--serif); font-size: 20px; line-height: 1.62; color: #3A3936; letter-spacing: -0.01em; }
-    .flow-divider {
-      display: flex; align-items: center; gap: 14px; padding: 2px 4px;
-      color: #8A857E; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-    }
-    .flow-divider::before, .flow-divider::after { content: ""; height: 1px; background: #DDD9D2; flex: 1; }
-    .flow-divider-icon {
-      width: 30px; height: 30px; border-radius: 999px; background: #F3F2EE; border: 1px solid #E2DFD9;
-      display: flex; align-items: center; justify-content: center; color: #7B766F; flex-shrink: 0;
-    }
-    .result-card { padding: 22px; background: #FFFFFF; border: 1px solid #D7E2DB; border-radius: 16px; box-shadow: 0 1px 2px rgba(42,42,39,0.03); }
-    .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid #EAEAE6; }
-    .result-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #7C7770; margin-bottom: 6px; display: block; }
-    .result-title { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); }
-    .status-ready {
-      display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px;
-      font-size: 12px; font-weight: 700; color: #356A57; background: #EEF6F2; border: 1px solid #D5E6DD;
-      border-radius: 999px; white-space: nowrap; flex-shrink: 0;
-    }
-    .status-ready-dot { width: 6px; height: 6px; border-radius: 50%; background: #5BA483; }
-    .result-rows { display: grid; gap: 0; }
-    .result-row { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 11px 0; border-bottom: 1px dashed #E5E3DE; font-size: 14px; }
-    .result-row:last-child { border-bottom: 0; padding-bottom: 0; }
-    .result-row .k { color: #716D66; flex-shrink: 0; }
-    .result-row .v { color: var(--ink); font-weight: 650; text-align: right; }
-    .result-row .v.warn { color: #A86840; }
-    .result-actions { margin-top: 18px; padding-top: 16px; border-top: 1px solid #EAEAE6; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .result-actions-note { font-size: 13px; color: #74706A; line-height: 1.6; }
-    .approve-btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
-      font-size: 13px; font-weight: 700; color: #F5F9F7; background: var(--accent);
-      border-radius: 10px; box-shadow: 0 1px 2px rgba(47,106,87,0.16);
-      pointer-events: none; user-select: none;
-    }
-    .float-note {
-      position: absolute; background: #FFFFFF; border: 1px solid #DDD9D1; border-radius: 14px;
-      padding: 14px 18px; box-shadow: 0 10px 28px rgba(42,42,39,0.1);
-      display: flex; align-items: flex-start; gap: 12px; max-width: 260px; z-index: 2;
-    }
-    .float-note-a { top: -16px; right: 28px; animation: floatY 7s ease-in-out infinite; }
-    .float-note-b { bottom: 34px; left: -26px; animation: floatY 8s ease-in-out infinite 1s; }
-    .float-note-icon {
-      width: 30px; height: 30px; background: var(--accent-pale); border: 1px solid var(--accent-line);
-      border-radius: 9px; display: flex; align-items: center; justify-content: center; color: var(--accent); flex-shrink: 0;
-    }
-    .float-note strong { display: block; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 2px; line-height: 1.3; }
-    .float-note span { display: block; font-size: 12px; line-height: 1.55; color: #6E6A64; }
-    @keyframes floatY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
 
-    /* Marquee / trust strip */
-    .trust-strip { padding: 28px 0 0; margin-top: 18px; }
-    .trust-strip-inner { border-top: 1px solid var(--line); padding-top: 26px; display: flex; align-items: center; gap: 26px; }
-    .trust-strip-label { font-size: 13px; font-weight: 600; color: #6D6962; white-space: nowrap; flex-shrink: 0; }
-    .trust-marquee { overflow: hidden; flex: 1; min-width: 0; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-    .trust-marquee-track { display: flex; align-items: center; gap: 28px; width: max-content; animation: marquee 34s linear infinite; }
-    .trust-marquee:hover .trust-marquee-track { animation-play-state: paused; }
-    .trust-point { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: #5F5D58; white-space: nowrap; }
-    .trust-point-dot { width: 4px; height: 4px; border-radius: 50%; background: #A8B8AF; flex-shrink: 0; }
-    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .pw-body {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr) 340px;
+      min-height: 560px;
+      background: #F7F6F3;
+    }
+    .pw-rail {
+      padding: 24px 20px;
+      border-right: 1px solid #E7E5E0;
+      background: #FBFAF8;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .pw-rail-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #7A7770; margin-bottom: 4px; display: block; }
+    .pw-rail-item {
+      padding: 14px 14px; border-radius: 14px; border: 1px solid transparent;
+      display: flex; align-items: flex-start; gap: 12px; cursor: pointer;
+      transition: background-color 220ms ease, border-color 220ms ease, transform 220ms ease;
+    }
+    .pw-rail-item:hover { background: #F5F4F1; transform: translateY(-1px); }
+    .pw-rail-item.is-active { background: #F0F6F3; border-color: #D7E6DD; }
+    .pw-rail-dot { width: 8px; height: 8px; border-radius: 50%; background: #CDCCC7; margin-top: 6px; flex-shrink: 0; }
+    .pw-rail-item.is-active .pw-rail-dot { background: #67A989; box-shadow: 0 0 0 4px rgba(103,169,137,0.12); }
+    .pw-rail-item strong { display: block; font-size: 14px; font-weight: 700; color: #333230; margin-bottom: 3px; letter-spacing: -0.01em; }
+    .pw-rail-item span { display: block; font-size: 12px; line-height: 1.6; color: #74716A; }
+    .pw-rail-spacer { flex: 1; }
+    .pw-rail-note { padding: 16px; background: #F4F2EE; border: 1px solid #E8E5DF; border-radius: 14px; }
+    .pw-rail-note strong { display: block; font-size: 13px; font-weight: 700; color: #383735; margin-bottom: 4px; }
+    .pw-rail-note span { display: block; font-size: 12px; line-height: 1.7; color: #6F6C66; }
+
+    .pw-main { padding: 28px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .pw-main-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid #E6E4DF; }
+    .pw-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #7A7770; margin-bottom: 8px; display: block; }
+    .pw-main-title { font-family: var(--serif); font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; color: #1F1F1D; font-weight: 400; }
+    .pw-status { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; font-size: 12px; font-weight: 700; color: #356A57; background: #EEF6F2; border: 1px solid #D5E6DD; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+    .pw-status-dot { width: 6px; height: 6px; border-radius: 50%; background: #5BA483; }
+
+    .pw-thread { display: grid; gap: 16px; align-content: start; }
+    .pw-msg { padding: 20px 22px; border-radius: 18px; border: 1px solid #E7E4DE; background: #FFFFFF; max-width: 720px; }
+    .pw-msg.incoming { background: #F7F6F3; }
+    .pw-msg.prepared { border-color: #D7E4DC; background: #FFFFFF; box-shadow: 0 1px 2px rgba(25,25,23,0.03); margin-left: auto; width: min(100%, 620px); }
+    .pw-msg-label { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #7A766F; margin-bottom: 12px; }
+    .pw-msg p { font-size: 16px; line-height: 1.8; color: #474643; }
+    .pw-msg.incoming p { font-family: var(--serif); font-size: 20px; line-height: 1.7; color: #3A3936; letter-spacing: -0.01em; }
+    .pw-msg.prepared .pw-prepared-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .pw-msg.prepared .pw-prepared-title { font-size: 15px; font-weight: 700; color: #2E2E2C; margin: 0; font-family: var(--sans); letter-spacing: 0; }
+    .pw-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; color: #4A6E60; background: #EDF5F1; border: 1px solid #D8E7DF; }
+
+    .pw-compose { margin-top: auto; padding: 16px 18px; border: 1px solid #E3E1DB; border-radius: 16px; background: #FCFCFA; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .pw-compose-left { display: flex; align-items: center; gap: 12px; color: #7A7771; font-size: 14px; }
+    .pw-compose-cursor { width: 2px; height: 18px; background: #6EA88E; border-radius: 2px; animation: blink 1.1s steps(1) infinite; flex-shrink: 0; }
+    @keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+    .pw-compose-btn { padding: 10px 16px; font-size: 13px; font-weight: 700; color: #F6FAF8; background: var(--accent); border-radius: 10px; flex-shrink: 0; }
+
+    .pw-side { padding: 24px 22px; border-left: 1px solid #E7E5E0; background: #FCFCFA; display: flex; flex-direction: column; gap: 18px; }
+    .pw-side-card { padding: 20px; background: #FFFFFF; border: 1px solid #E6E4DF; border-radius: 16px; }
+    .pw-side-card.accent { background: #F4F9F6; border-color: #D7E5DD; }
+    .pw-side-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #7A7770; margin-bottom: 14px; display: block; }
+    .pw-summary { display: grid; gap: 0; }
+    .pw-summary-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px dashed #E6E3DD; font-size: 13px; }
+    .pw-summary-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .pw-summary-row .k { color: #726F69; flex-shrink: 0; }
+    .pw-summary-row .v { color: #2E2E2C; font-weight: 650; text-align: right; }
+    .pw-summary-row .v.good { color: #3E6D5A; }
+    .pw-approve-row { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+    .pw-approve {
+      flex: 1; padding: 12px 16px; font-size: 13px; font-weight: 700; color: #F6FAF8; background: var(--accent);
+      border-radius: 10px; text-align: center; box-shadow: 0 1px 2px rgba(47,106,87,0.16);
+    }
+    .pw-hold {
+      padding: 12px 16px; font-size: 13px; font-weight: 700; color: #5A5853; background: #FFFFFF;
+      border: 1px solid #D8D5CF; border-radius: 10px;
+    }
+    .pw-side-note { font-size: 12px; line-height: 1.7; color: #716E68; margin-top: 12px; display: flex; gap: 8px; align-items: flex-start; }
+    .pw-side-note svg { flex-shrink: 0; color: var(--accent); margin-top: 1px; }
+
+    .hero-scroll {
+      padding: 18px 0 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      border-top: 1px solid rgba(25,25,23,0.08);
+      position: relative; z-index: 2;
+    }
+    .hero-scroll-left { display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7A766F; }
+    .scroll-line { width: 1px; height: 28px; background: linear-gradient(to bottom, #8FA79C, transparent); position: relative; overflow: hidden; }
+    .scroll-line::after { content: ""; position: absolute; left: 0; top: -8px; width: 1px; height: 10px; background: #4D7F6D; animation: scrollDrop 1.8s ease-in-out infinite; }
+    @keyframes scrollDrop { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(34px); opacity: 0; } }
+    .hero-scroll-right { font-size: 14px; color: #6E6B65; }
+    .hero-scroll-right a { color: #4E635A; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #B9C8C1; }
+    .hero-scroll-right a:hover { color: var(--accent); }
 
     /* SECTION TYPOGRAPHY */
-    .eyebrow-dark { color: #A7B3AC; }
-    .eyebrow-dark .eyebrow-line { background: #6F8A7F; }
     .display {
       font-family: var(--serif);
-      font-size: clamp(38px, 5.6vw, 68px);
-      line-height: 1.04;
-      letter-spacing: -0.035em;
+      font-size: clamp(40px, 5.6vw, 78px);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
       font-weight: 400;
-      color: var(--ink);
+      color: #191917;
       text-wrap: balance;
     }
-    .display .soft { color: #6A726D; font-style: italic; }
-    .section-head { max-width: 760px; margin-bottom: 56px; }
-    .section-head .display { margin-bottom: 22px; }
-    .section-head .lead { font-size: 19px; line-height: 1.8; color: var(--ink-muted); max-width: 620px; text-wrap: pretty; }
-    .section-head.centered { margin-left: auto; margin-right: auto; text-align: center; }
-    .section-head.centered .lead { margin-left: auto; margin-right: auto; }
-    .section-head.centered .eyebrow { justify-content: center; }
+    .display .soft { color: #68756E; font-style: italic; }
+    .section-head { max-width: 980px; margin-bottom: 64px; }
+    .section-head .display { margin-bottom: 24px; }
+    .section-head .lead { font-size: 20px; line-height: 1.85; color: #5B5A56; max-width: 680px; text-wrap: pretty; }
+    .section-head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 64px; }
+    .section-head-row .section-head { margin-bottom: 0; }
 
-    /* SCROLL STORY (the "wall") */
-    .story {
-      position: relative;
-      background: #1C1C1A;
-      color: #F5F4F0;
-      border-top: 1px solid #2A2A28;
-      border-bottom: 1px solid #2A2A28;
-      padding: 0;
-      min-height: 100svh; /* JS extends */
+    /* LOGO / TRUST STRIP */
+    .logo-strip { padding: 34px 0 40px; border-bottom: 1px solid var(--line); background: #F6F4EF; }
+    .logo-strip-inner { display: grid; grid-template-columns: auto 1fr; gap: 28px 40px; align-items: center; }
+    .logo-strip-label { font-size: 14px; font-weight: 600; color: #666460; white-space: nowrap; }
+    .logo-marquee { overflow: hidden; min-width: 0; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+    .logo-marquee-track { display: flex; align-items: center; gap: 18px 42px; width: max-content; animation: marquee 42s linear infinite; }
+    .logo-marquee:hover .logo-marquee-track { animation-play-state: paused; }
+    .logo-item { font-size: 15px; font-weight: 600; color: #6A6863; letter-spacing: -0.01em; white-space: nowrap; display: inline-flex; align-items: center; gap: 12px; }
+    .logo-item::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #B8C7BE; flex-shrink: 0; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* OUTCOME STRIP */
+    .outcomes { padding: 0; background: #F6F4EF; border-bottom: 1px solid var(--line); }
+    .outcomes-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .outcome { padding: 40px 32px 44px 0; margin-right: 32px; border-right: 1px solid var(--line); }
+    .outcome:last-child { border-right: 0; margin-right: 0; padding-right: 0; padding-left: 8px; }
+    .outcome-value {
+      font-family: var(--serif);
+      font-size: clamp(34px, 3.6vw, 54px);
+      line-height: 1; letter-spacing: -0.04em; color: #2E4A40; margin-bottom: 14px;
     }
-    .story-sticky {
+    .outcome-label { font-size: 15px; line-height: 1.75; color: #666460; max-width: 260px; }
+
+    /* STATEMENT / PINNED STORY */
+    .statement { position: relative; background: #161615; color: #F3F2EE; padding: 0; min-height: 100svh; }
+    .statement-sticky {
       position: sticky; top: 0; min-height: 100svh;
-      display: flex; align-items: center; padding: 92px 0 72px;
-      overflow: clip; isolation: isolate;
+      display: flex; align-items: center;
+      padding: 120px 0 90px;
+      overflow: clip;
     }
-    .story-glow {
-      position: absolute;
-      width: 56vw; height: 56vw; max-width: 780px; max-height: 780px;
-      right: -12vw; top: 8%; border-radius: 50%;
-      background: radial-gradient(circle, rgba(104, 163, 136, 0.22) 0%, rgba(104,163,136,0.0) 68%);
-      pointer-events: none; filter: blur(12px);
-      transition: transform 600ms var(--ease-out), opacity 600ms ease;
+    .statement-glow {
+      position: absolute; width: min(60vw, 900px); height: min(60vw, 900px);
+      right: -10vw; top: 0; border-radius: 50%;
+      background: radial-gradient(circle, rgba(120, 176, 148, 0.26) 0%, rgba(120,176,148,0.0) 68%);
+      filter: blur(10px); pointer-events: none;
+      transition: transform 700ms var(--ease-out), opacity 700ms ease;
     }
-    .story-grain {
-      position: absolute; inset: 0; pointer-events: none; opacity: 0.05;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 180px 180px;
-    }
-    .story-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr);
-      gap: 44px; align-items: start; width: 100%; position: relative;
-    }
-    .story-side { padding-top: 10px; position: relative; }
-    .story-side .eyebrow { color: #A7B3AC; margin-bottom: 20px; }
-    .story-side .eyebrow-line { background: #6F8A7F; }
-    .story-side-title {
+    .statement-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: end; position: relative; z-index: 1; }
+    .statement .eyebrow { color: #A5B2AB; margin-bottom: 24px; }
+    .statement .eyebrow .eyebrow-line { background: #708A7F; }
+    .statement-title {
       font-family: var(--serif);
-      font-size: clamp(28px, 3.2vw, 42px);
-      line-height: 1.16; letter-spacing: -0.025em;
-      color: #F1F1EE; margin-bottom: 18px; font-weight: 400; max-width: 340px;
+      font-size: clamp(44px, 5.6vw, 88px);
+      line-height: 0.96; letter-spacing: -0.045em; font-weight: 400;
+      color: #F5F4F0; margin-bottom: 28px;
+      max-width: 760px;
     }
-    .story-side p { font-size: 16px; line-height: 1.85; color: #A8ACA8; max-width: 300px; }
-    .story-progress {
-      margin-top: 34px; display: flex; align-items: center; gap: 14px;
-      font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8E9A95;
-    }
-    .story-progress-track { width: 132px; height: 2px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; position: relative; flex-shrink: 0; }
-    .story-progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #7FB89D, #D8EAE2); border-radius: 999px; transition: width 220ms var(--ease-out); }
-    .story-step-dots { display: flex; align-items: center; gap: 8px; margin-top: 18px; }
-    .story-step-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.18); border: 0; padding: 0; transition: transform 260ms ease, background-color 260ms ease, box-shadow 260ms ease; }
-    .story-step-dot.is-done { background: rgba(157, 201, 180, 0.55); }
-    .story-step-dot.is-current { background: #A8D6C0; transform: scale(1.35); box-shadow: 0 0 0 4px rgba(168, 214, 192, 0.10); }
+    .statement-title .soft { color: #93A89E; font-style: italic; }
+    .statement-lead { font-size: 20px; line-height: 1.85; color: #A7ACA7; max-width: 560px; margin-bottom: 34px; }
+    .statement-actions { display: flex; align-items: center; gap: 16px 26px; flex-wrap: wrap; }
+    .statement-note { font-size: 14px; color: #99A29D; }
 
-    .story-lines {
-      padding: 6px 0; position: relative; min-height: min(62vh, 640px);
-      display: flex; flex-direction: column; justify-content: center;
+    .statement-right { padding: 10px 0 0; }
+    .statement-points { display: grid; gap: 0; border-top: 1px solid rgba(255,255,255,0.12); }
+    .statement-point {
+      display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 18px;
+      padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,0.12);
+      align-items: start;
+      opacity: 0.28; transform: translateY(18px);
+      transition: opacity 600ms var(--ease-out), transform 700ms var(--ease-out);
     }
-    .story-line {
+    .statement-point.is-active { opacity: 1; transform: translateY(0); }
+    .statement-point-num { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #8FA79C; padding-top: 10px; font-variant-numeric: tabular-nums; }
+    .statement-point h3 {
       font-family: var(--serif);
-      font-size: clamp(36px, 5.2vw, 74px);
-      line-height: 1.08; letter-spacing: -0.038em; font-weight: 400; color: #F3F2EE;
-      margin: 0; padding: 0.16em 0; display: flex; align-items: flex-start; gap: 0.42em;
-      transition: opacity 700ms var(--ease-out), transform 800ms var(--ease-out), filter 800ms var(--ease-out), color 500ms ease, max-height 760ms var(--ease-out), margin 760ms var(--ease-out), padding 760ms var(--ease-out);
-      will-change: opacity, transform, filter; max-height: 4.5em; overflow: hidden;
+      font-size: clamp(28px, 3.4vw, 48px);
+      line-height: 1.12; letter-spacing: -0.03em; font-weight: 400; color: #F2F1ED;
+      margin-bottom: 10px;
     }
-    .story-line-index {
-      font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
-      color: #7F948B; min-width: 2.2em; padding-top: 1.75em; flex-shrink: 0;
-      transition: color 500ms ease, opacity 500ms ease, transform 500ms var(--ease-out); opacity: 0.85;
-    }
-    .story-line-text { display: inline-block; }
-    .story-line .muted { color: #8EA39A; font-style: italic; transition: color 500ms ease; }
-    .story.story-js .story-line.is-locked {
-      opacity: 0; filter: blur(16px); transform: translateY(34px) scale(0.985);
-      max-height: 0; padding-top: 0; padding-bottom: 0; margin: 0; pointer-events: none;
-    }
-    .story.story-js .story-line.is-next {
-      opacity: 0; filter: blur(16px); transform: translateY(28px) scale(0.985);
-      max-height: 0; padding-top: 0; padding-bottom: 0; margin: 0; pointer-events: none;
-    }
-    .story.story-js .story-line.is-active {
-      opacity: 1; filter: blur(0); transform: translateY(0) scale(1); color: #F7F7F4; max-height: 4.5em;
-      text-shadow: 0 0 140px rgba(168, 214, 192, 0.10);
-    }
-    .story.story-js .story-line.is-active .story-line-index { color: #A8D2C0; opacity: 1; }
-    .story.story-js .story-line.is-past {
-      opacity: 0; filter: blur(10px); transform: translateY(-18px) scale(0.985);
-      color: #BFC4C1; max-height: 0; padding-top: 0; padding-bottom: 0; margin: 0; pointer-events: none;
-    }
-    .story.story-js .story-line.is-past .story-line-index { color: #6F827A; opacity: 0; }
-    .story.story-js .story-line.final-line.is-active { color: #F8F8F5; }
-    .story.story-js .story-line.final-line.is-active .muted { color: #A8D8C2; }
+    .statement-point p { font-size: 16px; line-height: 1.85; color: #A6ABA7; max-width: 560px; }
+    .statement.is-static .statement-point { opacity: 1; transform: none; }
 
-    .story-lock {
-      margin-top: 28px; display: inline-flex; align-items: center; gap: 12px;
-      padding: 10px 14px; border: 1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.03);
-      border-radius: 999px; color: #AAB6B0; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      transition: border-color 400ms ease, background-color 400ms ease, color 400ms ease, transform 400ms ease, box-shadow 400ms ease;
-      box-shadow: 0 0 0 0 rgba(168, 214, 192, 0);
-    }
-    .story.is-in-wall .story-lock { border-color: rgba(152, 196, 173, 0.20); box-shadow: 0 0 0 4px rgba(168, 214, 192, 0.04); }
-    .story-lock-icon { position: relative; width: 18px; height: 18px; color: #A9D1BE; flex-shrink: 0; }
-    .story-lock-icon svg { position: absolute; inset: 0; transition: opacity 350ms ease, transform 450ms var(--ease-out); }
-    .story-lock-open { opacity: 0; transform: translateY(4px) scale(0.9); }
-    .story-lock-closed { opacity: 1; transform: translateY(0) scale(1); }
-    .story-lock.is-unlocked { color: #BBD8CA; border-color: rgba(152, 196, 173, 0.28); background: rgba(104, 163, 136, 0.08); }
-    .story-lock.is-unlocked .story-lock-closed { opacity: 0; transform: translateY(-4px) scale(0.9); }
-    .story-lock.is-unlocked .story-lock-open { opacity: 1; transform: translateY(0) scale(1); }
-    .story-lock-label { white-space: nowrap; }
-
-    .story-gate {
-      margin-top: 34px; display: flex; align-items: center; gap: 16px; color: #9CA7A1;
-      font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-      transition: opacity 400ms ease, transform 400ms ease; min-height: 20px;
-    }
-    .story-gate-track { width: 160px; height: 1px; background: rgba(255,255,255,0.14); position: relative; overflow: hidden; flex-shrink: 0; }
-    .story-gate-track::after {
-      content: ""; position: absolute; top: 0; left: -30%; width: 30%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(180, 220, 202, 0.95), transparent);
-      animation: gateSweep 1.8s ease-in-out infinite;
-    }
-    @keyframes gateSweep { 0% { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateX(620%); opacity: 0; } }
-    .story.is-complete .story-gate { opacity: 0.55; }
-    .story.is-complete .story-gate-track::after { animation: none; opacity: 0; }
-
-    .story-cta-row {
-      margin-top: 30px; display: flex; align-items: center; gap: 20px 28px; flex-wrap: wrap;
-      opacity: 0; transform: translateY(18px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
-      pointer-events: none;
-    }
-    .story-cta-row.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
-    .story-cta-note { font-size: 15px; color: #A8ACA8; line-height: 1.7; }
-    .story-skip { margin-top: 22px; font-size: 12px; color: #7F8A85; background: transparent; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(127,138,133,0.45); cursor: pointer; align-self: flex-start; transition: color var(--transition), opacity 300ms ease; }
-    .story-skip:hover { color: #B7C4BE; text-decoration-color: rgba(183,196,190,0.55); }
-    .story.is-complete .story-skip { opacity: 0.35; }
-
-    /* VALUE / BENTO CARDS */
-    .value-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .value-card {
-      background: #FFFFFF;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 32px 30px;
+    /* CAPABILITIES / BENTO */
+    .cap-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 22px; }
+    .cap-card {
+      background: #FFFFFF; border: 1px solid var(--line); border-radius: 28px;
+      padding: 34px 32px; min-width: 0; position: relative; overflow: hidden;
       transition: transform 320ms ease, box-shadow 320ms ease, border-color 320ms ease;
-      position: relative;
-      overflow: hidden;
-      transform-style: preserve-3d;
     }
-    .value-card::before {
-      content: "";
-      position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, rgba(47,106,87,0.0), rgba(47,106,87,0.55), rgba(47,106,87,0.0));
-      opacity: 0; transition: opacity 320ms ease;
-    }
-    .value-card::after {
-      content: "";
-      position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), rgba(232,243,238,0.7), transparent 55%);
+    .cap-card:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(25,25,23,0.07); border-color: #CBD6CF; }
+    .cap-card::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 30%), rgba(232,243,238,0.75), transparent 55%);
       opacity: 0; transition: opacity 350ms ease;
     }
-    .value-card:hover { box-shadow: 0 14px 36px rgba(30,30,28,0.08); border-color: #CBD6CF; }
-    .value-card:hover::before { opacity: 1; }
-    .value-card:hover::after { opacity: 1; }
-    .value-icon {
-      width: 50px; height: 50px;
+    .cap-card:hover::after { opacity: 1; }
+    .cap-card > * { position: relative; z-index: 1; }
+    .cap-card.span-7 { grid-column: span 7; }
+    .cap-card.span-5 { grid-column: span 5; }
+    .cap-card.span-4 { grid-column: span 4; }
+    .cap-icon {
+      width: 52px; height: 52px; border-radius: 16px;
       background: var(--accent-pale); border: 1px solid var(--accent-line);
-      border-radius: 14px; display: flex; align-items: center; justify-content: center;
-      color: var(--accent); margin-bottom: 24px;
-      transition: transform 320ms ease, background-color 320ms ease;
-      position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: center; color: var(--accent);
+      margin-bottom: 24px;
     }
-    .value-card:hover .value-icon { transform: translateY(-2px) scale(1.02); }
-    .value-icon svg { width: 22px; height: 22px; }
-    .value-index { position: absolute; top: 26px; right: 28px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #A7A39C; font-variant-numeric: tabular-nums; z-index: 1; }
-    .value-card h3 { font-size: 24px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; color: var(--ink); margin-bottom: 12px; position: relative; z-index: 1; }
-    .value-card p { font-size: 15px; line-height: 1.8; color: var(--ink-muted); max-width: 300px; position: relative; z-index: 1; }
-
-    /* FEATURE SPLIT */
-    .feature-row { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 24px; align-items: stretch; }
-    .feature-copy { padding: 22px 0; display: flex; flex-direction: column; justify-content: center; max-width: 520px; }
-    .feature-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #6A716C; margin-bottom: 22px; }
-    .feature-copy h3 { font-family: var(--serif); font-size: clamp(34px, 4.4vw, 52px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 400; color: var(--ink); margin-bottom: 22px; text-wrap: balance; }
-    .feature-copy h3 .soft { color: #68756E; font-style: italic; }
-    .feature-copy > p { font-size: 17px; line-height: 1.85; color: var(--ink-muted); margin-bottom: 28px; max-width: 460px; }
-    .check-list { display: grid; gap: 14px; }
-    .check-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; line-height: 1.75; color: #4F4E49; }
-    .check-list svg { flex-shrink: 0; color: var(--accent); margin-top: 2px; }
-
-    .feature-visual {
-      background: #EFEEEA;
-      border: 1px solid #DDDAD3;
-      border-radius: 28px;
-      padding: 34px;
-      min-height: 520px;
-      display: flex; align-items: center; justify-content: center;
-      position: relative; overflow: hidden;
+    .cap-icon svg { width: 22px; height: 22px; }
+    .cap-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7A72; margin-bottom: 16px; }
+    .cap-card h3 { font-size: 30px; line-height: 1.15; letter-spacing: -0.025em; font-weight: 700; color: #191917; margin-bottom: 12px; max-width: 520px; }
+    .cap-card p { font-size: 16px; line-height: 1.85; color: #5E5D58; max-width: 520px; }
+    .cap-visual {
+      margin-top: 28px; padding: 20px; background: #F7F6F3; border: 1px solid #EAE8E2; border-radius: 20px;
+      min-height: 180px;
     }
-    .feature-visual::before {
-      content: ""; position: absolute; width: 420px; height: 420px; right: -100px; top: -80px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(183, 210, 196, 0.65) 0%, rgba(183,210,196,0) 72%);
-      pointer-events: none;
+    .cap-list { display: grid; gap: 10px; }
+    .cap-list li {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 16px; background: #FFFFFF; border: 1px solid #EAE8E3; border-radius: 12px;
+      font-size: 14px; color: #3F3E3A;
     }
-    .feature-visual-inner { width: 100%; max-width: 560px; position: relative; }
+    .cap-list .meta { font-size: 12px; font-weight: 700; color: #5E766B; background: #EEF5F1; border: 1px solid #D9E7DF; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+    .cap-list .meta.muted { color: #746F68; background: #F6F4F0; border-color: #E7E3DC; }
 
-    .inbox-mock { background: #FFFFFF; border: 1px solid #D9D7D1; border-radius: 20px; box-shadow: var(--shadow-lg); overflow: hidden; }
-    .inbox-mock-head { padding: 16px 20px; border-bottom: 1px solid #EAE8E3; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #FCFCFA; }
-    .inbox-mock-title { font-size: 13px; font-weight: 700; color: #5C5A55; }
-    .inbox-mock-count { font-size: 11px; font-weight: 700; color: #5A6A62; background: #F0F1EE; border: 1px solid #E4E5E1; padding: 6px 10px; border-radius: 999px; }
-    .inbox-list { padding: 10px; display: grid; gap: 8px; }
-    .inbox-item { padding: 16px 16px; border-radius: 14px; border: 1px solid #EBEAE6; background: #FFFFFF; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: start; cursor: pointer; transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease, opacity 220ms ease; }
-    .inbox-item:hover { transform: translateY(-1px); border-color: #D7DDD9; }
-    .inbox-item:focus-visible { outline: 2px solid rgba(46,106,86,0.35); outline-offset: 2px; }
-    .inbox-item.is-active { background: #F6FAF8; border-color: #D4E4DA; box-shadow: 0 1px 2px rgba(42,42,39,0.03); }
-    .inbox-item.is-dim { background: #FBFAF8; }
-    .inbox-dot { width: 9px; height: 9px; border-radius: 50%; background: #CFCBC4; margin-top: 5px; }
-    .inbox-item.is-active .inbox-dot { background: #67A989; box-shadow: 0 0 0 4px rgba(103,169,137,0.12); }
-    .inbox-item.is-dim .inbox-dot { background: #DAD7D1; }
-    .inbox-from { display: block; font-size: 14px; font-weight: 700; color: #353432; margin-bottom: 4px; letter-spacing: -0.01em; }
-    .inbox-subj { display: block; font-size: 13px; line-height: 1.65; color: #706D67; }
-    .inbox-tag { font-size: 11px; font-weight: 700; padding: 7px 10px; border-radius: 999px; white-space: nowrap; align-self: center; }
-    .inbox-tag.ready { color: #3E6D5A; background: #EDF5F1; border: 1px solid #D8E7DF; }
-    .inbox-tag.review { color: #7A6648; background: #FAF6EF; border: 1px solid #EBE2D2; }
-    .inbox-tag.new { color: #6A6863; background: #F5F4F1; border: 1px solid #E5E3DE; }
+    /* INTERACTIVE DEMO */
+    .demo-section { background: #F2EFEB; border-top: 1px solid #DDDAD3; border-bottom: 1px solid #DDDAD3; }
+    .demo-layout { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr); gap: 44px; align-items: start; }
+    .demo-copy .display { margin-bottom: 22px; }
+    .demo-copy .lead { font-size: 19px; line-height: 1.85; color: #5B5A56; margin-bottom: 28px; max-width: 520px; }
+    .demo-pills { display: grid; gap: 10px; max-width: 520px; }
+    .demo-pill {
+      padding: 18px 18px; border-radius: 16px; border: 1px solid #DAD7D0; background: rgba(255,255,255,0.55);
+      text-align: left; display: flex; align-items: flex-start; gap: 14px;
+      transition: all 240ms ease; cursor: pointer;
+    }
+    .demo-pill:hover { background: #FFFFFF; border-color: #CFCBC3; transform: translateY(-1px); }
+    .demo-pill.is-active { background: #FFFFFF; border-color: #C9DAD1; box-shadow: 0 8px 24px rgba(25,25,23,0.05); }
+    .demo-pill-dot { width: 10px; height: 10px; border-radius: 50%; background: #CFCBC4; margin-top: 6px; flex-shrink: 0; transition: all 220ms ease; }
+    .demo-pill.is-active .demo-pill-dot { background: #62A386; box-shadow: 0 0 0 5px rgba(98,163,134,0.12); }
+    .demo-pill strong { display: block; font-size: 15px; font-weight: 700; color: #2E2E2C; margin-bottom: 4px; }
+    .demo-pill span { display: block; font-size: 13px; line-height: 1.7; color: #6E6B65; }
+    .demo-copy-note { margin-top: 26px; font-size: 14px; line-height: 1.75; color: #6A6862; max-width: 480px; }
+    .demo-copy-note a { color: #4E635A; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #B9C8C1; }
 
-    /* BEFORE / AFTER */
-    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .compare-card { padding: 36px 32px; border-radius: 22px; border: 1px solid var(--line); min-width: 0; transition: transform 320ms ease, box-shadow 320ms ease, opacity 320ms ease, border-color 320ms ease, filter 320ms ease; }
-    .compare-card:hover { transform: translateY(-2px); }
-    .compare-card.before { background: #F7F6F3; }
-    .compare-card.after { background: #F3F8F5; border-color: #D4E4DA; box-shadow: 0 1px 2px rgba(47,106,87,0.04); }
-    .compare-label { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; }
-    .compare-card.before .compare-label { color: #7A766F; }
-    .compare-card.after .compare-label { color: #3E6E5A; }
-    .compare-card h3 { font-size: 24px; line-height: 1.25; letter-spacing: -0.015em; font-weight: 700; color: var(--ink); margin-bottom: 24px; }
-    .compare-list { display: grid; gap: 16px; }
-    .compare-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; line-height: 1.75; color: #585753; }
-    .compare-icon { width: 20px; height: 20px; border-radius: 999px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
-    .compare-card.before .compare-icon { background: #ECEAE6; color: #8A857E; }
-    .compare-card.after .compare-icon { background: #E3EFE9; color: #3E705C; }
-    .compare-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 5px; background: #EFEEEA; border: 1px solid #DDDAD4; border-radius: 999px; margin-top: 6px; position: relative; }
-    .compare-toggle-btn { padding: 10px 18px; font-size: 13px; font-weight: 700; color: #66635D; border-radius: 999px; border: 1px solid transparent; transition: all var(--transition); min-width: 110px; position: relative; z-index: 1; }
-    .compare-toggle-btn:hover { color: var(--ink); }
-    .compare-toggle-btn[aria-pressed="true"] { background: #FFFFFF; color: var(--ink); border-color: #D6D3CC; box-shadow: 0 1px 2px rgba(42,42,39,0.06); }
-    .compare.is-before .compare-card.after { opacity: 0.45; filter: saturate(0.2); }
-    .compare.is-after .compare-card.before { opacity: 0.55; }
-    .compare.is-before .compare-card.before,
-    .compare.is-after .compare-card.after { transform: translateY(-2px); }
-
-    /* CONTROL / APPROVAL */
-    .control-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 24px; align-items: center; }
-    .control-copy { max-width: 500px; }
-    .control-copy .display { margin-bottom: 22px; }
-    .control-copy .lead { font-size: 18px; line-height: 1.85; color: var(--ink-muted); margin-bottom: 28px; }
-
-    .approval-mock { background: #FFFFFF; border: 1px solid #D8D7D1; border-radius: 24px; padding: 28px; box-shadow: var(--shadow-lg); max-width: 620px; margin-left: auto; transition: transform 320ms ease, box-shadow 320ms ease; }
-    .approval-mock:hover { transform: translateY(-2px); box-shadow: var(--shadow-xl); }
-    .approval-mock-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid #EAE8E3; }
-    .approval-mock-top .who { display: flex; align-items: center; gap: 12px; }
-    .avatar { width: 38px; height: 38px; border-radius: 11px; background: #EEF4F1; border: 1px solid #D8E6DF; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 14px; font-weight: 800; flex-shrink: 0; }
-    .approval-mock-top strong { display: block; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
-    .approval-mock-top span { font-size: 12px; color: #746F68; }
-    .approval-card { padding: 22px; background: #F8F8F6; border: 1px solid #E7E5E0; border-radius: 16px; transition: background-color 280ms ease, border-color 280ms ease; }
-    .approval-card-label { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #7A766F; margin-bottom: 12px; }
-    .approval-card p { font-size: 16px; line-height: 1.75; color: #3F3E3A; }
-    .approval-card .small { margin-top: 12px; font-size: 13px; color: #726E68; line-height: 1.7; }
-    .approval-actions-row { display: flex; align-items: center; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+    .demo-stage {
+      background: #FFFFFF; border: 1px solid #D8D6CF; border-radius: 30px; box-shadow: var(--shadow-xl);
+      overflow: hidden; min-width: 0;
+    }
+    .demo-stage-top {
+      padding: 18px 24px; border-bottom: 1px solid #E7E5E0; background: #FCFCFA;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .demo-stage-top-left { display: flex; align-items: center; gap: 12px; }
+    .demo-stage-title { font-size: 14px; font-weight: 700; color: #575552; }
+    .demo-stage-badge { padding: 7px 12px; font-size: 11px; font-weight: 700; color: #3E6E5A; background: #EEF6F2; border: 1px solid #D6E6DD; border-radius: 999px; }
+    .demo-stage-body { padding: 28px; display: grid; gap: 18px; }
+    .demo-pane { padding: 22px; border-radius: 18px; border: 1px solid #E6E4DE; background: #F8F7F4; }
+    .demo-pane.result { background: #FFFFFF; border-color: #D7E4DC; }
+    .demo-pane-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #7A766F; margin-bottom: 12px; display: block; }
+    .demo-pane p { font-size: 17px; line-height: 1.8; color: #3E3D3A; }
+    .demo-pane.input p { font-family: var(--serif); font-size: 22px; line-height: 1.7; letter-spacing: -0.01em; }
+    .demo-pane.result .result-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+    .demo-pane.result h4 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; color: #1F1F1D; margin: 0; }
+    .demo-pane.result .result-status { padding: 7px 12px; font-size: 12px; font-weight: 700; color: #3E6E5A; background: #EEF6F2; border: 1px solid #D6E6DD; border-radius: 999px; white-space: nowrap; }
+    .demo-rows { display: grid; gap: 0; margin-top: 8px; }
+    .demo-row { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px dashed #E5E3DE; font-size: 14px; }
+    .demo-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .demo-row .k { color: #716D66; }
+    .demo-row .v { color: #232321; font-weight: 650; text-align: right; }
+    .demo-row .v.good { color: #3E6E5A; }
+    .demo-actions { display: flex; align-items: center; gap: 10px; margin-top: 20px; padding-top: 18px; border-top: 1px solid #EAE8E3; flex-wrap: wrap; }
     .btn-approve, .btn-hold {
-      padding: 11px 16px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      padding: 12px 18px; border-radius: 10px; font-size: 13px; font-weight: 700;
       border: 1px solid transparent; display: inline-flex; align-items: center; gap: 8px;
       cursor: pointer; transition: all var(--transition);
     }
@@ -711,86 +605,142 @@
     .btn-approve:hover { background: var(--accent-hover); transform: translateY(-1px); }
     .btn-hold { background: #FFFFFF; color: #55524D; border-color: #D8D5CF; }
     .btn-hold:hover { background: #FAFAF8; border-color: #C9C5BE; }
-    .approval-note { margin-top: 16px; padding-top: 16px; border-top: 1px solid #EAE8E3; font-size: 13px; color: #6D6963; display: flex; align-items: center; gap: 10px; line-height: 1.6; }
-    .approval-note svg { color: var(--accent); flex-shrink: 0; }
-    .approval-mock.is-approved .approval-card { background: #F4F9F6; border-color: #D3E5DA; }
-    .approval-mock.is-held .approval-card { background: #FBFAF7; border-color: #E3DDD3; }
-    .approval-status { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; font-size: 12px; font-weight: 700; color: #356A57; background: #EEF6F2; border: 1px solid #D5E6DD; border-radius: 999px; white-space: nowrap; flex-shrink: 0; transition: all var(--transition); }
-    .approval-status-dot { width: 6px; height: 6px; border-radius: 50%; background: #5BA483; }
-    .approval-mock.is-approved .approval-status { color: #2F6A56; background: #EAF4EF; }
-    .approval-mock.is-held .approval-status { color: #7A6A55; background: #F8F4EE; border-color: #EAE1D4; }
-    .approval-mock.is-held .approval-status-dot { background: #C8A47A; }
-    .approval-mock.is-approved .btn-approve { box-shadow: 0 0 0 2px rgba(47,106,87,0.12); }
-    .approval-mock.is-held .btn-hold { border-color: #CFC6B8; background: #F7F5F1; }
-    .approval-feedback { margin-top: 14px; font-size: 13px; color: #4F7A68; line-height: 1.6; min-height: 1.6em; opacity: 0; transform: translateY(4px); transition: opacity 260ms ease, transform 260ms ease; }
-    .approval-mock.is-held .approval-feedback { color: #7A6E61; }
-    .approval-feedback.show { opacity: 1; transform: translateY(0); }
+    .demo-feedback { margin-left: auto; font-size: 13px; color: #5E766B; line-height: 1.6; min-height: 1.6em; opacity: 0; transform: translateY(4px); transition: opacity 260ms ease, transform 260ms ease; }
+    .demo-feedback.show { opacity: 1; transform: translateY(0); }
+    .demo-stage.is-held .demo-pane.result { background: #FCFBF8; border-color: #E3DDD3; }
+    .demo-stage.is-held .result-status { color: #7A6A55; background: #F8F4EE; border-color: #EAE1D4; }
+    .demo-stage.is-held .demo-feedback { color: #7A6E61; }
+
+    /* BEFORE / AFTER */
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .compare-card { padding: 40px 36px; border-radius: 28px; border: 1px solid var(--line); min-width: 0; transition: transform 320ms ease, box-shadow 320ms ease, opacity 320ms ease, border-color 320ms ease, filter 320ms ease; }
+    .compare-card:hover { transform: translateY(-2px); }
+    .compare-card.before { background: #F7F6F3; }
+    .compare-card.after { background: #F3F8F5; border-color: #D4E4DA; box-shadow: 0 1px 2px rgba(47,106,87,0.04); }
+    .compare-label { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 22px; }
+    .compare-card.before .compare-label { color: #7A766F; }
+    .compare-card.after .compare-label { color: #3E6E5A; }
+    .compare-card h3 { font-size: 30px; line-height: 1.2; letter-spacing: -0.025em; font-weight: 700; color: #191917; margin-bottom: 28px; }
+    .compare-list { display: grid; gap: 16px; }
+    .compare-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.8; color: #565552; }
+    .compare-icon { width: 22px; height: 22px; border-radius: 999px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .compare-card.before .compare-icon { background: #ECEAE6; color: #8A857E; }
+    .compare-card.after .compare-icon { background: #E3EFE9; color: #3E705C; }
+    .compare-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 5px; background: #EFEEEA; border: 1px solid #DDDAD4; border-radius: 999px; margin-top: 6px; }
+    .compare-toggle-btn { padding: 11px 20px; font-size: 13px; font-weight: 700; color: #66635D; border-radius: 999px; border: 1px solid transparent; transition: all var(--transition); min-width: 120px; }
+    .compare-toggle-btn:hover { color: var(--ink); }
+    .compare-toggle-btn[aria-pressed="true"] { background: #FFFFFF; color: var(--ink); border-color: #D6D3CC; box-shadow: 0 1px 2px rgba(42,42,39,0.06); }
+    .compare.is-before .compare-card.after { opacity: 0.45; filter: saturate(0.2); }
+    .compare.is-after .compare-card.before { opacity: 0.55; }
+    .compare.is-before .compare-card.before,
+    .compare.is-after .compare-card.after { transform: translateY(-2px); }
+
+    /* CONTROL */
+    .control-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 32px; align-items: center; }
+    .control-copy { max-width: 560px; }
+    .control-copy .display { margin-bottom: 22px; }
+    .control-copy .lead { font-size: 19px; line-height: 1.85; color: #5B5A56; margin-bottom: 30px; }
+    .control-points { display: grid; gap: 18px; }
+    .control-point { display: flex; gap: 14px; align-items: flex-start; }
+    .control-point-icon { width: 38px; height: 38px; border-radius: 12px; background: var(--accent-pale); border: 1px solid var(--accent-line); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .control-point h3 { font-size: 17px; font-weight: 700; color: #1F1F1D; margin-bottom: 4px; letter-spacing: -0.01em; }
+    .control-point p { font-size: 15px; line-height: 1.75; color: #64625D; max-width: 420px; }
+
+    .control-visual { position: relative; }
+    .control-card {
+      background: #FFFFFF; border: 1px solid #D8D6CF; border-radius: 30px; box-shadow: var(--shadow-xl);
+      padding: 34px; max-width: 760px; margin-left: auto;
+    }
+    .control-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 22px; border-bottom: 1px solid #E8E6E1; margin-bottom: 22px; }
+    .control-card-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #7A766F; margin-bottom: 8px; display: block; }
+    .control-card h3 { font-family: var(--serif); font-size: 34px; line-height: 1.15; letter-spacing: -0.025em; color: #1F1F1D; font-weight: 400; }
+    .control-badge { padding: 9px 14px; font-size: 12px; font-weight: 700; color: #3E6E5A; background: #EEF6F2; border: 1px solid #D6E6DD; border-radius: 999px; white-space: nowrap; }
+    .control-rows { display: grid; gap: 14px; }
+    .control-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px dashed #E5E3DE; align-items: start; }
+    .control-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .control-row .k { font-size: 13px; font-weight: 700; color: #6F6C66; letter-spacing: 0.01em; }
+    .control-row .v { font-size: 15px; line-height: 1.75; color: #3A3936; }
+    .control-card-bottom { margin-top: 24px; padding-top: 20px; border-top: 1px solid #E8E6E1; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .control-card-note { font-size: 14px; color: #6A6863; display: flex; align-items: center; gap: 10px; }
+    .control-card-note svg { color: var(--accent); flex-shrink: 0; }
 
     /* STEPS */
-    .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 24px; background: #FFFFFF; overflow: hidden; }
-    .step { padding: 34px 30px; border-right: 1px solid var(--line); min-width: 0; transition: background-color 280ms ease; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 28px; background: #FFFFFF; overflow: hidden; }
+    .step { padding: 38px 34px; border-right: 1px solid var(--line); min-width: 0; transition: background-color 280ms ease; }
     .step:last-child { border-right: 0; }
     .step:hover { background: #FAFAF8; }
-    .step-num { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 30px; padding: 0 10px; border-radius: 999px; background: #F3F5F2; border: 1px solid #E3E5E1; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #5E6A64; margin-bottom: 24px; font-variant-numeric: tabular-nums; }
-    .step h3 { font-size: 22px; line-height: 1.25; letter-spacing: -0.015em; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
-    .step p { font-size: 15px; line-height: 1.8; color: var(--ink-muted); max-width: 290px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; height: 32px; padding: 0 12px; border-radius: 999px; background: #F3F5F2; border: 1px solid #E3E5E1; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #5E6A64; margin-bottom: 28px; font-variant-numeric: tabular-nums; }
+    .step h3 { font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; color: #191917; margin-bottom: 12px; }
+    .step p { font-size: 16px; line-height: 1.85; color: #5E5D58; max-width: 340px; }
 
     /* FAQ */
-    .faq-layout { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr); gap: 40px; align-items: start; }
-    .faq-intro .display { margin-bottom: 20px; }
-    .faq-intro .lead { font-size: 18px; line-height: 1.85; color: var(--ink-muted); max-width: 380px; margin-bottom: 28px; }
+    .faq-layout { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr); gap: 48px; align-items: start; }
+    .faq-intro .display { margin-bottom: 22px; }
+    .faq-intro .lead { font-size: 18px; line-height: 1.85; color: #5B5A56; max-width: 400px; margin-bottom: 30px; }
     .faq-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
     .faq-contact a { font-size: 15px; color: #4E635A; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #B9C8C1; }
     .faq-contact a:hover { color: var(--accent); text-decoration-color: #8BA99A; }
     .faq-list { border-top: 1px solid #DCD9D2; }
     .faq-item { border-bottom: 1px solid #DCD9D2; }
-    .faq-q { width: 100%; padding: 24px 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; text-align: left; font-size: 18px; line-height: 1.45; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; cursor: pointer; }
+    .faq-q { width: 100%; padding: 26px 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; text-align: left; font-size: 19px; line-height: 1.45; font-weight: 600; color: #191917; letter-spacing: -0.01em; cursor: pointer; }
     .faq-q:hover { color: #3C3C39; }
     .faq-icon { width: 24px; height: 24px; position: relative; flex-shrink: 0; margin-top: 2px; color: #6A6964; }
     .faq-icon::before, .faq-icon::after { content: ""; position: absolute; background: currentColor; border-radius: 2px; transition: transform 260ms ease, opacity 260ms ease; }
     .faq-icon::before { width: 14px; height: 1.5px; top: 11px; left: 5px; }
     .faq-icon::after { width: 1.5px; height: 14px; top: 5px; left: 11px; }
     .faq-q[aria-expanded="true"] .faq-icon::after { transform: scaleY(0); opacity: 0; }
-    .faq-a { padding: 0 44px 26px 0; }
+    .faq-a { padding: 0 44px 28px 0; }
     .faq-a[hidden] { display: none !important; }
-    .faq-a p { font-size: 16px; line-height: 1.85; color: var(--ink-muted); max-width: 640px; }
+    .faq-a p { font-size: 16px; line-height: 1.85; color: #5B5A56; max-width: 660px; }
 
     /* FINAL CTA */
-    .final-cta { padding: 28px 0 96px; background: var(--bg-soft); }
+    .final-cta { padding: 28px 0 100px; background: var(--bg-soft); }
     .final-cta-box {
-      background: #EEF3F0;
-      border: 1px solid #D5E2DB;
-      border-radius: 32px;
-      padding: 64px 64px;
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 40px;
+      background: #1A2A25;
+      color: #F4F4F1;
+      border: 1px solid #223833;
+      border-radius: 36px;
+      padding: 72px 72px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 48px;
       position: relative; overflow: hidden;
+      min-height: 360px;
     }
     .final-cta-box::before {
-      content: ""; position: absolute; width: 520px; height: 520px; right: -120px; top: -180px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(183, 212, 197, 0.75) 0%, rgba(183,212,197,0.0) 72%);
+      content: ""; position: absolute; width: 620px; height: 620px; right: -120px; top: -200px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(124, 180, 152, 0.28) 0%, rgba(124,180,152,0.0) 72%);
       pointer-events: none;
     }
-    .final-cta-copy { max-width: 680px; position: relative; }
-    .final-cta .eyebrow { margin-bottom: 24px; }
+    .final-cta-box::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.06;
+      background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 70% 80% at 70% 40%, black 0%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 80% at 70% 40%, black 0%, transparent 100%);
+    }
+    .final-cta-copy { max-width: 760px; position: relative; z-index: 1; }
+    .final-cta .eyebrow { margin-bottom: 26px; color: #A7B8B0; }
+    .final-cta .eyebrow-line { background: #6E8A7D; }
     .final-cta h2 {
       font-family: var(--serif);
-      font-size: clamp(38px, 5.2vw, 68px);
-      line-height: 1.06; letter-spacing: -0.035em; font-weight: 400; color: var(--ink);
-      margin-bottom: 20px; text-wrap: balance;
+      font-size: clamp(42px, 5.6vw, 82px);
+      line-height: 0.96; letter-spacing: -0.045em; font-weight: 400; color: #F6F5F2;
+      margin-bottom: 24px; text-wrap: balance;
     }
-    .final-cta h2 .soft { color: #60746A; font-style: italic; }
-    .final-cta p { font-size: 19px; line-height: 1.8; color: #56605B; max-width: 560px; }
-    .final-cta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; flex-shrink: 0; position: relative; }
-    .final-cta-actions .btn { min-width: 190px; }
-    .final-cta-note { font-size: 14px; color: #666A66; }
-    .final-cta-note a { color: #4A6158; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #AFC0B8; }
-    .final-cta-note a:hover { color: var(--accent); }
+    .final-cta h2 .soft { color: #A7C6B7; font-style: italic; }
+    .final-cta p { font-size: 20px; line-height: 1.85; color: #B8C4BE; max-width: 600px; }
+    .final-cta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; flex-shrink: 0; position: relative; z-index: 1; }
+    .final-cta-actions .btn-primary { background: #F2F6F4; color: #1A2A25; box-shadow: none; }
+    .final-cta-actions .btn-primary:hover { background: #FFFFFF; box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+    .final-cta-actions .btn { min-width: 200px; }
+    .final-cta-note { font-size: 14px; color: #A7B3AE; }
+    .final-cta-note a { color: #D5E3DC; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(213,227,220,0.35); }
+    .final-cta-note a:hover { color: #FFFFFF; }
 
     /* FOOTER */
-    .site-footer { padding: 42px 0 48px; background: var(--bg-soft); border-top: 1px solid #DDDAD4; }
-    .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; padding-bottom: 28px; border-bottom: 1px solid #DDDBD5; margin-bottom: 24px; flex-wrap: wrap; }
+    .site-footer { padding: 44px 0 52px; background: #F6F4EF; border-top: 1px solid #DDDAD4; }
+    .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; padding-bottom: 30px; border-bottom: 1px solid #DDDBD5; margin-bottom: 24px; flex-wrap: wrap; }
     .footer-brand .brand { margin-bottom: 16px; }
-    .footer-tagline { font-size: 15px; line-height: 1.75; color: #6A6964; max-width: 320px; }
+    .footer-tagline { font-size: 16px; line-height: 1.75; color: #6A6964; max-width: 340px; }
     .footer-contact { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
     .footer-contact a { font-size: 15px; color: #555552; transition: color var(--transition); }
     .footer-contact a:hover { color: var(--ink); }
@@ -803,7 +753,7 @@
     /* MOTION / REVEAL */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
+      transform: translateY(24px);
       transition: opacity 800ms var(--ease-out), transform 800ms var(--ease-out);
       transition-delay: var(--d, 0ms);
       will-change: opacity, transform;
@@ -813,7 +763,7 @@
     @keyframes heroIn { to { opacity: 1; transform: translateY(0); } }
 
     /* Split word reveal for headline */
-    .word { display: inline-block; opacity: 0; transform: translateY(0.35em) rotateX(18deg); filter: blur(4px); transform-origin: 50% 100%; transition: opacity 700ms var(--ease-out), transform 800ms var(--ease-out), filter 800ms var(--ease-out); transition-delay: var(--wd, 0ms); }
+    .word { display: inline-block; opacity: 0; transform: translateY(0.4em) rotateX(16deg); filter: blur(4px); transform-origin: 50% 100%; transition: opacity 700ms var(--ease-out), transform 800ms var(--ease-out), filter 800ms var(--ease-out); transition-delay: var(--wd, 0ms); }
     .hero h1.is-ready .word { opacity: 1; transform: translateY(0) rotateX(0); filter: blur(0); }
 
     @media (prefers-reduced-motion: reduce) {
@@ -822,93 +772,98 @@
       .reveal { opacity: 1 !important; transform: none !important; }
       .hero-anim { opacity: 1 !important; transform: none !important; animation: none !important; }
       .word { opacity: 1 !important; transform: none !important; filter: none !important; }
-      .trust-marquee-track { animation: none !important; }
+      .logo-marquee-track { animation: none !important; }
       .hero-aurora { animation: none !important; }
-      .pill-live::after { animation: none !important; }
-      .story-line, .story-line.is-locked, .story-line.is-next, .story-line.is-active, .story-line.is-past { opacity: 1 !important; filter: none !important; transform: none !important; max-height: none !important; padding: 0.18em 0 !important; }
-      .story-cta-row { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
-      .story { min-height: auto !important; }
-      .story-sticky { position: relative !important; min-height: auto !important; }
-      .story-gate, .story-skip, .scroll-cue { display: none !important; }
+      .pw-pill.live::after { animation: none !important; }
+      .pw-compose-cursor { animation: none !important; }
+      .statement-point { opacity: 1 !important; transform: none !important; }
+      .statement { min-height: auto !important; }
+      .statement-sticky { position: relative !important; min-height: auto !important; }
     }
 
     /* RESPONSIVE */
-    @media (max-width: 1180px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 24px; align-items: start; }
-      .hero-copy { max-width: 760px; padding-bottom: 0; }
-      .hero-visual { max-width: 860px; width: 100%; padding-top: 10px; }
-      .float-note-a { right: -6px; top: -10px; }
-      .float-note-b { left: -6px; }
-    }
-    @media (max-width: 980px) {
-      .value-grid { grid-template-columns: 1fr; }
-      .feature-row { grid-template-columns: 1fr; gap: 10px; }
-      .feature-copy { padding: 10px 0 0; max-width: 680px; }
-      .feature-visual { min-height: 360px; }
-      .compare { grid-template-columns: 1fr; }
+    @media (max-width: 1280px) {
+      .hero-top { grid-template-columns: 1fr; gap: 24px; align-items: start; padding-bottom: 40px; }
+      .hero-side { justify-self: start; max-width: 720px; padding-bottom: 0; }
+      .pw-body { grid-template-columns: 240px minmax(0, 1fr); min-height: 0; }
+      .pw-side { grid-column: 1 / -1; border-left: 0; border-top: 1px solid #E7E5E0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .statement-grid { grid-template-columns: 1fr; gap: 38px; }
       .control-grid { grid-template-columns: 1fr; gap: 34px; }
-      .approval-mock { margin-left: 0; max-width: 680px; }
+      .control-card { margin-left: 0; max-width: 860px; }
+    }
+    @media (max-width: 1080px) {
+      .cap-card.span-7, .cap-card.span-5, .cap-card.span-4 { grid-column: span 12; }
+      .demo-layout { grid-template-columns: 1fr; gap: 34px; }
+      .compare { grid-template-columns: 1fr; }
       .steps-grid { grid-template-columns: 1fr; }
       .step { border-right: 0; border-bottom: 1px solid var(--line); }
       .step:last-child { border-bottom: 0; }
-      .faq-layout { grid-template-columns: 1fr; gap: 32px; }
-      .final-cta-box { flex-direction: column; align-items: flex-start; padding: 44px 30px; }
-      .hero-proof { grid-template-columns: repeat(3, minmax(0,1fr)); }
-      .story-layout { grid-template-columns: 1fr; gap: 28px; }
-      .story-side-title { max-width: 680px; }
-      .story-lines { min-height: 46vh; }
+      .faq-layout { grid-template-columns: 1fr; gap: 34px; }
+      .final-cta-box { flex-direction: column; align-items: flex-start; padding: 52px 40px; min-height: 0; }
+      .outcomes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+      .outcome { padding: 28px 24px 28px 0; margin-right: 24px; margin-bottom: 0; border-bottom: 1px solid var(--line); }
+      .outcome:nth-child(2) { border-right: 0; margin-right: 0; padding-right: 0; }
+      .outcome:nth-child(3), .outcome:nth-child(4) { border-bottom: 0; padding-top: 28px; }
+      .outcome:nth-child(4) { border-right: 0; margin-right: 0; padding-right: 0; padding-left: 0; }
     }
-    @media (max-width: 760px) {
-      .container { width: min(100% - 40px, var(--max)); }
+    @media (max-width: 860px) {
+      .container, .container-wide { width: min(100% - 44px, var(--max)); }
       .nav-links, .nav-actions .nav-cta { display: none; }
       .menu-toggle { display: inline-flex; }
-      .hero { padding: 122px 0 24px; min-height: auto; }
-      .hero h1 { font-size: clamp(44px, 10.5vw, 68px); margin-bottom: 22px; }
+      .hero { padding-top: 122px; }
+      .hero h1 { font-size: clamp(48px, 11vw, 84px); }
       .hero-lead { font-size: 18px; line-height: 1.75; }
+      .pw-body { grid-template-columns: 1fr; }
+      .pw-rail { border-right: 0; border-bottom: 1px solid #E7E5E0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+      .pw-rail-label, .pw-rail-spacer, .pw-rail-note { display: none; }
+      .pw-side { grid-template-columns: 1fr; }
+      .section { padding: 84px 0; }
+      .statement-sticky { padding: 96px 0 72px; min-height: auto; }
+      .statement { min-height: auto; }
+      .statement-sticky { position: relative; }
+      .logo-strip-inner { grid-template-columns: 1fr; gap: 18px; }
+    }
+    @media (max-width: 680px) {
+      .container, .container-wide { width: min(100% - 40px, var(--max)); }
       .hero-actions { flex-direction: column; align-items: stretch; }
       .hero-actions .btn { width: 100%; }
-      .hero-proof { grid-template-columns: 1fr; gap: 16px; max-width: 420px; }
-      .proof-item { padding-bottom: 14px; border-bottom: 1px dashed #DCD8D1; }
-      .proof-item:last-child { padding-bottom: 0; border-bottom: 0; }
-      .float-note { display: none; }
-      .hero-card-body { padding: 18px; }
-      .result-head { flex-direction: column; align-items: flex-start; }
-      .result-actions { flex-direction: column; align-items: flex-start; }
-      .section { padding: 80px 0; }
-      .story-sticky { padding: 76px 0; min-height: 100svh; }
-      .story-layout { grid-template-columns: 1fr; gap: 22px; }
-      .story-side-title { max-width: none; }
-      .story-side p { max-width: none; }
-      .story-lines { min-height: 42vh; }
-      .story-line { font-size: clamp(32px, 8.6vw, 50px); line-height: 1.12; }
-      .story-line-index { padding-top: 1.1em; }
-      .story-gate-track { width: 110px; }
-      .value-card { padding: 28px 24px; }
-      .feature-visual { padding: 20px; min-height: 320px; }
+      .hero-visual-frame { padding: 14px; border-radius: 26px; }
+      .pw-top { padding: 14px 16px; flex-wrap: wrap; }
+      .pw-main { padding: 20px; }
+      .pw-main-head { flex-direction: column; align-items: flex-start; }
+      .pw-main-title { font-size: 28px; }
+      .pw-rail { grid-template-columns: 1fr; }
+      .pw-msg.incoming p { font-size: 18px; }
+      .pw-compose { flex-direction: column; align-items: flex-start; }
+      .outcomes-grid { grid-template-columns: 1fr; }
+      .outcome { border-right: 0; margin-right: 0; padding: 24px 0; border-bottom: 1px solid var(--line); }
+      .outcome:last-child { border-bottom: 0; padding-bottom: 0; }
+      .outcome:nth-child(3), .outcome:nth-child(4) { padding-top: 24px; }
+      .cap-card { padding: 28px 24px; }
+      .demo-stage-body { padding: 20px; }
+      .demo-pane.input p { font-size: 19px; }
       .compare-card { padding: 28px 24px; }
-      .approval-mock { padding: 22px; }
-      .approval-mock-top { flex-direction: column; align-items: flex-start; }
-      .faq-q { font-size: 17px; }
+      .control-card { padding: 24px; }
+      .control-row { grid-template-columns: 1fr; gap: 6px; }
+      .step { padding: 30px 24px; }
       .final-cta { padding: 16px 0 72px; }
-      .final-cta-box { padding: 40px 24px; border-radius: 26px; }
+      .final-cta-box { padding: 40px 24px; border-radius: 28px; }
       .footer-contact { align-items: flex-start; }
       .footer-bottom { flex-direction: column; align-items: flex-start; }
     }
     @media (max-width: 420px) {
-      .container { width: min(100% - 32px, var(--max)); }
-      .msg-text { font-size: 18px; }
-      .btn { padding: 15px 22px; }
-      .result-row { flex-direction: column; gap: 4px; align-items: flex-start; }
-      .result-row .v { text-align: left; }
+      .container, .container-wide { width: min(100% - 32px, var(--max)); }
+      .btn { padding: 16px 22px; }
+      .demo-row { flex-direction: column; gap: 4px; align-items: flex-start; }
+      .demo-row .v { text-align: left; }
       .compare-toggle-btn { min-width: 96px; padding: 10px 14px; }
-      .step { padding: 30px 24px; }
     }
   </style>
 </head>
 <body>
   <!-- HEADER -->
   <header class="site-header" id="site-header">
-    <div class="container">
+    <div class="container-wide">
       <div class="nav">
         <a class="brand" href="#top" aria-label="Signoff home">
           <span class="brand-mark" aria-hidden="true">
@@ -920,8 +875,8 @@
         </a>
 
         <nav class="nav-links" aria-label="Primary">
-          <a href="#story">The problem</a>
-          <a href="#services">What we handle</a>
+          <a href="#work">What we take on</a>
+          <a href="#see-it">See it in action</a>
           <a href="#how-it-works">How it works</a>
           <a href="#faq">FAQ</a>
         </nav>
@@ -936,8 +891,8 @@
 
       <div class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
         <nav>
-          <a href="#story">The problem</a>
-          <a href="#services">What we handle</a>
+          <a href="#work">What we take on</a>
+          <a href="#see-it">See it in action</a>
           <a href="#how-it-works">How it works</a>
           <a href="#faq">FAQ</a>
         </nav>
@@ -954,208 +909,261 @@
     <section class="hero" aria-label="Introduction">
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-aurora" aria-hidden="true" data-parallax="0.05"></div>
-      <div class="hero-orbit" aria-hidden="true" data-parallax="0.04"></div>
-      <div class="container">
-        <div class="hero-grid">
+      <div class="hero-orbit" aria-hidden="true" data-parallax="0.03"></div>
+
+      <div class="container-wide">
+        <div class="hero-top">
           <div class="hero-copy">
             <p class="eyebrow hero-anim" style="--d: 60ms;">
               <span class="eyebrow-line" aria-hidden="true"></span>
-              For founders who have better things to do
+              For founders who want their time back
             </p>
-
             <h1 id="hero-heading">
               <span class="line">Hand off the busywork.</span>
               <span class="line"><span class="accent-word">Keep the final say.</span></span>
             </h1>
+          </div>
 
-            <p class="hero-lead hero-anim" style="--d: 320ms;">Signoff takes the messy work off your plate and brings back clear, ready-to-approve results&mdash;so you can stay focused on building.</p>
-
-            <div class="hero-actions hero-anim" style="--d: 420ms;">
+          <div class="hero-side hero-anim" style="--d: 260ms;">
+            <p class="hero-lead">Signoff takes the messy, time-eating work off your plate &mdash; the follow-ups, the details, the loose ends &mdash; and brings back clear, ready-to-approve results. You stay focused on building. We handle the rest.</p>
+            <div class="hero-actions">
               <a class="btn btn-primary" href="https://calendar.app.google/xL8CntRyj2Uc421BA" target="_blank" rel="noopener noreferrer" data-magnetic>
                 Book a call
                 <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
               <a class="btn btn-outline" href="tel:+13178839690">Call or text (317) 883-9690</a>
             </div>
-
-            <p class="hero-note hero-anim" style="--d: 500ms;">
+            <p class="hero-note">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span>A quick intro call. No pressure.</span>
             </p>
-
-            <div class="hero-proof hero-anim" style="--d: 600ms;">
-              <div class="proof-item">
-                <p class="proof-value">Clear</p>
-                <p class="proof-label">Messy work turned into something you can review at a glance.</p>
-              </div>
-              <div class="proof-item">
-                <p class="proof-value">Off your plate</p>
-                <p class="proof-label">The follow-through handled, so you don&rsquo;t have to carry it.</p>
-              </div>
-              <div class="proof-item">
-                <p class="proof-value">Your call</p>
-                <p class="proof-label">You see it, you decide. Nothing moves without your signoff.</p>
-              </div>
-            </div>
-
-            <div class="scroll-cue hero-anim" style="--d: 720ms;" aria-hidden="true">
-              <span class="scroll-cue-line"></span>
-              <span>Scroll</span>
+            <div class="hero-proof">
+              <span class="proof-pill">More time back every week</span>
+              <span class="proof-pill">Nothing slips through</span>
+              <span class="proof-pill">You approve every move</span>
             </div>
           </div>
+        </div>
 
-          <div class="hero-visual hero-anim" style="--d: 300ms;" aria-label="Preview of messy work turned into a ready-to-approve result">
-            <div class="float-note float-note-a" aria-hidden="true" data-parallax="-0.03">
-              <div class="float-note-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div>
-                <strong>Handled for you</strong>
-                <span>The details, sorted and ready</span>
-              </div>
-            </div>
-
-            <div class="hero-card" id="hero-card">
-              <div class="hero-card-top">
-                <div class="hero-card-top-left">
+        <div class="hero-visual hero-anim" style="--d: 420ms;">
+          <div class="hero-visual-frame" id="hero-visual-frame">
+            <div class="product-window" aria-label="Product preview showing work handled by Signoff and ready for approval">
+              <div class="pw-top">
+                <div class="pw-top-left">
                   <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <span class="hero-card-top-title">Something that needs your attention</span>
+                  <span class="pw-title">Signoff workspace</span>
                 </div>
-                <span class="pill-live"><span class="pill-live-dot" aria-hidden="true"></span>Ready for your signoff</span>
+                <div class="pw-pills">
+                  <span class="pw-pill">3 items handled</span>
+                  <span class="pw-pill live">Ready for your signoff</span>
+                </div>
               </div>
 
-              <div class="hero-card-body">
-                <div class="msg-card">
-                  <span class="msg-label">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                    What came in
-                  </span>
-                  <p class="msg-meta"><strong>From:</strong> A new lead &nbsp;&middot;&nbsp; <strong>Needs:</strong> a clear answer</p>
-                  <p class="msg-text">&ldquo;Hey &mdash; can we get this sorted by Friday? I also need the details confirmed and a quick follow-up once it&rsquo;s ready.&rdquo;</p>
-                </div>
-
-                <div class="flow-divider" aria-hidden="true">
-                  <span class="flow-divider-icon">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </span>
-                  <span>Handled by Signoff</span>
-                </div>
-
-                <div class="result-card">
-                  <div class="result-head">
+              <div class="pw-body">
+                <aside class="pw-rail" aria-label="Work items">
+                  <span class="pw-rail-label">Handled for you</span>
+                  <div class="pw-rail-item is-active" data-demo="0" role="button" tabindex="0" aria-pressed="true">
+                    <span class="pw-rail-dot" aria-hidden="true"></span>
                     <div>
-                      <span class="result-kicker">Ready for your review</span>
-                      <p class="result-title">Follow-up, prepared</p>
+                      <strong>New lead follow-up</strong>
+                      <span>Reply drafted and ready</span>
                     </div>
-                    <span class="status-ready"><span class="status-ready-dot" aria-hidden="true"></span>Waiting on you</span>
                   </div>
-                  <div class="result-rows">
-                    <div class="result-row"><span class="k">What it is</span><span class="v">A new lead asking to get started</span></div>
-                    <div class="result-row"><span class="k">What&rsquo;s needed</span><span class="v">Confirm the details &amp; reply</span></div>
-                    <div class="result-row"><span class="k">When</span><span class="v">By Friday</span></div>
-                    <div class="result-row"><span class="k">Next step</span><span class="v warn">Your signoff, then it goes out</span></div>
+                  <div class="pw-rail-item" data-demo="1" role="button" tabindex="0" aria-pressed="false">
+                    <span class="pw-rail-dot" aria-hidden="true"></span>
+                    <div>
+                      <strong>Scheduling request</strong>
+                      <span>Options pulled together</span>
+                    </div>
                   </div>
-                  <div class="result-actions">
-                    <span class="result-actions-note">Nothing moves without your signoff.</span>
-                    <span class="approve-btn" aria-hidden="true">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                      Approve
-                    </span>
+                  <div class="pw-rail-item" data-demo="2" role="button" tabindex="0" aria-pressed="false">
+                    <span class="pw-rail-dot" aria-hidden="true"></span>
+                    <div>
+                      <strong>Loose end</strong>
+                      <span>Follow-up ready to send</span>
+                    </div>
+                  </div>
+                  <div class="pw-rail-spacer"></div>
+                  <div class="pw-rail-note">
+                    <strong>Your time, protected</strong>
+                    <span>The busywork gets handled. You just make the call.</span>
+                  </div>
+                </aside>
+
+                <div class="pw-main">
+                  <div class="pw-main-head">
+                    <div>
+                      <span class="pw-kicker">What came in</span>
+                      <h2 class="pw-main-title" id="demo-title">A new lead needs a clear reply</h2>
+                    </div>
+                    <span class="pw-status"><span class="pw-status-dot" aria-hidden="true"></span><span id="demo-status-pill">Ready for signoff</span></span>
+                  </div>
+
+                  <div class="pw-thread">
+                    <div class="pw-msg incoming">
+                      <span class="pw-msg-label">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                        Incoming
+                      </span>
+                      <p id="demo-incoming">&ldquo;Hey &mdash; can we get this sorted by Friday? I need the details confirmed and a quick follow-up once it&rsquo;s ready.&rdquo;</p>
+                    </div>
+
+                    <div class="pw-msg prepared">
+                      <div class="pw-prepared-head">
+                        <span class="pw-msg-label" style="margin-bottom:0;">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4 10-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          Prepared by Signoff
+                        </span>
+                        <span class="pw-tag" id="demo-tag">Ready</span>
+                      </div>
+                      <p class="pw-prepared-title" id="demo-prepared-title">Clear reply, ready to send</p>
+                      <p id="demo-prepared" style="margin-top:8px; font-size:15px; line-height:1.75; color:#5C5B57;">Everything is organized, the details are confirmed, and the follow-up is drafted. You just give the go-ahead.</p>
+                    </div>
+                  </div>
+
+                  <div class="pw-compose" aria-hidden="true">
+                    <div class="pw-compose-left">
+                      <span class="pw-compose-cursor"></span>
+                      <span>Reply is ready when you are&hellip;</span>
+                    </div>
+                    <span class="pw-compose-btn">Approve &amp; send</span>
                   </div>
                 </div>
-              </div>
-            </div>
 
-            <div class="float-note float-note-b" aria-hidden="true" data-parallax="0.025">
-              <div class="float-note-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 8v5l3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.7"/></svg>
-              </div>
-              <div>
-                <strong>Off your plate</strong>
-                <span>So you can get back to the real work</span>
+                <aside class="pw-side" aria-label="Summary and approval">
+                  <div class="pw-side-card accent">
+                    <span class="pw-side-label">Ready for your signoff</span>
+                    <div class="pw-summary">
+                      <div class="pw-summary-row"><span class="k">What it is</span><span class="v" id="demo-what">New lead follow-up</span></div>
+                      <div class="pw-summary-row"><span class="k">What&rsquo;s done</span><span class="v" id="demo-done">Details sorted, reply drafted</span></div>
+                      <div class="pw-summary-row"><span class="k">Needs you</span><span class="v good" id="demo-needs">A quick yes</span></div>
+                    </div>
+                    <div class="pw-approve-row">
+                      <button type="button" class="pw-approve" id="demo-approve-btn" aria-pressed="true">Approve</button>
+                      <button type="button" class="pw-hold" id="demo-hold-btn" aria-pressed="false">Hold</button>
+                    </div>
+                    <p class="pw-side-note" id="demo-note">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <span id="demo-note-text">Nothing goes out without your signoff.</span>
+                    </p>
+                  </div>
+
+                  <div class="pw-side-card">
+                    <span class="pw-side-label">The outcome</span>
+                    <div class="pw-summary">
+                      <div class="pw-summary-row"><span class="k">Your time</span><span class="v">Back on your work</span></div>
+                      <div class="pw-summary-row"><span class="k">The details</span><span class="v">Handled</span></div>
+                      <div class="pw-summary-row"><span class="k">Control</span><span class="v good">Always yours</span></div>
+                    </div>
+                  </div>
+                </aside>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="trust-strip hero-anim" style="--d: 680ms;">
-          <div class="trust-strip-inner">
-            <p class="trust-strip-label">The kind of work we take on</p>
-            <div class="trust-marquee" aria-label="Examples of work Signoff handles">
-              <div class="trust-marquee-track">
-                <span class="trust-point"><span class="trust-point-dot" aria-hidden="true"></span>New requests</span>
-                <span class="trust-point"><span class="trust-point-dot" aria-hidden="true"></span>Follow-ups</span>
-                <span class="trust-point"><span class="trust-point-dot" aria-hidden="true"></span>Scheduling</span>
-                <span class="trust-point"><span class="trust-point-dot" aria-hidden="true"></span>Customer replies</span>
-                <span class="trust-point"><span class="trust-point-dot" aria-hidden="true"></span>Loose ends</span>
-                <span class="trust-point"><span class="trust-point-dot" aria-hidden="true"></span>The details</span>
-                <span class="trust-point" aria-hidden="true"><span class="trust-point-dot"></span>New requests</span>
-                <span class="trust-point" aria-hidden="true"><span class="trust-point-dot"></span>Follow-ups</span>
-                <span class="trust-point" aria-hidden="true"><span class="trust-point-dot"></span>Scheduling</span>
-                <span class="trust-point" aria-hidden="true"><span class="trust-point-dot"></span>Customer replies</span>
-                <span class="trust-point" aria-hidden="true"><span class="trust-point-dot"></span>Loose ends</span>
-                <span class="trust-point" aria-hidden="true"><span class="trust-point-dot"></span>The details</span>
-              </div>
+        <div class="hero-scroll">
+          <div class="hero-scroll-left" aria-hidden="true">
+            <span class="scroll-line"></span>
+          </div>
+          <p class="hero-scroll-right">Built for busy founders. <a href="https://calendar.app.google/xL8CntRyj2Uc421BA" target="_blank" rel="noopener noreferrer">Book a quick intro call</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST / CAPABILITY STRIP -->
+    <section class="logo-strip" aria-label="What Signoff takes off your plate">
+      <div class="container-wide">
+        <div class="logo-strip-inner">
+          <p class="logo-strip-label">What Signoff takes off your plate</p>
+          <div class="logo-marquee" aria-hidden="true">
+            <div class="logo-marquee-track">
+              <span class="logo-item">Messages &amp; follow-ups</span>
+              <span class="logo-item">Scheduling</span>
+              <span class="logo-item">Customer replies</span>
+              <span class="logo-item">Loose ends</span>
+              <span class="logo-item">Admin details</span>
+              <span class="logo-item">Busywork</span>
+              <span class="logo-item">The back-and-forth</span>
+              <span class="logo-item">Messages &amp; follow-ups</span>
+              <span class="logo-item">Scheduling</span>
+              <span class="logo-item">Customer replies</span>
+              <span class="logo-item">Loose ends</span>
+              <span class="logo-item">Admin details</span>
+              <span class="logo-item">Busywork</span>
+              <span class="logo-item">The back-and-forth</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SCROLL STORY / UNLOCK (the "wall") -->
-    <section class="story" id="story" aria-labelledby="story-heading">
-      <div class="story-sticky">
-        <div class="story-glow" id="story-glow" aria-hidden="true"></div>
-        <div class="story-grain" aria-hidden="true"></div>
-        <div class="container">
-          <div class="story-layout">
-            <div class="story-side reveal">
-              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>The problem</p>
-              <h2 class="story-side-title" id="story-heading">You&rsquo;re building a business.<br>Not a to-do list.</h2>
-              <p>The small stuff still needs to get done. It just shouldn&rsquo;t be on you.</p>
+    <!-- OUTCOME STRIP -->
+    <section class="outcomes" aria-label="Outcomes">
+      <div class="container-wide">
+        <div class="outcomes-grid">
+          <div class="outcome reveal">
+            <p class="outcome-value">Your time back.</p>
+            <p class="outcome-label">The busywork gets handled so you can focus on building.</p>
+          </div>
+          <div class="outcome reveal" style="--d: 80ms;">
+            <p class="outcome-value">Nothing missed.</p>
+            <p class="outcome-label">Follow-ups, details, and loose ends &mdash; taken care of.</p>
+          </div>
+          <div class="outcome reveal" style="--d: 160ms;">
+            <p class="outcome-value">Faster momentum.</p>
+            <p class="outcome-label">Things move forward without you chasing them down.</p>
+          </div>
+          <div class="outcome reveal" style="--d: 240ms;">
+            <p class="outcome-value">Your call. Always.</p>
+            <p class="outcome-label">You see the result, you approve it. Nothing goes out without you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-              <div class="story-lock" id="story-lock" aria-hidden="true">
-                <div class="story-lock-icon">
-                  <svg class="story-lock-closed" width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2.2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                  <svg class="story-lock-open" width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2.2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 7.7-1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                </div>
-                <span class="story-lock-label">Scroll to see it</span>
-              </div>
-
-              <div class="story-progress" aria-label="Story progress">
-                <span id="story-progress-label">01 / 05</span>
-                <div class="story-progress-track" aria-hidden="true">
-                  <div class="story-progress-bar" id="story-progress-bar"></div>
-                </div>
-              </div>
-              <div class="story-step-dots" id="story-step-dots" aria-hidden="true">
-                <span class="story-step-dot is-current"></span>
-                <span class="story-step-dot"></span>
-                <span class="story-step-dot"></span>
-                <span class="story-step-dot"></span>
-                <span class="story-step-dot"></span>
-              </div>
-              <button type="button" class="story-skip" id="story-skip">Skip to details</button>
-            </div>
-
-            <div class="story-lines" id="story-lines">
-              <p class="story-line is-active" data-step="1"><span class="story-line-index">01</span><span class="story-line-text">The requests come in.</span></p>
-              <p class="story-line is-locked" data-step="2"><span class="story-line-index">02</span><span class="story-line-text">The details pile up.</span></p>
-              <p class="story-line is-locked" data-step="3"><span class="story-line-index">03</span><span class="story-line-text">Follow-ups <span class="muted">slip through.</span></span></p>
-              <p class="story-line is-locked" data-step="4"><span class="story-line-index">04</span><span class="story-line-text">Your day gets eaten by work that isn&rsquo;t the real work.</span></p>
-              <p class="story-line is-locked final-line" data-step="5"><span class="story-line-index">05</span><span class="story-line-text">Signoff handles it. <span class="muted">You give the final say.</span></span></p>
-
-              <div class="story-gate" id="story-gate" aria-live="polite">
-                <span class="story-gate-track" aria-hidden="true"></span>
-                <span id="story-gate-text">Keep scrolling.</span>
-              </div>
-
-              <div class="story-cta-row" id="story-cta-row">
+    <!-- PINNED STATEMENT / APPLE-STYLE SCROLL REVEAL -->
+    <section class="statement" id="story" aria-labelledby="statement-heading">
+      <div class="statement-sticky">
+        <div class="statement-glow" id="statement-glow" aria-hidden="true"></div>
+        <div class="container-wide">
+          <div class="statement-grid">
+            <div class="statement-left reveal">
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>The difference</p>
+              <h2 class="statement-title" id="statement-heading">You do the building.<br><span class="soft">We do the busywork.</span></h2>
+              <p class="statement-lead">Running a business comes with a thousand small things that eat your day. Signoff takes them off your plate &mdash; and brings back clear results, ready for your signoff.</p>
+              <div class="statement-actions">
                 <a class="btn btn-primary" href="https://calendar.app.google/xL8CntRyj2Uc421BA" target="_blank" rel="noopener noreferrer" data-magnetic>
                   Book a call
                   <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
-                <p class="story-cta-note">Here&rsquo;s what that looks like.</p>
+                <p class="statement-note">A quick intro. No pressure.</p>
+              </div>
+            </div>
+
+            <div class="statement-right" id="statement-points">
+              <div class="statement-points">
+                <div class="statement-point is-active" data-point="0">
+                  <span class="statement-point-num">01</span>
+                  <div>
+                    <h3>Every detail handled.</h3>
+                    <p>The requests, the follow-ups, the back-and-forth &mdash; sorted and taken care of without you chasing it.</p>
+                  </div>
+                </div>
+                <div class="statement-point" data-point="1">
+                  <span class="statement-point-num">02</span>
+                  <div>
+                    <h3>Nothing slips through.</h3>
+                    <p>Loose ends get caught early. The important stuff gets handled before it becomes a problem.</p>
+                  </div>
+                </div>
+                <div class="statement-point" data-point="2">
+                  <span class="statement-point-num">03</span>
+                  <div>
+                    <h3>You only make the call.</h3>
+                    <p>Everything comes back clear and ready to approve. You stay in control, without doing the grunt work.</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1163,111 +1171,129 @@
       </div>
     </section>
 
-    <!-- WHAT WE HANDLE / VALUE -->
-    <section class="section section-soft" id="services" aria-labelledby="services-heading">
-      <div class="container">
+    <!-- WHAT WE TAKE ON / BENTO -->
+    <section class="section section-soft" id="work" aria-labelledby="work-heading">
+      <div class="container-wide">
         <div class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>What Signoff takes off your plate</p>
-          <h2 class="display" id="services-heading">The busywork, handled.<br><span class="soft">The decisions, still yours.</span></h2>
-          <p class="lead">You hand off the messy, time-consuming stuff. Signoff brings it back clear, organized, and ready for your signoff.</p>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>What we take on</p>
+          <h2 class="display" id="work-heading">The work you shouldn&rsquo;t<br><span class="soft">be doing anyway.</span></h2>
+          <p class="lead">Hand off the busywork that slows you down. Signoff handles the details and brings back clear results &mdash; ready for your signoff.</p>
         </div>
 
-        <div class="value-grid">
-          <article class="value-card reveal" style="--d: 0ms;">
-            <span class="value-index" aria-hidden="true">01</span>
-            <div class="value-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 7h10M4 12h16M4 17h7"/>
-              </svg>
+        <div class="cap-grid">
+          <article class="cap-card span-7 reveal" style="--d: 0ms;">
+            <div class="cap-tag">Off your plate</div>
+            <h3>Follow-ups, handled.</h3>
+            <p>The messages, replies, and check-ins that pile up &mdash; handled for you, so nothing sits and nothing gets forgotten.</p>
+            <div class="cap-visual" aria-hidden="true">
+              <ul class="cap-list">
+                <li><span>New lead reply drafted</span><span class="meta">Ready</span></li>
+                <li><span>Follow-up sent for your signoff</span><span class="meta">Ready</span></li>
+                <li><span>Waiting on one detail</span><span class="meta muted">Flagged</span></li>
+              </ul>
             </div>
-            <h3>Sort it out</h3>
-            <p>Messy requests and loose details turned into something clear your team can act on right away.</p>
           </article>
 
-          <article class="value-card reveal" style="--d: 100ms;">
-            <span class="value-index" aria-hidden="true">02</span>
-            <div class="value-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                <path d="M8 9h8M8 13h5"/>
-              </svg>
+          <article class="cap-card span-5 reveal" style="--d: 100ms;">
+            <div class="cap-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="m9 14 2 2 4-4"/></svg>
             </div>
-            <h3>Keep it moving</h3>
-            <p>Follow-ups and replies prepared for you, so things move forward without you chasing them down.</p>
+            <h3>The details, sorted.</h3>
+            <p>Scheduling, back-and-forth, and loose ends &mdash; pulled together so you don&rsquo;t have to think about it.</p>
           </article>
 
-          <article class="value-card reveal" style="--d: 200ms;">
-            <span class="value-index" aria-hidden="true">03</span>
-            <div class="value-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 6 9 17l-5-5"/>
-              </svg>
+          <article class="cap-card span-5 reveal" style="--d: 0ms;">
+            <div class="cap-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
             </div>
-            <h3>Ready for your signoff</h3>
-            <p>Everything comes back ready to review. You make the call&mdash;nothing goes out without you.</p>
+            <h3>Nothing slips through.</h3>
+            <p>The small things that usually fall through the cracks get caught, handled, and brought to your attention when it matters.</p>
+          </article>
+
+          <article class="cap-card span-7 reveal" style="--d: 100ms;">
+            <div class="cap-tag">Your call</div>
+            <h3>Ready when you are.</h3>
+            <p>Everything comes back clear and organized, so you can review it in seconds and get back to the real work.</p>
+            <div class="cap-visual" aria-hidden="true" style="display:flex; align-items:flex-end; justify-content:space-between; gap:20px; min-height:160px;">
+              <div>
+                <p style="font-size:13px; color:#6E6D68; margin-bottom:10px; font-weight:600;">A clear summary, ready for your signoff</p>
+                <p style="font-family:var(--serif); font-size:28px; line-height:1.25; letter-spacing:-0.02em; color:#2F3E39; max-width:420px;">&ldquo;All handled. One thing needs your yes.&rdquo;</p>
+              </div>
+              <div style="padding:12px 18px; background:#2F6A57; color:#F6FAF8; border-radius:12px; font-size:14px; font-weight:700; white-space:nowrap; flex-shrink:0; box-shadow:0 4px 14px rgba(47,106,87,0.18);">Approve</div>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- FEATURE ROW -->
-    <section class="section" aria-labelledby="feature-heading">
-      <div class="container">
-        <div class="feature-row">
-          <div class="feature-copy reveal">
-            <p class="feature-tag">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.6"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-              A clearer way to work
-            </p>
-            <h3 id="feature-heading">Less noise.<br><span class="soft">More momentum.</span></h3>
-            <p>You shouldn&rsquo;t have to dig through clutter to figure out what needs to happen next. Signoff brings the important stuff into focus.</p>
-            <ul class="check-list">
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>The key details, pulled together and easy to review</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Loose ends caught before they turn into bigger problems</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>You stay in control of every decision</span>
-              </li>
-            </ul>
+    <!-- INTERACTIVE DEMO -->
+    <section class="section demo-section" id="see-it" aria-labelledby="demo-heading">
+      <div class="container-wide">
+        <div class="demo-layout">
+          <div class="demo-copy reveal">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>See it in action</p>
+            <h2 class="display" id="demo-heading">Messy in.<br><span class="soft">Handled out.</span></h2>
+            <p class="lead">You don&rsquo;t need to explain every detail. Hand it off &mdash; Signoff sorts it, handles it, and brings back something you can approve in seconds.</p>
+
+            <div class="demo-pills" id="demo-pills" aria-label="Choose an example">
+              <button type="button" class="demo-pill is-active" data-demo="0" aria-pressed="true">
+                <span class="demo-pill-dot" aria-hidden="true"></span>
+                <span>
+                  <strong>A new lead comes in</strong>
+                  <span>A clear reply is drafted and ready for your signoff.</span>
+                </span>
+              </button>
+              <button type="button" class="demo-pill" data-demo="1" aria-pressed="false">
+                <span class="demo-pill-dot" aria-hidden="true"></span>
+                <span>
+                  <strong>Someone needs to reschedule</strong>
+                  <span>The options are sorted and a response is prepared.</span>
+                </span>
+              </button>
+              <button type="button" class="demo-pill" data-demo="2" aria-pressed="false">
+                <span class="demo-pill-dot" aria-hidden="true"></span>
+                <span>
+                  <strong>A loose end is slipping</strong>
+                  <span>A follow-up is ready before it falls through the cracks.</span>
+                </span>
+              </button>
+            </div>
+
+            <p class="demo-copy-note">Want this off your plate? <a href="https://calendar.app.google/xL8CntRyj2Uc421BA" target="_blank" rel="noopener noreferrer">Book a quick intro call</a>.</p>
           </div>
 
-          <div class="feature-visual reveal" style="--d: 120ms;">
-            <div class="feature-visual-inner">
-              <div class="inbox-mock" aria-label="Example of work organized for review">
-                <div class="inbox-mock-head">
-                  <span class="inbox-mock-title">On your plate</span>
-                  <span class="inbox-mock-count">3 items</span>
+          <div class="reveal" style="--d: 120ms;">
+            <div class="demo-stage" id="demo-stage" aria-label="Interactive example">
+              <div class="demo-stage-top">
+                <div class="demo-stage-top-left">
+                  <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="demo-stage-title">Ready for review</span>
                 </div>
-                <div class="inbox-list" id="demo-inbox">
-                  <div class="inbox-item is-active" data-demo="0" tabindex="0" role="button" aria-pressed="true" aria-label="Show first item">
-                    <span class="inbox-dot" aria-hidden="true"></span>
-                    <div>
-                      <span class="inbox-from">New request</span>
-                      <span class="inbox-subj">Confirm the details and send a reply by Friday</span>
-                    </div>
-                    <span class="inbox-tag ready">Ready</span>
+                <span class="demo-stage-badge" id="demo-stage-badge">Handled by Signoff</span>
+              </div>
+              <div class="demo-stage-body">
+                <div class="demo-pane input">
+                  <span class="demo-pane-label">What came in</span>
+                  <p id="demo-incoming-2">&ldquo;Hey &mdash; can we get this sorted by Friday? I need the details confirmed and a quick follow-up once it&rsquo;s ready.&rdquo;</p>
+                </div>
+                <div class="demo-pane result">
+                  <span class="demo-pane-label">What Signoff brings back</span>
+                  <div class="result-top">
+                    <h4 id="demo-result-title">Clear reply, ready to send</h4>
+                    <span class="result-status" id="demo-result-status">Ready for signoff</span>
                   </div>
-                  <div class="inbox-item is-dim" data-demo="1" tabindex="0" role="button" aria-pressed="false" aria-label="Show second item">
-                    <span class="inbox-dot" aria-hidden="true"></span>
-                    <div>
-                      <span class="inbox-from">Follow-up</span>
-                      <span class="inbox-subj">Someone&rsquo;s waiting on an answer &mdash; a detail is missing</span>
-                    </div>
-                    <span class="inbox-tag review">Needs info</span>
+                  <p id="demo-result-text" style="font-size:15px; line-height:1.8; color:#5D5C58; margin-bottom:6px;">The details are organized, the reply is drafted, and it&rsquo;s ready for your go-ahead.</p>
+                  <div class="demo-rows">
+                    <div class="demo-row"><span class="k">What&rsquo;s done</span><span class="v" id="demo-row-done">Sorted, drafted, and checked</span></div>
+                    <div class="demo-row"><span class="k">What you do</span><span class="v good" id="demo-row-you">Give the signoff</span></div>
                   </div>
-                  <div class="inbox-item is-dim" data-demo="2" tabindex="0" role="button" aria-pressed="false" aria-label="Show third item">
-                    <span class="inbox-dot" aria-hidden="true"></span>
-                    <div>
-                      <span class="inbox-from">New message</span>
-                      <span class="inbox-subj">Can we move this to next Tuesday?</span>
-                    </div>
-                    <span class="inbox-tag new">New</span>
+                  <div class="demo-actions">
+                    <button type="button" class="btn-approve" id="demo-approve-btn-2" aria-pressed="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4 10-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      Approve
+                    </button>
+                    <button type="button" class="btn-hold" id="demo-hold-btn-2" aria-pressed="false">Hold</button>
+                    <span class="demo-feedback show" id="demo-feedback">Approved. Ready when you are.</span>
                   </div>
                 </div>
               </div>
@@ -1278,13 +1304,15 @@
     </section>
 
     <!-- BEFORE / AFTER -->
-    <section class="section section-soft" id="why" aria-labelledby="compare-heading">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Why Signoff</p>
-          <h2 class="display" id="compare-heading">Less juggling.<br><span class="soft">More momentum.</span></h2>
-          <p class="lead">A simpler way to keep things moving without carrying every detail yourself.</p>
-          <div style="margin-top: 28px;">
+    <section class="section" id="why" aria-labelledby="compare-heading">
+      <div class="container-wide">
+        <div class="section-head-row reveal">
+          <div class="section-head">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>The difference</p>
+            <h2 class="display" id="compare-heading">Less on your plate.<br><span class="soft">More momentum.</span></h2>
+            <p class="lead">Stop spending your best hours on work that shouldn&rsquo;t need you. Hand it off, get it back handled.</p>
+          </div>
+          <div>
             <div class="compare-toggle" role="group" aria-label="Compare before and after Signoff">
               <button type="button" class="compare-toggle-btn" data-view="before" aria-pressed="false">Before</button>
               <button type="button" class="compare-toggle-btn" data-view="after" aria-pressed="true">With Signoff</button>
@@ -1298,23 +1326,23 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
               Before
             </p>
-            <h3>Everything landing on you</h3>
+            <h3>Everything lands on you</h3>
             <ul class="compare-list">
               <li>
                 <span class="compare-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-                <span>Requests and details scattered across messages and threads</span>
+                <span>Your day gets eaten by follow-ups, details, and loose ends</span>
               </li>
               <li>
                 <span class="compare-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-                <span>Time spent sorting, copying, and chasing things down</span>
+                <span>Important things slip because you&rsquo;re juggling too much</span>
               </li>
               <li>
                 <span class="compare-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-                <span>Small things slipping through the cracks</span>
+                <span>Slow replies and missed chances you didn&rsquo;t mean to miss</span>
               </li>
               <li>
                 <span class="compare-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-                <span>Your focus pulled away from the work that actually matters</span>
+                <span>Less time for the work that actually grows the business</span>
               </li>
             </ul>
           </div>
@@ -1324,23 +1352,23 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4 10-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               With Signoff
             </p>
-            <h3>Clear work, ready for you</h3>
+            <h3>Handled, and ready for you</h3>
             <ul class="compare-list">
               <li>
                 <span class="compare-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span>The messy stuff organized into clear, ready-to-review work</span>
+                <span>The busywork gets handled without you having to chase it</span>
               </li>
               <li>
                 <span class="compare-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span>The follow-through handled without you hovering over it</span>
+                <span>Every detail covered, every loose end closed</span>
               </li>
               <li>
                 <span class="compare-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span>Loose ends caught early, before they become problems</span>
+                <span>Faster follow-through that makes you look sharp</span>
               </li>
               <li>
                 <span class="compare-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span>You stay in control, with more time for the real work</span>
+                <span>Your time back for the decisions that actually matter</span>
               </li>
             </ul>
           </div>
@@ -1348,62 +1376,79 @@
       </div>
     </section>
 
-    <!-- CONTROL / APPROVAL -->
-    <section class="section" aria-labelledby="control-heading">
-      <div class="container">
+    <!-- CONTROL -->
+    <section class="section section-soft" aria-labelledby="control-heading">
+      <div class="container-wide">
         <div class="control-grid">
           <div class="control-copy reveal">
             <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>You stay in control</p>
-            <h2 class="display" id="control-heading">Handled for you.<br><span class="soft">Approved by you.</span></h2>
-            <p class="lead">Signoff does the prep work and brings you the result. You look it over, make the call, and nothing moves until you say so.</p>
-            <ul class="check-list">
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Clear, ready-to-review work &mdash; not a black box</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>You approve, edit, or hold &mdash; it&rsquo;s always your call</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>More time back for the work only you can do</span>
-              </li>
-            </ul>
+            <h2 class="display" id="control-heading">We handle it.<br><span class="soft">You sign off.</span></h2>
+            <p class="lead">Signoff does the work behind the scenes and brings you the finished result. You look it over, make the call, and move on.</p>
+
+            <div class="control-points">
+              <div class="control-point">
+                <div class="control-point-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.7"/></svg>
+                </div>
+                <div>
+                  <h3>Full visibility</h3>
+                  <p>See exactly what&rsquo;s done and what needs your attention &mdash; no black box.</p>
+                </div>
+              </div>
+              <div class="control-point">
+                <div class="control-point-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div>
+                  <h3>Nothing goes out without you</h3>
+                  <p>You approve, adjust, or hold. Every move gets your signoff first.</p>
+                </div>
+              </div>
+              <div class="control-point">
+                <div class="control-point-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13 3 4 14h7l-1 7 9-11h-7l1-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                </div>
+                <div>
+                  <h3>Your time, back where it belongs</h3>
+                  <p>Spend your energy on growth, customers, and the big decisions &mdash; not the busywork.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="reveal" style="--d: 120ms;">
-            <div class="approval-mock is-approved" id="approval-demo" aria-label="Interactive example: approve or hold a prepared result">
-              <div class="approval-mock-top">
-                <div class="who">
-                  <div class="avatar" aria-hidden="true">S</div>
-                  <div>
-                    <strong>Ready for your signoff</strong>
-                    <span>Prepared by Signoff</span>
-                  </div>
+          <div class="control-visual reveal" style="--d: 120ms;">
+            <div class="control-card" aria-label="Example of a ready-to-approve result">
+              <div class="control-card-top">
+                <div>
+                  <span class="control-card-label">Ready for your signoff</span>
+                  <h3>Everything handled. One decision left.</h3>
                 </div>
-                <span class="approval-status" id="approval-status"><span class="approval-status-dot" aria-hidden="true"></span><span id="approval-status-text">Approved</span></span>
+                <span class="control-badge">Ready</span>
               </div>
-
-              <div class="approval-card">
-                <span class="approval-card-label">Prepared for you</span>
-                <p id="approval-message">A follow-up is ready to go. The details are confirmed and the reply is clear and friendly.</p>
-                <p class="small" id="approval-detail">It only goes out when you&rsquo;re happy with it.</p>
-
-                <div class="approval-actions-row">
-                  <button type="button" class="btn-approve" id="btn-approve" aria-pressed="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4 10-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Approve
-                  </button>
-                  <button type="button" class="btn-hold" id="btn-hold" aria-pressed="false">Hold</button>
+              <div class="control-rows">
+                <div class="control-row">
+                  <span class="k">What came in</span>
+                  <span class="v">A new request that needed a clear, fast response.</span>
                 </div>
-                <p class="approval-feedback show" id="approval-feedback" aria-live="polite">Approved. Ready when you are.</p>
+                <div class="control-row">
+                  <span class="k">What Signoff did</span>
+                  <span class="v">Sorted the details, drafted the reply, and flagged what matters.</span>
+                </div>
+                <div class="control-row">
+                  <span class="k">What you do</span>
+                  <span class="v">Take one look and hit approve.</span>
+                </div>
               </div>
-
-              <p class="approval-note">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Nothing moves without your signoff.</span>
-              </p>
+              <div class="control-card-bottom">
+                <p class="control-card-note">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>You keep the final say. Always.</span>
+                </p>
+                <a class="btn btn-primary" href="https://calendar.app.google/xL8CntRyj2Uc421BA" target="_blank" rel="noopener noreferrer" data-magnetic style="padding:14px 24px; font-size:14px;">
+                  Book a call
+                  <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -1411,42 +1456,42 @@
     </section>
 
     <!-- HOW IT WORKS -->
-    <section class="section section-soft" id="how-it-works" aria-labelledby="how-heading">
-      <div class="container">
+    <section class="section" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container-wide">
         <div class="section-head reveal">
           <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>How it works</p>
-          <h2 class="display" id="how-heading">Simple from the<br><span class="soft">first conversation.</span></h2>
-          <p class="lead">No complicated setup. We learn what you need, handle the busywork, and bring you the results to sign off on.</p>
+          <h2 class="display" id="how-heading">Simple from day one.<br><span class="soft">No extra work for you.</span></h2>
+          <p class="lead">We learn what you need, take the busywork off your plate, and bring back results you can sign off on in seconds.</p>
         </div>
 
         <div class="steps-grid reveal" style="--d: 100ms;">
           <div class="step">
             <div class="step-num">01</div>
-            <h3>We learn what you need</h3>
-            <p>A quick call to understand what&rsquo;s eating your time and what &ldquo;good&rdquo; looks like for you.</p>
+            <h3>Quick intro call</h3>
+            <p>We learn what&rsquo;s eating your time and what &ldquo;handled&rdquo; looks like for you.</p>
           </div>
           <div class="step">
             <div class="step-num">02</div>
-            <h3>We handle the busywork</h3>
-            <p>The messy details get sorted, followed up on, and prepared&mdash;without you having to chase them.</p>
+            <h3>We take it from there</h3>
+            <p>The follow-ups, details, and loose ends get handled &mdash; without you chasing anything.</p>
           </div>
           <div class="step">
             <div class="step-num">03</div>
             <h3>You give the signoff</h3>
-            <p>You get clear results, ready to review. You approve what goes out. You stay in control.</p>
+            <p>You get clear, ready-to-approve results. You make the call. That&rsquo;s it.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section class="section" id="faq" aria-labelledby="faq-heading">
-      <div class="container">
+    <section class="section section-soft" id="faq" aria-labelledby="faq-heading">
+      <div class="container-wide">
         <div class="faq-layout">
           <div class="faq-intro reveal">
             <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Questions</p>
             <h2 class="display" id="faq-heading">A few good<br><span class="soft">questions.</span></h2>
-            <p class="lead">The short version. If you&rsquo;re wondering about something else, just ask.</p>
+            <p class="lead">Straight answers. If you want to know more, just reach out.</p>
             <div class="faq-contact">
               <a href="mailto:alwayspromptable@gmail.com">alwayspromptable@gmail.com</a>
               <a href="tel:+13178839690">(317) 883-9690</a>
@@ -1456,21 +1501,21 @@
           <div class="faq-list reveal" style="--d: 100ms;" id="faq-list">
             <div class="faq-item">
               <button class="faq-q" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
-                <span>What does Signoff actually do?</span>
+                <span>What kind of work does Signoff handle?</span>
                 <span class="faq-icon" aria-hidden="true"></span>
               </button>
               <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
-                <p>We take the messy, repetitive work off your plate&mdash;the kind that eats up your day but doesn&rsquo;t need your personal touch. We sort it out and bring it back clear and ready for your review.</p>
+                <p>The messy, time-eating busywork that pulls you away from building &mdash; follow-ups, replies, scheduling, details, and loose ends. We handle it and bring back clear results ready for your signoff.</p>
               </div>
             </div>
 
             <div class="faq-item">
               <button class="faq-q" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
-                <span>Do I lose control of what goes out?</span>
+                <span>Do I lose control?</span>
                 <span class="faq-icon" aria-hidden="true"></span>
               </button>
               <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2" hidden>
-                <p>No. That&rsquo;s the whole point. You review and approve before anything moves. Signoff handles the prep work&mdash;you make the final call.</p>
+                <p>No. You stay in control of every decision. Signoff does the work and brings it back ready to approve &mdash; nothing goes out without your signoff.</p>
               </div>
             </div>
 
@@ -1480,17 +1525,27 @@
                 <span class="faq-icon" aria-hidden="true"></span>
               </button>
               <div class="faq-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3" hidden>
-                <p>No. If you&rsquo;re running a business and spending too much time on busywork that pulls you away from the real work, we can probably help. The best way to find out is a quick call.</p>
+                <p>No. If you&rsquo;re a founder or business owner with too much on your plate, Signoff can take the busywork off your hands. The best way to know is a quick intro call.</p>
               </div>
             </div>
 
             <div class="faq-item">
               <button class="faq-q" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
-                <span>What&rsquo;s the first step?</span>
+                <span>How fast can we get started?</span>
                 <span class="faq-icon" aria-hidden="true"></span>
               </button>
               <div class="faq-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4" hidden>
-                <p>Book a quick intro call. We&rsquo;ll talk about what&rsquo;s on your plate and see if Signoff is a good fit. No pressure, no long pitch.</p>
+                <p>Fast. Book a quick intro call, we&rsquo;ll learn what you need, and we can start taking work off your plate right away.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-q" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+                <span>What&rsquo;s the first step?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5" hidden>
+                <p>Book a call. We&rsquo;ll talk about what&rsquo;s eating your time and show you how Signoff can handle it. No pressure, no long pitch.</p>
               </div>
             </div>
           </div>
@@ -1500,12 +1555,12 @@
 
     <!-- FINAL CTA -->
     <section class="final-cta" id="book">
-      <div class="container">
+      <div class="container-wide">
         <div class="final-cta-box reveal">
           <div class="final-cta-copy">
-            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Get your time back</p>
-            <h2>Ready to get the busywork<br><span class="soft">off your plate?</span></h2>
-            <p>Book a quick intro call. We&rsquo;ll talk about what&rsquo;s eating your time and whether Signoff is the right fit.</p>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Ready when you are</p>
+            <h2>Get your time back.<br><span class="soft">We&rsquo;ll handle the rest.</span></h2>
+            <p>Book a quick intro call. We&rsquo;ll take the busywork off your plate, keep the details handled, and make sure nothing slips through &mdash; so you can get back to building.</p>
           </div>
           <div class="final-cta-actions">
             <a class="btn btn-primary" href="https://calendar.app.google/xL8CntRyj2Uc421BA" target="_blank" rel="noopener noreferrer" data-magnetic>
@@ -1521,7 +1576,7 @@
 
   <!-- FOOTER -->
   <footer class="site-footer">
-    <div class="container">
+    <div class="container-wide">
       <div class="footer-top">
         <div class="footer-brand">
           <a class="brand" href="#top" aria-label="Signoff home">
@@ -1532,7 +1587,7 @@
             </span>
             <span>Signoff</span>
           </a>
-          <p class="footer-tagline">Messy work, handled. You keep the final say.</p>
+          <p class="footer-tagline">Hand off the busywork. Keep the final say.</p>
         </div>
         <div class="footer-contact">
           <a href="mailto:alwayspromptable@gmail.com">alwayspromptable@gmail.com</a>
@@ -1554,7 +1609,6 @@
   <script>
     (function () {
       'use strict';
-      var root = document.documentElement;
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
 
@@ -1585,16 +1639,16 @@
           a.addEventListener('click', function () { setMenu(false); });
         });
         window.addEventListener('resize', function () {
-          if (window.innerWidth > 760) setMenu(false);
+          if (window.innerWidth > 860) setMenu(false);
         });
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') setMenu(false);
         });
       }
 
-      /* Smooth in-page nav (sticky header offset) */
+      /* Smooth in-page nav */
       function headerOffset() {
-        return header ? header.offsetHeight + 20 : 80;
+        return header ? header.offsetHeight + 20 : 90;
       }
       function easeInOutCubic(t) {
         return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -1618,7 +1672,7 @@
         if (!target) return false;
         var top = Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - headerOffset());
         if (reduce || behavior === 'auto') window.scrollTo(0, top);
-        else animatedScrollTo(top, 650);
+        else animatedScrollTo(top, 700);
         return true;
       }
       document.addEventListener('click', function (e) {
@@ -1649,34 +1703,24 @@
           var nodes = Array.prototype.slice.call(line.childNodes);
           line.innerHTML = '';
           nodes.forEach(function (node) {
+            function addWord(text, container) {
+              var parts = text.split(/(\s+)/);
+              parts.forEach(function (part) {
+                if (!part) return;
+                if (/^\s+$/.test(part)) { container.appendChild(document.createTextNode(part)); return; }
+                var span = document.createElement('span');
+                span.className = 'word';
+                span.style.setProperty('--wd', delay + 'ms');
+                span.textContent = part;
+                container.appendChild(span);
+                delay += 55;
+              });
+            }
             if (node.nodeType === 3) {
-              var text = node.textContent;
-              var parts = text.split(/(\s+)/);
-              parts.forEach(function (part) {
-                if (!part) return;
-                if (/^\s+$/.test(part)) { line.appendChild(document.createTextNode(part)); return; }
-                var span = document.createElement('span');
-                span.className = 'word';
-                span.style.setProperty('--wd', delay + 'ms');
-                span.textContent = part;
-                line.appendChild(span);
-                delay += 55;
-              });
+              addWord(node.textContent, line);
             } else if (node.nodeType === 1) {
-              // element node like .accent-word
               var clone = node.cloneNode(false);
-              var text = node.textContent;
-              var parts = text.split(/(\s+)/);
-              parts.forEach(function (part) {
-                if (!part) return;
-                if (/^\s+$/.test(part)) { clone.appendChild(document.createTextNode(part)); return; }
-                var span = document.createElement('span');
-                span.className = 'word';
-                span.style.setProperty('--wd', delay + 'ms');
-                span.textContent = part;
-                clone.appendChild(span);
-                delay += 55;
-              });
+              addWord(node.textContent, clone);
               line.appendChild(clone);
               line.appendChild(document.createTextNode(' '));
             }
@@ -1684,16 +1728,11 @@
         });
         el.dataset.split = '1';
       }
-      if (heroH1) {
-        if (reduce) {
-          // show as-is
-        } else {
-          splitWords(heroH1);
-          // trigger after a tiny tick so transitions apply
-          requestAnimationFrame(function () {
-            requestAnimationFrame(function () { heroH1.classList.add('is-ready'); });
-          });
-        }
+      if (heroH1 && !reduce) {
+        splitWords(heroH1);
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { heroH1.classList.add('is-ready'); });
+        });
       }
 
       /* Reveal on scroll */
@@ -1714,315 +1753,43 @@
         revealItems.forEach(function (el) { el.classList.add('is-visible'); });
       }
 
-      /* Story scroll-unlock (preserved, tuned copy) */
-      var story = document.getElementById('story');
-      var storyLines = Array.prototype.slice.call(document.querySelectorAll('.story-line[data-step]'));
-      var storyFill = document.getElementById('story-progress-bar');
-      var storyLabel = document.getElementById('story-progress-label');
-      var storyDots = Array.prototype.slice.call(document.querySelectorAll('.story-step-dot'));
-      var storyGate = document.getElementById('story-gate');
-      var storyGateText = document.getElementById('story-gate-text');
-      var storyCta = document.getElementById('story-cta-row');
-      var storySkip = document.getElementById('story-skip');
-      var storyLock = document.getElementById('story-lock');
-      var storyLockLabel = storyLock ? storyLock.querySelector('.story-lock-label') : null;
-      var storyGlow = document.getElementById('story-glow');
-      var storyCurrent = 0;
-
-      function pad2(n) { return (n < 10 ? '0' : '') + n; }
-
-      function getHeaderOffset() {
-        var h = header ? header.offsetHeight : 0;
-        return h + 16;
-      }
-
-      function sizeStory() {
-        if (!story) return;
-        if (reduce || window.innerWidth <= 980) {
-          story.style.minHeight = '';
+      /* Pinned statement: Apple-style progressive reveal (no locked scroll trapping) */
+      var statement = document.getElementById('story');
+      var points = Array.prototype.slice.call(document.querySelectorAll('.statement-point[data-point]'));
+      var glow = document.getElementById('statement-glow');
+      function updateStatement() {
+        if (!statement || !points.length) return;
+        if (reduce || window.innerWidth <= 860) {
+          statement.classList.add('is-static');
+          points.forEach(function (p) { p.classList.add('is-active'); });
+          if (glow) { glow.style.transform = ''; glow.style.opacity = ''; }
           return;
         }
+        statement.classList.remove('is-static');
+        var rect = statement.getBoundingClientRect();
         var vh = window.innerHeight || 800;
-        var steps = Math.max(storyLines.length, 1);
-        // generous scroll distance so each step has room
-        story.style.minHeight = (vh * (1 + steps * 0.75)) + 'px';
-      }
-
-      function setStoryStep(index) {
-        if (!storyLines.length) return;
-        var total = storyLines.length;
-        var clamped = Math.max(0, Math.min(index, total - 1));
-        storyCurrent = clamped;
-        storyLines.forEach(function (line, i) {
-          line.classList.toggle('is-active', i === clamped);
-          line.classList.toggle('is-past', i < clamped);
-          line.classList.toggle('is-next', i === clamped + 1);
-          line.classList.toggle('is-locked', i > clamped + 1);
-          line.setAttribute('aria-hidden', i === clamped ? 'false' : 'true');
+        var total = points.length;
+        // progress 0..1 through the section's scroll range
+        var start = vh * 0.15;
+        var end = -rect.height + vh * 0.85;
+        var t = (start - rect.top) / (start - end);
+        t = Math.max(0, Math.min(1, t));
+        // determine active index
+        var idx = Math.floor(t * total);
+        idx = Math.max(0, Math.min(total - 1, idx));
+        // reveal progressively: points up to idx active
+        points.forEach(function (p, i) {
+          p.classList.toggle('is-active', i <= idx);
         });
-        if (storyFill) storyFill.style.width = (((clamped + 1) / total) * 100) + '%';
-        if (storyLabel) storyLabel.textContent = pad2(clamped + 1) + ' / ' + pad2(total);
-        storyDots.forEach(function (dot, i) {
-          dot.classList.toggle('is-current', i === clamped);
-          dot.classList.toggle('is-done', i < clamped);
-        });
-        var atEnd = clamped === total - 1;
-        if (storyGateText) {
-          storyGateText.textContent = atEnd ? 'That\u2019s the idea.' : 'Keep scrolling.';
-        }
-        if (storyCta) storyCta.classList.toggle('is-visible', atEnd);
-        if (story) story.classList.toggle('is-complete', atEnd);
-        if (storyLock) storyLock.classList.toggle('is-unlocked', atEnd);
-        if (storyLockLabel) storyLockLabel.textContent = atEnd ? 'Simple as that' : 'Scroll to see it';
-        if (storyGlow && !reduce) {
-          var p = clamped / Math.max(total - 1, 1);
-          storyGlow.style.transform = 'translate3d(' + (-p * 40) + 'px,' + (p * 28) + 'px,0) scale(' + (1 + p * 0.08) + ')';
-          storyGlow.style.opacity = (0.75 + p * 0.25).toFixed(2);
+        if (glow) {
+          var p = idx / Math.max(total - 1, 1);
+          glow.style.transform = 'translate3d(' + (-p * 50) + 'px,' + (p * 30) + 'px,0) scale(' + (1 + p * 0.08) + ')';
+          glow.style.opacity = (0.75 + p * 0.25).toFixed(2);
         }
       }
-
-      var lastStoryProgress = -1;
-      var storyWheelAccum = 0;
-      var storyTouchY = null;
-      var storyUnlocking = false;
-      var storyUnlockStart = 0;
-      var storyUnlockUntil = 0;
-      var storySnapTimer = 0;
-      var storyResizeTimer = 0;
-      var STORY_WHEEL_STEP = 100;
-      var STORY_UNLOCK_MS = 180;
-
-      function nowTs() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
-      function reducedStoryMode() { return reduce || window.innerWidth <= 980; }
-      function currentScrollY() { return window.pageYOffset || window.scrollY || 0; }
-
-      function storyMetrics() {
-        if (!story) return null;
-        var rect = story.getBoundingClientRect();
-        var top = rect.top + currentScrollY();
-        var height = story.offsetHeight;
-        var vh = window.innerHeight || 800;
-        var start = top - getHeaderOffset();
-        var end = top + height - vh;
-        var total = Math.max(storyLines.length, 1);
-        var lockRange = Math.max(end - start, 1);
-        var stepRange = lockRange / total;
-        return { start: start, end: end, top: top, height: height, vh: vh, total: total, lockRange: lockRange, stepRange: stepRange };
-      }
-
-      function storyProgress() {
-        var m = storyMetrics();
-        if (!m) return 0;
-        var y = currentScrollY();
-        if (m.end <= m.start) return y >= m.start ? 1 : 0;
-        return Math.max(0, Math.min(1, (y - m.start) / (m.end - m.start)));
-      }
-
-      function updateStory() {
-        if (!story || !storyLines.length) return;
-        var total = storyLines.length;
-        if (reducedStoryMode()) {
-          story.style.minHeight = '';
-          story.classList.remove('story-js', 'is-in-wall');
-          story.classList.add('is-complete');
-          storyLines.forEach(function (line) {
-            line.classList.remove('is-locked', 'is-next', 'is-past', 'is-active');
-            line.style.removeProperty('opacity');
-            line.style.removeProperty('transform');
-            line.style.removeProperty('filter');
-            line.setAttribute('aria-hidden', 'false');
-          });
-          if (storyFill) storyFill.style.width = '100%';
-          if (storyLabel) storyLabel.textContent = pad2(total) + ' / ' + pad2(total);
-          storyDots.forEach(function (dot) { dot.classList.add('is-done'); dot.classList.remove('is-current'); });
-          if (storyCta) storyCta.classList.add('is-visible');
-          if (storyGateText) storyGateText.textContent = 'All set.';
-          if (storyLock) storyLock.classList.add('is-unlocked');
-          if (storyLockLabel) storyLockLabel.textContent = 'Simple as that';
-          if (storyGlow) { storyGlow.style.transform = ''; storyGlow.style.opacity = ''; }
-          return;
-        }
-        story.classList.add('story-js');
-        sizeStory();
-        var m = storyMetrics();
-        var y = currentScrollY();
-        var inWall = !!(m && y >= m.start - 2 && y <= m.end + 2);
-        story.classList.toggle('is-in-wall', inWall);
-        var p = storyProgress();
-        var direction = p >= lastStoryProgress ? 1 : -1;
-        lastStoryProgress = p;
-        var index = Math.floor((p + (direction > 0 ? 0.035 : -0.035)) * total);
-        index = Math.max(0, Math.min(total - 1, index));
-        if (p >= 0.999) index = total - 1;
-        if (p <= 0.001) index = 0;
-        setStoryStep(index);
-      }
-
-      function storyFullyVisible() {
-        if (!story) return false;
-        var r = story.getBoundingClientRect();
-        var vh = window.innerHeight || 800;
-        return r.top >= -10 && r.bottom <= vh + 10;
-      }
-
-      function snapStoryTo(steps, immediate) {
-        var m = storyMetrics();
-        if (!m) return;
-        var total = m.total;
-        var targetStep = Math.max(0, Math.min(total, steps));
-        var targetY;
-        if (targetStep <= 0) targetY = m.start;
-        else if (targetStep >= total - 1) targetY = m.end;
-        else targetY = m.start + (targetStep * m.stepRange);
-        var maxY = Math.max(0, (document.documentElement.scrollHeight || document.body.scrollHeight) - m.vh);
-        targetY = Math.max(0, Math.min(maxY, targetY));
-        var reduceNow = reduce;
-        var distance = Math.abs(targetY - currentScrollY());
-        if (immediate || reduceNow || distance < 2) {
-          window.scrollTo(0, targetY);
-        } else {
-          // gentle nudge instead of long animation to avoid fighting user
-          window.scrollTo({ top: targetY, behavior: 'auto' });
-        }
-        updateStory();
-      }
-
-      function wheelDeltaY(e) {
-        var dy = e.deltaY || 0;
-        if (e.deltaMode === 1) dy *= 16;
-        else if (e.deltaMode === 2) dy *= (window.innerHeight || 800);
-        return dy;
-      }
-
-      function atStoryEdgeForDirection(dy) {
-        var m = storyMetrics();
-        if (!m) return false;
-        var p = storyProgress();
-        if (dy > 0 && (p >= 0.999 || storyCurrent >= m.total - 1)) return true;
-        if (dy < 0 && (p <= 0.001 || storyCurrent <= 0)) return true;
-        return false;
-      }
-
-      function beginStoryUnlock(dy) {
-        var ts = nowTs();
-        storyUnlocking = true;
-        storyUnlockStart = ts;
-        storyUnlockUntil = ts + STORY_UNLOCK_MS;
-      }
-
-      function maybeConsumeStoryWheel(e) {
-        if (reducedStoryMode() || !story) return false;
-        var dy = wheelDeltaY(e);
-        if (Math.abs(dy) < 0.5) return false;
-        var m = storyMetrics();
-        if (!m) return false;
-        var y = currentScrollY();
-        var inWall = y >= m.start - 2 && y <= m.end + 2;
-        if (!inWall) { storyWheelAccum = 0; return false; }
-        if (atStoryEdgeForDirection(dy)) {
-          storyWheelAccum = 0;
-          return false;
-        }
-        var ts = nowTs();
-        // during unlock window let natural scroll pass
-        if (storyUnlocking && ts < storyUnlockUntil && ((dy > 0 && storyProgress() >= 0.999) || (dy < 0 && storyProgress() <= 0.001))) {
-          return false;
-        }
-        storyUnlocking = false;
-        e.preventDefault();
-        storyWheelAccum += dy;
-        var threshold = STORY_WHEEL_STEP;
-        if (Math.abs(storyWheelAccum) < threshold) return true;
-        var direction = storyWheelAccum > 0 ? 1 : -1;
-        storyWheelAccum = 0;
-        var next = storyCurrent + direction;
-        next = Math.max(0, Math.min(m.total - 1, next));
-        if (next === storyCurrent) {
-          // at boundary, allow pass-through
-          storyWheelAccum = 0;
-          return false;
-        }
-        snapStoryTo(next, false);
-        return true;
-      }
-
-      function maybeConsumeStoryKey(e) {
-        if (reducedStoryMode() || !story) return;
-        if (e.metaKey || e.ctrlKey || e.altKey) return;
-        var key = e.key;
-        var dy = 0;
-        if (key === 'ArrowDown' || key === 'PageDown' || key === ' ') dy = 1;
-        else if (key === 'ArrowUp' || key === 'PageUp') dy = -1;
-        else return;
-        var m = storyMetrics();
-        if (!m) return;
-        var y = currentScrollY();
-        var inWall = y >= m.start - 2 && y <= m.end + 2;
-        if (!inWall) return;
-        if (atStoryEdgeForDirection(dy)) return;
-        e.preventDefault();
-        var next = storyCurrent + dy;
-        next = Math.max(0, Math.min(m.total - 1, next));
-        snapStoryTo(next, false);
-      }
-
-      // Touch handling for story
-      function onStoryTouchStart(e) {
-        if (reducedStoryMode() || !story) return;
-        if (!e.touches || e.touches.length !== 1) return;
-        storyTouchY = e.touches[0].clientY;
-      }
-      function onStoryTouchMove(e) {
-        if (reducedStoryMode() || !story) return;
-        if (storyTouchY == null || !e.touches || e.touches.length !== 1) return;
-        var y = e.touches[0].clientY;
-        var dy = storyTouchY - y; // positive = scrolling down
-        if (Math.abs(dy) < 8) return;
-        var m = storyMetrics();
-        if (!m) return;
-        var sy = currentScrollY();
-        var inWall = sy >= m.start - 2 && sy <= m.end + 2;
-        if (!inWall) return;
-        if (atStoryEdgeForDirection(dy)) return;
-        e.preventDefault();
-        if (Math.abs(dy) < 28) return;
-        var direction = dy > 0 ? 1 : -1;
-        var next = storyCurrent + direction;
-        next = Math.max(0, Math.min(m.total - 1, next));
-        storyTouchY = y;
-        if (next !== storyCurrent) snapStoryTo(next, false);
-      }
-      function onStoryTouchEnd() { storyTouchY = null; }
-
-      if (story && storyLines.length) {
-        if (!reduce) {
-          window.addEventListener('wheel', maybeConsumeStoryWheel, { passive: false });
-          window.addEventListener('keydown', maybeConsumeStoryKey, false);
-          window.addEventListener('touchstart', onStoryTouchStart, { passive: true });
-          window.addEventListener('touchmove', onStoryTouchMove, { passive: false });
-          window.addEventListener('touchend', onStoryTouchEnd, { passive: true });
-        }
-        window.addEventListener('scroll', function () { updateStory(); }, { passive: true });
-        window.addEventListener('resize', function () {
-          clearTimeout(storyResizeTimer);
-          storyResizeTimer = setTimeout(updateStory, 80);
-        });
-        if (storySkip) {
-          storySkip.addEventListener('click', function () {
-            var m = storyMetrics();
-            if (!m) return;
-            var target = m.end + 40;
-            var maxY = Math.max(0, (document.documentElement.scrollHeight || document.body.scrollHeight) - (window.innerHeight || 800));
-            target = Math.max(0, Math.min(maxY, target));
-            if (reduce) window.scrollTo(0, target);
-            else animatedScrollTo(target, 700);
-          });
-        }
-        // init
-        sizeStory();
-        updateStory();
-        setTimeout(updateStory, 80);
-      }
+      window.addEventListener('scroll', updateStatement, { passive: true });
+      window.addEventListener('resize', updateStatement);
+      updateStatement();
 
       /* Compare toggle */
       var compare = document.getElementById('compare');
@@ -2039,98 +1806,131 @@
         btn.addEventListener('click', function () { setCompare(btn.getAttribute('data-view')); });
       });
 
-      /* Approval demo */
-      var approvalDemo = document.getElementById('approval-demo');
-      var approvalStatus = document.getElementById('approval-status-text');
-      var approvalMsg = document.getElementById('approval-message');
-      var approvalDetail = document.getElementById('approval-detail');
-      var approvalFeedback = document.getElementById('approval-feedback');
-      var btnApprove = document.getElementById('btn-approve');
-      var btnHold = document.getElementById('btn-hold');
-
-      function setApproval(state) {
-        if (!approvalDemo) return;
-        var approved = state === 'approved';
-        approvalDemo.classList.toggle('is-approved', approved);
-        approvalDemo.classList.toggle('is-held', !approved);
-        if (btnApprove) btnApprove.setAttribute('aria-pressed', approved ? 'true' : 'false');
-        if (btnHold) btnHold.setAttribute('aria-pressed', approved ? 'false' : 'true');
-        if (approvalStatus) approvalStatus.textContent = approved ? 'Approved' : 'On hold';
-        if (approvalMsg) approvalMsg.textContent = approved
-          ? 'A follow-up is ready to go. The details are confirmed and the reply is clear and friendly.'
-          : 'Holding this for now. Nothing goes out until you\u2019re ready to approve it.';
-        if (approvalDetail) approvalDetail.textContent = approved
-          ? 'It only goes out when you\u2019re happy with it.'
-          : 'Take a closer look, make a change, or come back to it later.';
-        if (approvalFeedback) {
-          approvalFeedback.textContent = approved ? 'Approved. Ready when you are.' : 'On hold. Nothing will be sent.';
-          approvalFeedback.classList.remove('show');
-          // force reflow for replay
-          void approvalFeedback.offsetWidth;
-          approvalFeedback.classList.add('show');
-        }
-      }
-      if (btnApprove) btnApprove.addEventListener('click', function () { setApproval('approved'); });
-      if (btnHold) btnHold.addEventListener('click', function () { setApproval('held'); });
-
-      /* Demo inbox */
-      var inboxItems = Array.prototype.slice.call(document.querySelectorAll('.inbox-item[data-demo]'));
-      var inboxStates = [
-        { from: 'New request', subject: 'Confirm the details and send a reply by Friday', tag: 'Ready', tagClass: 'ready' },
-        { from: 'Follow-up', subject: 'Someone\u2019s waiting on an answer \u2014 a detail is missing', tag: 'Needs info', tagClass: 'review' },
-        { from: 'New message', subject: 'Can we move this to next Tuesday?', tag: 'New', tagClass: 'new' }
-      ];
-      var approvalPresets = [
+      /* Interactive demo */
+      var demoData = [
         {
-          status: 'Approved', approved: true,
-          msg: 'A follow-up is ready to go. The details are confirmed and the reply is clear and friendly.',
-          detail: 'It only goes out when you\u2019re happy with it.',
-          feedback: 'Approved. Ready when you are.'
+          title: 'A new lead needs a clear reply',
+          incoming: '\u201CHey \u2014 can we get this sorted by Friday? I need the details confirmed and a quick follow-up once it\u2019s ready.\u201D',
+          preparedTitle: 'Clear reply, ready to send',
+          prepared: 'Everything is organized, the details are confirmed, and the follow-up is drafted. You just give the go-ahead.',
+          what: 'New lead follow-up',
+          done: 'Details sorted, reply drafted',
+          needs: 'A quick yes',
+          rowDone: 'Sorted, drafted, and checked',
+          resultTitle: 'Clear reply, ready to send',
+          resultText: 'The details are organized, the reply is drafted, and it\u2019s ready for your go-ahead.'
         },
         {
-          status: 'Needs your input', approved: false,
-          msg: 'A follow-up is drafted, but one detail is missing. Signoff flagged it so you can take a quick look.',
-          detail: 'Nothing goes out until the missing detail is sorted and you approve it.',
-          feedback: 'On hold until you add the missing detail.'
+          title: 'A scheduling change needs handling',
+          incoming: '\u201CCan we move this to next Tuesday instead? Also can you confirm the time and send me the details?\u201D',
+          preparedTitle: 'Reschedule handled, reply ready',
+          prepared: 'The options are sorted, the best time is confirmed, and a clear reply is drafted for your approval.',
+          what: 'Reschedule request',
+          done: 'Options sorted, reply drafted',
+          needs: 'A quick yes',
+          rowDone: 'Rescheduled options prepared',
+          resultTitle: 'Reschedule handled, reply ready',
+          resultText: 'The options are lined up and a clear confirmation message is ready to go.'
         },
         {
-          status: 'Ready to review', approved: false,
-          msg: 'A reply is drafted to confirm the move to next Tuesday. It\u2019s clear and ready for your signoff.',
-          detail: 'Give it a look and approve when it feels right.',
-          feedback: 'Waiting for your review.'
+          title: 'A loose end needs a nudge',
+          incoming: '\u201CJust checking in \u2014 I never heard back. Wanted to make sure this didn\u2019t get missed.\u201D',
+          preparedTitle: 'Follow-up ready before it slips',
+          prepared: 'The thread was caught, context pulled together, and a friendly follow-up is drafted so nothing falls through.',
+          what: 'Loose end follow-up',
+          done: 'Context gathered, follow-up drafted',
+          needs: 'A quick yes',
+          rowDone: 'Caught, drafted, and ready',
+          resultTitle: 'Follow-up ready before it slips',
+          resultText: 'The loose end was caught early and a friendly follow-up is ready for your signoff.'
         }
       ];
-      function selectInbox(index) {
-        inboxItems.forEach(function (item, i) {
-          var active = i === index;
-          item.classList.toggle('is-active', active);
-          item.classList.toggle('is-dim', !active);
-          item.setAttribute('aria-pressed', active ? 'true' : 'false');
+
+      var demoIndex = 0;
+      var demoApproved = true;
+      var railItems = Array.prototype.slice.call(document.querySelectorAll('.pw-rail-item[data-demo]'));
+      var demoPills = Array.prototype.slice.call(document.querySelectorAll('.demo-pill[data-demo]'));
+
+      function setDemo(index) {
+        demoIndex = Math.max(0, Math.min(demoData.length - 1, index));
+        var d = demoData[demoIndex];
+        var setText = function(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+        setText('demo-title', d.title);
+        var inc = document.getElementById('demo-incoming');
+        var inc2 = document.getElementById('demo-incoming-2');
+        if (inc) inc.textContent = '\u201C' + d.incoming.replace(/^[\u201C"]|[\u201D"]$/g, '') + '\u201D';
+        if (inc2) inc2.textContent = '\u201C' + d.incoming.replace(/^[\u201C"]|[\u201D"]$/g, '') + '\u201D';
+        setText('demo-prepared-title', d.preparedTitle);
+        setText('demo-prepared', d.prepared);
+        setText('demo-what', d.what);
+        setText('demo-done', d.done);
+        setText('demo-row-done', d.rowDone);
+        setText('demo-result-title', d.resultTitle);
+        setText('demo-result-text', d.resultText);
+
+        railItems.forEach(function (el, i) {
+          var active = i === demoIndex;
+          el.classList.toggle('is-active', active);
+          el.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
-        // also reflect in approval demo
-        var preset = approvalPresets[index];
-        if (preset && approvalDemo) {
-          var approved = preset.approved;
-          approvalDemo.classList.toggle('is-approved', approved);
-          approvalDemo.classList.toggle('is-held', !approved);
-          if (btnApprove) btnApprove.setAttribute('aria-pressed', approved ? 'true' : 'false');
-          if (btnHold) btnHold.setAttribute('aria-pressed', approved ? 'false' : 'true');
-          if (approvalStatus) approvalStatus.textContent = preset.status;
-          if (approvalMsg) approvalMsg.textContent = preset.msg;
-          if (approvalDetail) approvalDetail.textContent = preset.detail;
-          if (approvalFeedback) {
-            approvalFeedback.textContent = preset.feedback;
-            approvalFeedback.classList.remove('show');
-            void approvalFeedback.offsetWidth;
-            approvalFeedback.classList.add('show');
-          }
-        }
+        demoPills.forEach(function (el, i) {
+          var active = i === demoIndex;
+          el.classList.toggle('is-active', active);
+          el.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        applyApproval(demoApproved);
       }
-      inboxItems.forEach(function (item, i) {
-        item.addEventListener('click', function () { selectInbox(i); });
-        item.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectInbox(i); }
+
+      function applyApproval(approved) {
+        demoApproved = approved;
+        var setText = function(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+        var note = document.getElementById('demo-note-text');
+        var feedback = document.getElementById('demo-feedback');
+        var stage = document.getElementById('demo-stage');
+        var statusPill = document.getElementById('demo-status-pill');
+        var resultStatus = document.getElementById('demo-result-status');
+        var approve1 = document.getElementById('demo-approve-btn');
+        var hold1 = document.getElementById('demo-hold-btn');
+        var approve2 = document.getElementById('demo-approve-btn-2');
+        var hold2 = document.getElementById('demo-hold-btn-2');
+        var tag = document.getElementById('demo-tag');
+
+        if (approved) {
+          setText('demo-needs', 'A quick yes');
+          setText('demo-row-you', 'Give the signoff');
+          if (note) note.textContent = 'Approved. Nothing goes out until you say so.';
+          if (feedback) feedback.textContent = 'Approved. Ready when you are.';
+          if (statusPill) statusPill.textContent = 'Ready for signoff';
+          if (resultStatus) resultStatus.textContent = 'Ready for signoff';
+          if (tag) tag.textContent = 'Ready';
+          if (stage) stage.classList.remove('is-held');
+        } else {
+          setText('demo-needs', 'Waiting for your review');
+          setText('demo-row-you', 'Review when ready');
+          if (note) note.textContent = 'On hold. Nothing goes out until you approve it.';
+          if (feedback) feedback.textContent = 'On hold. Nothing will be sent.';
+          if (statusPill) statusPill.textContent = 'On hold';
+          if (resultStatus) resultStatus.textContent = 'On hold';
+          if (tag) tag.textContent = 'Held';
+          if (stage) stage.classList.add('is-held');
+        }
+        [approve1, approve2].forEach(function (b) { if (b) b.setAttribute('aria-pressed', approved ? 'true' : 'false'); });
+        [hold1, hold2].forEach(function (b) { if (b) b.setAttribute('aria-pressed', approved ? 'false' : 'true'); });
+        if (feedback) { feedback.classList.remove('show'); void feedback.offsetWidth; feedback.classList.add('show'); }
+      }
+
+      function bindDemoSelect(el) {
+        el.addEventListener('click', function () { setDemo(parseInt(el.getAttribute('data-demo'), 10) || 0); });
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setDemo(parseInt(el.getAttribute('data-demo'), 10) || 0); }
         });
+      }
+      railItems.forEach(bindDemoSelect);
+      demoPills.forEach(bindDemoSelect);
+
+      [['demo-approve-btn', true], ['demo-approve-btn-2', true], ['demo-hold-btn', false], ['demo-hold-btn-2', false]].forEach(function (pair) {
+        var el = document.getElementById(pair[0]);
+        if (el) el.addEventListener('click', function () { applyApproval(pair[1]); });
       });
 
       /* FAQ accordion */
@@ -2139,7 +1939,6 @@
         btn.addEventListener('click', function () {
           var expanded = btn.getAttribute('aria-expanded') === 'true';
           var panel = document.getElementById(btn.getAttribute('aria-controls'));
-          // close others
           faqButtons.forEach(function (other) {
             if (other === btn) return;
             other.setAttribute('aria-expanded', 'false');
@@ -2151,39 +1950,34 @@
         });
       });
 
-      /* Hero card pointer spotlight + subtle tilt (desktop only) */
-      var heroCard = document.getElementById('hero-card');
-      function attachCardFx(card, opts) {
+      /* Hero visual pointer spotlight + subtle tilt */
+      var heroFrame = document.getElementById('hero-visual-frame');
+      function attachTilt(card, opts) {
         if (!card) return;
-        var maxTilt = (opts && opts.tilt) || 6;
+        var maxTilt = (opts && opts.tilt) || 5;
         var scale = (opts && opts.scale) || 1.01;
-        var leaveTimer = null;
-        function onMove(e) {
+        card.addEventListener('pointermove', function (e) {
           if (reduce || !finePointer) return;
           var r = card.getBoundingClientRect();
           var x = e.clientX - r.left;
           var y = e.clientY - r.top;
-          var px = (x / r.width) * 100;
-          var py = (y / r.height) * 100;
-          card.style.setProperty('--mx', px + '%');
-          card.style.setProperty('--my', py + '%');
+          card.style.setProperty('--mx', ((x / r.width) * 100) + '%');
+          card.style.setProperty('--my', ((y / r.height) * 100) + '%');
           var rx = ((y / r.height) - 0.5) * -maxTilt;
           var ry = ((x / r.width) - 0.5) * maxTilt;
-          card.style.transform = 'perspective(1000px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(' + scale + ')';
-        }
-        function onLeave() {
-          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+          card.style.transform = 'perspective(1400px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-2px)';
+        });
+        card.addEventListener('pointerleave', function () {
+          card.style.transform = '';
           card.style.removeProperty('--mx');
           card.style.removeProperty('--my');
-        }
-        card.addEventListener('pointermove', onMove);
-        card.addEventListener('pointerleave', onLeave);
+        });
       }
-      attachCardFx(heroCard, { tilt: 5, scale: 1.01 });
+      attachTilt(heroFrame, { tilt: 3.5, scale: 1.01 });
 
-      /* Value card spotlight */
-      var valueCards = Array.prototype.slice.call(document.querySelectorAll('.value-card'));
-      valueCards.forEach(function (card) {
+      /* Card spotlight */
+      var spotCards = Array.prototype.slice.call(document.querySelectorAll('.cap-card'));
+      spotCards.forEach(function (card) {
         card.addEventListener('pointermove', function (e) {
           if (!finePointer) return;
           var r = card.getBoundingClientRect();
@@ -2196,7 +1990,7 @@
         });
       });
 
-      /* Magnetic buttons (subtle, desktop) */
+      /* Magnetic buttons */
       var magnetics = Array.prototype.slice.call(document.querySelectorAll('[data-magnetic]'));
       magnetics.forEach(function (el) {
         var strength = 10;
@@ -2210,7 +2004,7 @@
         el.addEventListener('pointerleave', function () { el.style.transform = ''; });
       });
 
-      /* Parallax for decorative elements */
+      /* Parallax */
       var parallaxEls = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
       var parallaxTicking = false;
       function updateParallax() {
@@ -2240,5 +2034,4 @@
   </script>
 </body>
 </html>
-
 
