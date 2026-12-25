@@ -623,29 +623,36 @@
       box-shadow: 0 0 0 4px rgba(168, 214, 192, 0.10);
     }
 
-    .story-lines { padding: 6px 0; position: relative; min-height: min(62vh, 640px); }
+    .story-lines {
+      padding: 6px 0;
+      position: relative;
+      min-height: min(62vh, 640px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
     .story-line {
       font-family: var(--serif);
-      font-size: clamp(34px, 4.8vw, 66px);
-      line-height: 1.12;
-      letter-spacing: -0.034em;
+      font-size: clamp(36px, 5.2vw, 74px);
+      line-height: 1.08;
+      letter-spacing: -0.038em;
       font-weight: 400;
       color: #F3F2EE;
       margin: 0;
       padding: 0.16em 0;
       display: flex;
       align-items: flex-start;
-      gap: 0.38em;
+      gap: 0.42em;
       transition:
-        opacity 650ms var(--ease-out),
-        transform 750ms var(--ease-out),
-        filter 750ms var(--ease-out),
+        opacity 700ms var(--ease-out),
+        transform 800ms var(--ease-out),
+        filter 800ms var(--ease-out),
         color 500ms ease,
-        max-height 700ms var(--ease-out),
-        margin 700ms var(--ease-out),
-        padding 700ms var(--ease-out);
+        max-height 760ms var(--ease-out),
+        margin 760ms var(--ease-out),
+        padding 760ms var(--ease-out);
       will-change: opacity, transform, filter;
-      max-height: 4.2em;
+      max-height: 4.5em;
       overflow: hidden;
     }
     .story-line-index {
@@ -655,7 +662,7 @@
       letter-spacing: 0.16em;
       color: #7F948B;
       min-width: 2.2em;
-      padding-top: 1.45em;
+      padding-top: 1.75em;
       flex-shrink: 0;
       transition: color 500ms ease, opacity 500ms ease, transform 500ms var(--ease-out);
       opacity: 0.85;
@@ -666,7 +673,18 @@
     /* No-JS/default: all lines readable. The "wall" only activates when JS adds .story-js. */
     .story.story-js .story-line.is-locked {
       opacity: 0;
-      filter: blur(10px);
+      filter: blur(16px);
+      transform: translateY(34px) scale(0.985);
+      max-height: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      margin: 0;
+      pointer-events: none;
+    }
+    /* Next line stays fully behind the wall until unlocked. */
+    .story.story-js .story-line.is-next {
+      opacity: 0;
+      filter: blur(16px);
       transform: translateY(28px) scale(0.985);
       max-height: 0;
       padding-top: 0;
@@ -674,34 +692,30 @@
       margin: 0;
       pointer-events: none;
     }
-    /* The very next locked line peeks through as a faint teaser behind the "wall" */
-    .story.story-js .story-line.is-next {
-      opacity: 0.12;
-      filter: blur(7px);
-      transform: translateY(16px) scale(0.99);
-      max-height: 2.8em;
-      padding: 0.1em 0;
-    }
     .story.story-js .story-line.is-active {
       opacity: 1;
       filter: blur(0);
       transform: translateY(0) scale(1);
       color: #F7F7F4;
-      max-height: 4.2em;
-      text-shadow: 0 0 120px rgba(168, 214, 192, 0.08);
+      max-height: 4.5em;
+      text-shadow: 0 0 140px rgba(168, 214, 192, 0.10);
     }
     .story.story-js .story-line.is-active .story-line-index {
       color: #A8D2C0;
       opacity: 1;
     }
     .story.story-js .story-line.is-past {
-      opacity: 0.22;
-      filter: blur(0.2px);
-      transform: translateY(0) scale(1);
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(-18px) scale(0.985);
       color: #BFC4C1;
-      max-height: 4.2em;
+      max-height: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      margin: 0;
+      pointer-events: none;
     }
-    .story.story-js .story-line.is-past .story-line-index { color: #6F827A; opacity: 0.7; }
+    .story.story-js .story-line.is-past .story-line-index { color: #6F827A; opacity: 0; }
     .story.story-js .story-line.final-line.is-active { color: #F8F8F5; }
     .story.story-js .story-line.final-line.is-active .muted { color: #A8D8C2; }
     .story.story-js .story-line.final-line.is-past .muted { color: #8EA39A; }
@@ -1291,7 +1305,7 @@
       .hero-proof { grid-template-columns: repeat(3, minmax(0,1fr)); }
       .story-layout { grid-template-columns: 1fr; gap: 28px; }
       .story-side-title { max-width: 680px; }
-      .story-lines { min-height: auto; }
+      .story-lines { min-height: 46vh; }
     }
     @media (max-width: 760px) {
       .container { width: min(100% - 40px, var(--max)); }
@@ -1314,7 +1328,7 @@
       .story-layout { grid-template-columns: 1fr; gap: 22px; }
       .story-side-title { max-width: none; }
       .story-side p { max-width: none; }
-      .story-lines { min-height: auto; }
+      .story-lines { min-height: 46vh; }
       .story-line { font-size: clamp(30px, 8.4vw, 48px); line-height: 1.14; }
       .story-line-index { padding-top: 1.1em; }
       .story-gate-track { width: 110px; }
@@ -2143,9 +2157,9 @@
         // The "wall": each line gets its own full viewport worth of scroll.
         // Intentionally long so you cannot breeze past it.
         var base = window.innerHeight;
-        var perStep = Math.max(base * 1.15, 760);
-        var introHold = Math.max(base * 0.55, 340);
-        var outroHold = Math.max(base * 0.65, 420);
+        var perStep = Math.max(base * 1.35, 900);
+        var introHold = Math.max(base * 0.60, 380);
+        var outroHold = Math.max(base * 0.75, 480);
         var total = Math.round(base + introHold + (storyLines.length * perStep) + outroHold);
         story.style.minHeight = total + 'px';
       }
@@ -2163,16 +2177,21 @@
         return { rect: rect, vh: vh, totalScrollable: totalScrollable, scrolled: scrolled, progress: progress, inZone: inZone, atStart: atStart, pastEnd: pastEnd };
       }
 
+      var STORY_INTRO = 0.10;
+      var STORY_OUTRO = 0.10;
+
       function getStoryStep(progress) {
-        var intro = 0.06;
-        var outro = 0.08;
+        // More "intro hold" = the first line really lands before the next can appear.
+        var intro = STORY_INTRO;
+        var outro = STORY_OUTRO;
         var usable = Math.max(0.0001, 1 - intro - outro);
         var t = Math.min(Math.max((progress - intro) / usable, 0), 1);
+        // Step boundaries are biased so each line holds a bit before switching.
         var stepFloat = t * storyLines.length;
-        var index = Math.floor(stepFloat);
+        var index = Math.floor(stepFloat + 0.06);
         if (index < 0) index = 0;
         if (index >= storyLines.length) index = storyLines.length - 1;
-        var unlockedCount = (progress < intro) ? 1 : Math.min(storyLines.length, Math.max(1, Math.floor(stepFloat + 0.001) + 1));
+        var unlockedCount = (progress < intro) ? 1 : Math.min(storyLines.length, Math.max(1, index + 1));
         return { index: index, unlockedCount: unlockedCount, t: t, stepFloat: stepFloat };
       }
 
@@ -2192,8 +2211,9 @@
         if (!m) return deltaY;
         // Hard wall: cap forward movement per gesture so the reader moves through the copy,
         // not past it. Trackpads emit many small events; this still allows steady progress.
-        var perStepPx = m.totalScrollable * ((1 - 0.06 - 0.08) / Math.max(1, storyLines.length));
-        var maxForward = Math.max(90, Math.min(perStepPx * 0.42, 320, m.vh * 0.28));
+        var perStepPx = m.totalScrollable * ((1 - STORY_INTRO - STORY_OUTRO) / Math.max(1, storyLines.length));
+        // Stronger wall: one normal wheel gesture cannot jump a whole line.
+        var maxForward = Math.max(70, Math.min(perStepPx * 0.24, 220, m.vh * 0.18));
         var remaining = m.totalScrollable - m.scrolled;
         var cap = Math.min(maxForward, Math.max(0, remaining));
         return Math.min(deltaY, cap);
@@ -2301,10 +2321,12 @@
         // Normalize deltaMode: 0=pixel, 1=line, 2=page
         if (e.deltaMode === 1) dy = dy * 16;
         else if (e.deltaMode === 2) dy = dy * window.innerHeight;
+        // Extra resistance: slow the scroll down while reading the wall.
+        dy = dy * 0.55;
         var clamped = clampStoryScroll(dy);
-        if (clamped === dy) return; // within cap
+        if (clamped === dy && clamped < 1) return;
         e.preventDefault();
-        window.scrollBy(0, clamped);
+        window.scrollTo({ top: window.scrollY + clamped, behavior: 'auto' });
       }, { passive: false });
 
       // Touch: same idea for mobile swipe momentum.
@@ -2321,17 +2343,41 @@
           storyTouchY = currentY;
           return;
         }
+        dy = dy * 0.55;
         var clamped = clampStoryScroll(dy);
         if (clamped === dy) {
           storyTouchY = currentY;
           return;
         }
         e.preventDefault();
-        window.scrollBy(0, clamped);
+        window.scrollTo({ top: window.scrollY + clamped, behavior: 'auto' });
         storyTouchY = currentY;
       }, { passive: false });
 
       window.addEventListener('touchend', function () { storyTouchY = null; }, { passive: true });
+
+      // Keyboard: keep the same "hard wall" feel for PageDown/Space/Arrow keys.
+      window.addEventListener('keydown', function (e) {
+        if (!storyWallActive()) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        var key = e.key;
+        var delta = 0;
+        if (key === ' ' || key === 'PageDown') {
+          delta = Math.max(120, Math.floor(window.innerHeight * 0.22));
+          if (e.shiftKey && key === ' ') delta = -delta;
+        } else if (key === 'PageUp') {
+          delta = -Math.max(120, Math.floor(window.innerHeight * 0.22));
+        } else if (key === 'ArrowDown') {
+          delta = 90;
+        } else if (key === 'ArrowUp') {
+          delta = -90;
+        } else {
+          return;
+        }
+        if (delta <= 0) return; // backscroll allowed
+        e.preventDefault();
+        window.scrollTo({ top: window.scrollY + clampStoryScroll(delta), behavior: 'auto' });
+      }, { passive: false });
 
       window.addEventListener('scroll', updateStory, { passive: true });
       window.addEventListener('resize', function () {
