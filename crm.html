@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[Company Name] CRM | Indianapolis Outreach Tracker</title>
+  <meta name="description" content="Simple local CRM to track outreach, replies, and progress for Indianapolis manufacturing and logistics prospects.">
+  <meta name="theme-color" content="#F6F7F9">
+  <style>
+    :root {
+      --bg: #F6F7F9; --white:#fff; --soft:#F2F4F7; --ink:#171C22; --muted:#5A6572; --softtext:#6B7684;
+      --line:#DCE2EA; --line-light:#E8EDF2; --accent:#1F5EFF; --accent-hover:#184BCC; --accent-pale:#EEF3FF; --accent-line:#D6E3FF;
+      --good:#1E7A57; --good-pale:#EEF7F2; --good-line:#D5E8DE; --warn:#B86A1B; --warn-pale:#FBF5EA; --warn-line:#F0E2C8;
+      --danger:#C44B3F; --danger-pale:#FCF3F2; --danger-line:#F1D7D4;
+      --shadow:0 1px 2px rgba(23,28,34,.04), 0 10px 28px rgba(23,28,34,.04);
+      --radius:10px; --radius-lg:16px; --max:1440px; --ease:cubic-bezier(.2,.8,.2,1);
+      --sans:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;
+      --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+    body{margin:0;font-family:var(--sans);font-size:15px;line-height:1.45;color:var(--ink);background:var(--bg);overflow-x:hidden}
+    a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;background:none;border:none;padding:0;margin:0;cursor:pointer}
+    input,select,textarea{font:inherit;color:inherit;margin:0} p,h1,h2,h3,h4,h5,h6{margin:0}
+    table{border-collapse:collapse;width:100%}
+    ::selection{background:#DCE8FF;color:#10224D}
+
+    .topbar{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.92);backdrop-filter:saturate(120%) blur(14px);border-bottom:1px solid var(--line)}
+    .wrap{width:min(100% - 40px,var(--max));margin:0 auto}
+    .topbar-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 0}
+    .brand{display:inline-flex;align-items:center;gap:12px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+    .mark{width:32px;height:32px;border-radius:9px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+    .mark svg{width:16px;height:16px}
+    .topbar-left{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+    .crumb{font-size:13px;color:#677484;display:flex;align-items:center;gap:8px}
+    .crumb a{text-decoration:underline;text-underline-offset:3px}
+    .topbar-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;font-size:13px;font-weight:700;border-radius:8px;border:1px solid transparent;transition:all 160ms var(--ease);white-space:nowrap}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--accent);color:#fff;box-shadow:0 1px 2px rgba(31,94,255,.18)}
+    .btn-primary:hover{background:var(--accent-hover)}
+    .btn-secondary{background:#fff;color:var(--ink);border-color:#CCD5E1}
+    .btn-secondary:hover{background:#FAFBFC;border-color:#9BAABA}
+    .btn-ghost{color:#556273;border-color:transparent;padding-left:8px;padding-right:8px}
+    .btn-ghost:hover{background:rgba(23,28,34,.04);color:var(--ink)}
+    .btn-danger{color:#A9443A;background:#fff;border-color:#E8D2CF}
+    .btn-danger:hover{background:var(--danger-pale)}
+    .btn-sm{padding:8px 10px;font-size:12px}
+
+    .page{padding:28px 0 40px}
+    .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px;flex-wrap:wrap}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#5E6B7A;margin-bottom:10px}
+    .eyebrow::before{content:"";width:22px;height:2px;background:var(--accent)}
+    h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin-bottom:8px}
+    .sub{font-size:15px;line-height:1.75;color:var(--muted);max-width:760px}
+    .head-note{font-size:13px;color:#677484;max-width:320px;line-height:1.7}
+
+    .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:18px}
+    .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;min-width:0}
+    .stat-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#697788;margin-bottom:8px;display:block}
+    .stat-value{font-size:28px;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+    .stat-value.accent{color:var(--accent)}
+    .stat-value.good{color:var(--good)}
+
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:18px;align-items:start}
+    .panel{background:#fff;border:1px solid #CCD6E2;border-radius:16px;box-shadow:var(--shadow);min-width:0}
+    .panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .panel-title{font-size:18px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
+    .panel-sub{font-size:13px;color:#677484;line-height:1.65}
+    .panel-body{padding:18px 20px}
+
+    .filters{display:grid;grid-template-columns:minmax(220px,1.4fr) repeat(4,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+    .control{display:grid;gap:6px;min-width:0}
+    .control label{font-size:12px;font-weight:700;color:#445163}
+    .input,.select{width:100%;min-width:0;padding:11px 12px;font-size:14px;line-height:1.3;background:#FBFCFD;border:1px solid #CBD5E1;border-radius:8px;outline:none;transition:border-color 160ms var(--ease),box-shadow 160ms var(--ease),background-color 160ms var(--ease)}
+    .input:hover,.select:hover{border-color:#9AAABA}
+    .input:focus,.select:focus{border-color:#7FA4DD;box-shadow:0 0 0 4px rgba(31,94,255,.08);background:#fff}
+    .table-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;font-size:13px;color:#667486}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+    table{min-width:980px}
+    th,td{padding:12px 12px;text-align:left;vertical-align:middle;border-bottom:1px solid #E7EBF0;font-size:13px}
+    th{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#647386;background:#F8FAFC;position:sticky;top:0;z-index:1}
+    tbody tr:hover{background:#F8FAFD}
+    tbody tr.selected{background:#F2F7FF}
+    .company-cell{min-width:240px}
+    .company-name{font-size:14px;font-weight:750;color:#1E2732;margin-bottom:2px}
+    .company-sub{font-size:12px;color:#6A7787;line-height:1.55}
+    .company-sub a{color:#4A6280;text-decoration:underline;text-underline-offset:2px}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;border:1px solid transparent}
+    .pill.status-Not-contacted{color:#5C6877;background:#F3F5F8;border-color:#DFE5EC}
+    .pill.status-Contacted{color:#355F8F;background:#F0F5FB;border-color:#D7E5F7}
+    .pill.status-Replied{color:#8A5A12;background:#FBF6EA;border-color:#EFE0B8}
+    .pill.status-Meeting-booked{color:#1F6F53;background:#EEF7F2;border-color:#D3E7DA}
+    .pill.status-Won{color:#1E6A50;background:#EAF6F0;border-color:#CBE5D8}
+    .pill.status-Lost{color:#A34A40;background:#FBF2F1;border-color:#F0D8D5}
+    .pill.fit-High{color:#1F6F53;background:#F1F8F4;border-color:#D7E8DD}
+    .pill.fit-Medium{color:#7A5D1E;background:#FBF7ED;border-color:#EFE3C7}
+    .pill.fit-Low{color:#6A7685;background:#F5F6F8;border-color:#E2E6EB}
+    .muted{color:#7A8695}
+    .row-actions{display:flex;gap:6px;flex-wrap:wrap}
+    .link-btn{font-size:12px;font-weight:700;color:var(--accent);padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+
+    /* Drawer */
+    .drawer{position:sticky;top:90px}
+    .empty{padding:28px 20px;color:#677484;font-size:14px;line-height:1.75}
+    .detail-head{padding:20px;border-bottom:1px solid var(--line);background:#FBFCFD;border-radius:16px 16px 0 0}
+    .detail-name{font-size:24px;line-height:1.2;letter-spacing:-.02em;font-weight:800;margin-bottom:6px}
+    .detail-meta{font-size:13px;color:#667486;line-height:1.7;margin-bottom:10px}
+    .detail-meta a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+    .detail-badges{display:flex;gap:8px;flex-wrap:wrap}
+    .detail-body{padding:18px 20px 22px;display:grid;gap:16px}
+    .field{display:grid;gap:6px}
+    .field label{font-size:12px;font-weight:700;color:#445163}
+    .textarea{width:100%;min-width:0;padding:11px 12px;font-size:14px;line-height:1.65;background:#FBFCFD;border:1px solid #CBD5E1;border-radius:8px;outline:none;resize:vertical;min-height:90px}
+    .textarea:focus,.textarea:hover{border-color:#9AAABA}
+    .textarea:focus{border-color:#7FA4DD;box-shadow:0 0 0 4px rgba(31,94,255,.08);background:#fff}
+    .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .divider{height:1px;background:var(--line);margin:2px 0}
+    .section-label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#647386}
+    .activity-list{display:grid;gap:10px;max-height:280px;overflow:auto;padding-right:4px}
+    .activity{padding:12px 12px;border:1px solid #E3E8EE;border-radius:10px;background:#F9FAFB}
+    .activity-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
+    .activity-type{font-size:12px;font-weight:800;color:#2E3A48}
+    .activity-date{font-size:11px;color:#738194;white-space:nowrap}
+    .activity-text{font-size:13px;line-height:1.7;color:#5D6A79;white-space:pre-wrap}
+    .save-note{font-size:12px;color:#6A7787;min-height:1.2em}
+    .save-note.ok{color:#2A765B}
+
+    .footer{padding:26px 0 38px;color:#687686;font-size:13px;line-height:1.7}
+    .footer a{color:#4A6280;text-decoration:underline;text-underline-offset:3px}
+
+    @media (max-width: 1180px){ .layout{grid-template-columns:1fr} .drawer{position:static} .stats{grid-template-columns:repeat(3,minmax(0,1fr))} }
+    @media (max-width: 860px){ .filters{grid-template-columns:1fr 1fr} }
+    @media (max-width: 640px){
+      .wrap{width:min(100% - 32px,var(--max))} .stats{grid-template-columns:repeat(2,minmax(0,1fr))} .filters{grid-template-columns:1fr}
+      .detail-grid{grid-template-columns:1fr} .topbar-inner{align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <a class="brand" href="index.html" aria-label="Back to site">
+            <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h6"/></svg></span>
+            <span>[Company Name]</span>
+          </a>
+          <div class="crumb"><span>Outreach CRM</span><span aria-hidden="true">/</span><a href="index.html">Back to site</a></div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-secondary" id="export-btn">Export CSV</button>
+          <button type="button" class="btn btn-secondary" id="backup-btn">Backup data</button>
+          <label class="btn btn-secondary" for="import-input" style="cursor:pointer;">Import backup</label>
+          <input id="import-input" type="file" accept="application/json" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+          <button type="button" class="btn btn-primary" id="add-company-btn">Add company</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Local outreach tracker</p>
+          <h1>Indianapolis outreach CRM</h1>
+          <p class="sub">Track manufacturing and logistics prospects (target: 50&ndash;200 employees), who you messaged, what they said, and what happens next. Data saves in this browser. Export a backup before switching computers.</p>
+        </div>
+        <p class="head-note"><strong>Private by default.</strong> Nothing is sent to a server. Use Export CSV / Backup data to share or move your records.</p>
+      </div>
+
+      <div class="stats" aria-label="Pipeline stats">
+        <div class="stat"><span class="stat-label">Total companies</span><div class="stat-value" id="stat-total">0</div></div>
+        <div class="stat"><span class="stat-label">Not contacted</span><div class="stat-value" id="stat-not-contacted">0</div></div>
+        <div class="stat"><span class="stat-label">Contacted</span><div class="stat-value accent" id="stat-contacted">0</div></div>
+        <div class="stat"><span class="stat-label">Replied</span><div class="stat-value" id="stat-replied">0</div></div>
+        <div class="stat"><span class="stat-label">Meetings / Won</span><div class="stat-value good" id="stat-won">0</div></div>
+        <div class="stat"><span class="stat-label">Follow-ups due</span><div class="stat-value" id="stat-due">0</div></div>
+      </div>
+
+      <div class="layout">
+        <section class="panel" aria-labelledby="pipeline-heading">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="pipeline-heading">Companies</h2>
+              <p class="panel-sub">Click a row to open details, log a message, and update progress.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="reset-filters-btn">Reset filters</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="filters">
+              <div class="control">
+                <label for="filter-search">Search</label>
+                <input class="input" id="filter-search" type="search" placeholder="Company, contact, notes, city...">
+              </div>
+              <div class="control">
+                <label for="filter-industry">Industry</label>
+                <select class="select" id="filter-industry">
+                  <option value="all">All industries</option>
+                  <option value="Manufacturing">Manufacturing</option>
+                  <option value="Logistics">Logistics</option>
+                  <option value="Warehouse">Warehouse / Fulfillment</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="control">
+                <label for="filter-status">Status</label>
+                <select class="select" id="filter-status">
+                  <option value="all">All statuses</option>
+                  <option value="Not contacted">Not contacted</option>
+                  <option value="Contacted">Contacted</option>
+                  <option value="Replied">Replied</option>
+                  <option value="Meeting booked">Meeting booked</option>
+                  <option value="Won">Won</option>
+                  <option value="Lost">Lost</option>
+                </select>
+              </div>
+              <div class="control">
+                <label for="filter-fit">Fit</label>
+                <select class="select" id="filter-fit">
+                  <option value="all">All fit levels</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+              <div class="control">
+                <label for="filter-sort">Sort</label>
+                <select class="select" id="filter-sort">
+                  <option value="followup">Next follow-up</option>
+                  <option value="recent">Recently updated</option>
+                  <option value="name">Name A-Z</option>
+                  <option value="fit">Fit (High first)</option>
+                  <option value="status">Status</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-meta">
+              <div id="results-count">0 companies</div>
+              <div id="active-filters" class="muted"></div>
+            </div>
+
+            <div class="table-wrap" tabindex="0" aria-label="Companies table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Company</th>
+                    <th>Industry</th>
+                    <th>Size</th>
+                    <th>Contact</th>
+                    <th>Status</th>
+                    <th>Last contact</th>
+                    <th>Next follow-up</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="company-rows">
+                </tbody>
+              </table>
+            </div>
+            <div id="empty-state" class="empty" style="display:none; padding:22px 4px 6px;">No companies match these filters. Try clearing a filter or add a company.</div>
+          </div>
+        </section>
+
+        <aside class="panel drawer" aria-labelledby="detail-heading">
+          <div id="detail-empty" class="empty">
+            <strong style="display:block;color:var(--ink);margin-bottom:6px;">No company selected</strong>
+            Select a company from the list to view details, log outreach, and track progress.
+          </div>
+          <div id="detail-panel" style="display:none;">
+            <div class="detail-head">
+              <p class="eyebrow" style="margin-bottom:8px;">Company detail</p>
+              <h2 class="detail-name" id="detail-heading">Company</h2>
+              <div class="detail-meta" id="detail-meta"></div>
+              <div class="detail-badges" id="detail-badges"></div>
+            </div>
+            <div class="detail-body">
+              <div class="detail-grid">
+                <div class="field">
+                  <label for="detail-status">Status</label>
+                  <select class="select" id="detail-status">
+                    <option value="Not contacted">Not contacted</option>
+                    <option value="Contacted">Contacted</option>
+                    <option value="Replied">Replied</option>
+                    <option value="Meeting booked">Meeting booked</option>
+                    <option value="Won">Won</option>
+                    <option value="Lost">Lost</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="detail-fit">Fit</label>
+                  <select class="select" id="detail-fit">
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="detail-grid">
+                <div class="field">
+                  <label for="detail-contact-name">Contact name</label>
+                  <input class="input" id="detail-contact-name" type="text" placeholder="Who you reached out to">
+                </div>
+                <div class="field">
+                  <label for="detail-contact-title">Contact title</label>
+                  <input class="input" id="detail-contact-title" type="text" placeholder="Ops manager, owner, etc.">
+                </div>
+              </div>
+
+              <div class="detail-grid">
+                <div class="field">
+                  <label for="detail-contact-email">Contact email</label>
+                  <input class="input" id="detail-contact-email" type="email" placeholder="name@company.com">
+                </div>
+                <div class="field">
+                  <label for="detail-contact-phone">Phone</label>
+                  <input class="input" id="detail-contact-phone" type="text" placeholder="(317) 555-0000">
+                </div>
+              </div>
+
+              <div class="detail-grid">
+                <div class="field">
+                  <label for="detail-last-contact">Last contact date</label>
+                  <input class="input" id="detail-last-contact" type="date">
+                </div>
+                <div class="field">
+                  <label for="detail-next-followup">Next follow-up</label>
+                  <input class="input" id="detail-next-followup" type="date">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="detail-notes">Notes (pain points, what they said, next step)</label>
+                <textarea class="textarea" id="detail-notes" placeholder="Example: They said PO entry takes 2 hrs/day. Asked to follow up Tuesday with a simple example."></textarea>
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn-primary" id="save-detail-btn">Save changes</button>
+                <button type="button" class="btn btn-secondary" id="mark-contacted-btn">Mark contacted today</button>
+                <span class="save-note" id="save-note" aria-live="polite"></span>
+              </div>
+
+              <div class="divider"></div>
+
+              <div>
+                <p class="section-label" style="margin-bottom:10px;">Log outreach / reply</p>
+                <div class="detail-grid">
+                  <div class="field">
+                    <label for="activity-type">Type</label>
+                    <select class="select" id="activity-type">
+                      <option value="Email sent">Email sent</option>
+                      <option value="Call">Call</option>
+                      <option value="LinkedIn">LinkedIn</option>
+                      <option value="Voicemail">Voicemail</option>
+                      <option value="Reply received">Reply received</option>
+                      <option value="Meeting">Meeting</option>
+                      <option value="Note">Note</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="activity-date">Date</label>
+                    <input class="input" id="activity-date" type="date">
+                  </div>
+                </div>
+                <div class="field" style="margin-top:10px;">
+                  <label for="activity-text">What you sent / what they said</label>
+                  <textarea class="textarea" id="activity-text" placeholder="Log the message, reply, or outcome..." style="min-height:84px;"></textarea>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+                  <button type="button" class="btn btn-secondary" id="add-activity-btn">Add activity</button>
+                </div>
+              </div>
+
+              <div>
+                <p class="section-label" style="margin-bottom:10px;">Activity history</p>
+                <div class="activity-list" id="activity-list">
+                  <div class="muted" style="font-size:13px;">No activity yet.</div>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+              <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn-danger btn-sm" id="delete-company-btn">Delete company</button>
+                <span class="muted" style="font-size:12px;">Deletes this company from your local CRM.</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="footer">
+        <p><strong>[Company Name]</strong> outreach CRM. Local/private to this browser. <a href="index.html">Back to landing page</a>. <span class="muted">Tip: export a CSV after each outreach session.</span></p>
+      </footer>
+    </div>
+  </main>
+
+  <div id="company-modal" style="display:none; position:fixed; inset:0; background:rgba(23,28,34,.28); z-index:100; padding:24px; overflow:auto;">
+    <div role="dialog" aria-modal="true" aria-labelledby="company-modal-title" style="max-width:760px; margin:40px auto; background:#fff; border:1px solid #CCD6E2; border-radius:16px; box-shadow:0 20px 60px rgba(23,28,34,.18);">
+      <div style="padding:20px 22px; border-bottom:1px solid var(--line); display:flex; align-items:flex-start; justify-content:space-between; gap:16px;">
+        <div>
+          <p class="eyebrow" style="margin-bottom:8px;">New prospect</p>
+          <h2 id="company-modal-title" style="font-size:24px; line-height:1.2; letter-spacing:-.02em; font-weight:800;">Add a company</h2>
+          <p class="panel-sub">Add any Indianapolis-area manufacturing, logistics, warehouse, or related company.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-modal-btn">Close</button>
+      </div>
+      <div style="padding:20px 22px; display:grid; gap:14px;">
+        <div class="detail-grid">
+          <div class="field"><label for="new-name">Company name *</label><input class="input" id="new-name" type="text" placeholder="Company name"></div>
+          <div class="field"><label for="new-industry">Industry *</label>
+            <select class="select" id="new-industry">
+              <option value="Manufacturing">Manufacturing</option>
+              <option value="Logistics">Logistics</option>
+              <option value="Warehouse">Warehouse / Fulfillment</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div class="field"><label for="new-segment">Segment / what they do</label><input class="input" id="new-segment" type="text" placeholder="Metal fabrication, 3PL, food processing..."></div>
+          <div class="field"><label for="new-employees">Employee size</label><input class="input" id="new-employees" type="text" placeholder="e.g. 51-200"></div>
+        </div>
+        <div class="detail-grid">
+          <div class="field"><label for="new-city">City</label><input class="input" id="new-city" type="text" placeholder="Indianapolis"></div>
+          <div class="field"><label for="new-area">Area</label><input class="input" id="new-area" type="text" placeholder="Plainfield / Greenwood / Indy metro"></div>
+        </div>
+        <div class="detail-grid">
+          <div class="field"><label for="new-website">Website</label><input class="input" id="new-website" type="text" placeholder="https://"></div>
+          <div class="field"><label for="new-phone">Phone</label><input class="input" id="new-phone" type="text" placeholder="(317) 555-0000"></div>
+        </div>
+        <div class="detail-grid">
+          <div class="field"><label for="new-fit">Fit</label>
+            <select class="select" id="new-fit"><option value="High">High</option><option value="Medium" selected>Medium</option><option value="Low">Low</option></select>
+          </div>
+          <div class="field"><label for="new-status">Status</label>
+            <select class="select" id="new-status">
+              <option value="Not contacted" selected>Not contacted</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Replied">Replied</option>
+              <option value="Meeting booked">Meeting booked</option>
+              <option value="Won">Won</option>
+              <option value="Lost">Lost</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="new-notes">Notes</label><textarea class="textarea" id="new-notes" placeholder="Why this company is a fit, who to contact, etc." style="min-height:80px;"></textarea></div>
+        <div id="new-company-error" style="display:none;color:#A9443A;font-size:13px;font-weight:600;"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="create-company-btn">Add company</button>
+          <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="crm-data.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'signoff-crm-v1';
+      var seed = (window.CRM_SEED && Array.isArray(window.CRM_SEED.companies)) ? window.CRM_SEED : { meta: { version: 1 }, companies: [], activities: [] };
+
+      function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+      function uid(prefix) { return prefix + '-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
+      function todayISO() {
+        var d = new Date();
+        var off = d.getTimezoneOffset();
+        var local = new Date(d.getTime() - off * 60000);
+        return local.toISOString().slice(0, 10);
+      }
+      function nowISO() { return new Date().toISOString(); }
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function normalizeUrl(url) {
+        var u = String(url || '').trim();
+        if (!u) return '';
+        if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+        return u;
+      }
+      function displayDate(iso) {
+        if (!iso) return '';
+        var m = /^([0-9]{4})-([0-9]{2})-([0-9]{2})/.exec(String(iso));
+        if (!m) return String(iso);
+        var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        return months[Number(m[2]) - 1] + ' ' + Number(m[3]) + ', ' + m[1];
+      }
+      function isDue(iso) {
+        if (!iso) return false;
+        return String(iso).slice(0, 10) <= todayISO();
+      }
+
+      function normalizeCompany(c) {
+        var out = {
+          id: c.id || uid('c'),
+          name: String(c.name || '').trim(),
+          industry: c.industry || 'Other',
+          segment: c.segment || '',
+          employees: c.employees || '',
+          city: c.city || '',
+          state: c.state || 'IN',
+          area: c.area || '',
+          website: c.website || '',
+          phone: c.phone || '',
+          source: c.source || '',
+          fit: c.fit || 'Medium',
+          status: c.status || 'Not contacted',
+          contactName: c.contactName || '',
+          contactTitle: c.contactTitle || '',
+          contactEmail: c.contactEmail || '',
+          lastContact: c.lastContact || '',
+          nextFollowUp: c.nextFollowUp || '',
+          notes: c.notes || '',
+          createdAt: c.createdAt || nowISO(),
+          updatedAt: c.updatedAt || nowISO()
+        };
+        return out;
+      }
+
+      function loadData() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.companies)) {
+              return {
+                meta: parsed.meta || clone(seed.meta || {}),
+                companies: parsed.companies.map(normalizeCompany),
+                activities: Array.isArray(parsed.activities) ? parsed.activities : []
+              };
+            }
+          }
+        } catch (e) { /* ignore */ }
+        return {
+          meta: clone(seed.meta || { version: 1 }),
+          companies: (seed.companies || []).map(normalizeCompany),
+          activities: Array.isArray(seed.activities) ? clone(seed.activities) : []
+        };
+      }
+
+      var state = {
+        data: loadData(),
+        selectedId: null,
+        filters: { search: '', industry: 'all', status: 'all', fit: 'all', sort: 'followup' }
+      };
+
+      function saveData() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+      }
+
+      function getCompany(id) {
+        return state.data.companies.find(function (c) { return c.id === id; }) || null;
+      }
+
+      function getActivities(companyId) {
+        return state.data.activities
+          .filter(function (a) { return a.companyId === companyId; })
+          .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')) || String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+      }
+
+      function touchCompany(company) {
+        company.updatedAt = nowISO();
+      }
+
+      /* Elements */
+      var rowsEl = document.getElementById('company-rows');
+      var resultsCountEl = document.getElementById('results-count');
+      var activeFiltersEl = document.getElementById('active-filters');
+      var emptyStateEl = document.getElementById('empty-state');
+      var searchEl = document.getElementById('filter-search');
+      var industryEl = document.getElementById('filter-industry');
+      var statusEl = document.getElementById('filter-status');
+      var fitEl = document.getElementById('filter-fit');
+      var sortEl = document.getElementById('filter-sort');
+
+      function statusClass(status) { return 'status-' + String(status || '').replace(/[^a-z0-9]+/gi, '-'); }
+      function fitClass(fit) { return 'fit-' + String(fit || '').replace(/[^a-z0-9]+/gi, '-'); }
+
+      function matchesFilters(c) {
+        var q = state.filters.search.trim().toLowerCase();
+        if (state.filters.industry !== 'all') {
+          if (state.filters.industry === 'Warehouse') {
+            if (!(c.industry === 'Warehouse' || c.industry === 'Logistics' || /warehouse|fulfillment/i.test(c.segment || ''))) { /* allow logistics/warehouse bucket */ }
+            if (!(c.industry === 'Warehouse' || /warehouse|fulfillment/i.test(c.segment || '') || c.segment.toLowerCase().indexOf('3pl') >= 0 && /warehouse|fulfillment/i.test(c.segment || ''))) {
+              // simpler: Warehouse filter shows Warehouse industry OR segment mentions warehouse/fulfillment
+            }
+          }
+          if (state.filters.industry === 'Warehouse') {
+            var isWarehouse = c.industry === 'Warehouse' || /warehouse|fulfillment/i.test((c.segment || '') + ' ' + (c.industry || ''));
+            if (!isWarehouse) return false;
+          } else if (c.industry !== state.filters.industry) {
+            return false;
+          }
+        }
+        if (state.filters.status !== 'all' && c.status !== state.filters.status) return false;
+        if (state.filters.fit !== 'all' && c.fit !== state.filters.fit) return false;
+        if (q) {
+          var hay = [c.name,c.segment,c.city,c.area,c.contactName,c.contactTitle,c.contactEmail,c.notes,c.status,c.industry,c.website].join(' ').toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      }
+
+      function sortCompanies(list) {
+        var arr = list.slice();
+        var fitRank = { High: 0, Medium: 1, Low: 2 };
+        var statusRank = { 'Not contacted': 0, 'Contacted': 1, 'Replied': 2, 'Meeting booked': 3, 'Won': 4, 'Lost': 5 };
+        arr.sort(function (a, b) {
+          if (state.filters.sort === 'name') return a.name.localeCompare(b.name);
+          if (state.filters.sort === 'fit') return (fitRank[a.fit] ?? 9) - (fitRank[b.fit] ?? 9) || a.name.localeCompare(b.name);
+          if (state.filters.sort === 'status') return (statusRank[a.status] ?? 9) - (statusRank[b.status] ?? 9) || a.name.localeCompare(b.name);
+          if (state.filters.sort === 'recent') return String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''));
+          // followup: due/soonest first, then no-date, then name
+          var af = a.nextFollowUp || '9999-99-99';
+          var bf = b.nextFollowUp || '9999-99-99';
+          // overdue/today first
+          var aDue = a.nextFollowUp ? (isDue(a.nextFollowUp) ? '0' : '1') : '2';
+          var bDue = b.nextFollowUp ? (isDue(b.nextFollowUp) ? '0' : '1') : '2';
+          if (aDue !== bDue) return aDue.localeCompare(bDue);
+          if (af !== bf) return af.localeCompare(bf);
+          return (fitRank[a.fit] ?? 9) - (fitRank[b.fit] ?? 9) || a.name.localeCompare(b.name);
+        });
+        return arr;
+      }
+
+      function renderStats() {
+        var companies = state.data.companies;
+        var total = companies.length;
+        var notContacted = companies.filter(function (c) { return c.status === 'Not contacted'; }).length;
+        var contacted = companies.filter(function (c) { return c.status === 'Contacted'; }).length;
+        var replied = companies.filter(function (c) { return c.status === 'Replied'; }).length;
+        var won = companies.filter(function (c) { return c.status === 'Meeting booked' || c.status === 'Won'; }).length;
+        var due = companies.filter(function (c) { return c.nextFollowUp && isDue(c.nextFollowUp) && c.status !== 'Won' && c.status !== 'Lost'; }).length;
+        document.getElementById('stat-total').textContent = String(total);
+        document.getElementById('stat-not-contacted').textContent = String(notContacted);
+        document.getElementById('stat-contacted').textContent = String(contacted);
+        document.getElementById('stat-replied').textContent = String(replied);
+        document.getElementById('stat-won').textContent = String(won);
+        document.getElementById('stat-due').textContent = String(due);
+      }
+
+      function renderTable() {
+        var filtered = sortCompanies(state.data.companies.filter(matchesFilters));
+        resultsCountEl.textContent = filtered.length + (filtered.length === 1 ? ' company' : ' companies');
+        var active = [];
+        if (state.filters.search) active.push('search: "' + state.filters.search + '"');
+        if (state.filters.industry !== 'all') active.push('industry: ' + state.filters.industry);
+        if (state.filters.status !== 'all') active.push('status: ' + state.filters.status);
+        if (state.filters.fit !== 'all') active.push('fit: ' + state.filters.fit);
+        activeFiltersEl.textContent = active.length ? ('Filtered by ' + active.join(', ')) : 'Showing all companies';
+
+        rowsEl.innerHTML = '';
+        if (!filtered.length) {
+          emptyStateEl.style.display = 'block';
+          return;
+        }
+        emptyStateEl.style.display = 'none';
+
+        filtered.forEach(function (c) {
+          var tr = document.createElement('tr');
+          tr.dataset.id = c.id;
+          if (c.id === state.selectedId) tr.className = 'selected';
+          var contact = c.contactName ? (escapeHtml(c.contactName) + (c.contactTitle ? '<div class="company-sub">' + escapeHtml(c.contactTitle) + '</div>' : '')) : '<span class="muted">?</span>';
+          var follow = c.nextFollowUp ? escapeHtml(displayDate(c.nextFollowUp)) : '<span class="muted">?</span>';
+          if (c.nextFollowUp && isDue(c.nextFollowUp) && c.status !== 'Won' && c.status !== 'Lost') {
+            follow = '<span style="color:#B35E12;font-weight:700;">' + escapeHtml(displayDate(c.nextFollowUp)) + ' (due)</span>';
+          }
+          var last = c.lastContact ? escapeHtml(displayDate(c.lastContact)) : '<span class="muted">?</span>';
+          var website = c.website ? '<a href="' + escapeHtml(normalizeUrl(c.website)) + '" target="_blank" rel="noopener noreferrer">Website</a>' : '';
+          tr.innerHTML =
+            '<td class="company-cell">' +
+              '<div class="company-name">' + escapeHtml(c.name) + '</div>' +
+              '<div class="company-sub">' + escapeHtml([c.segment, c.area || c.city].filter(Boolean).join(' ? ')) + (website ? ' ? ' + website : '') + '</div>' +
+            '</td>' +
+            '<td>' + escapeHtml(c.industry) + '</td>' +
+            '<td><span class="muted">' + escapeHtml(c.employees || '?') + '</span></td>' +
+            '<td>' + contact + '</td>' +
+            '<td><span class="pill ' + statusClass(c.status) + '">' + escapeHtml(c.status) + '</span> <span class="pill ' + fitClass(c.fit) + '" style="margin-left:4px;">' + escapeHtml(c.fit) + '</span></td>' +
+            '<td>' + last + '</td>' +
+            '<td>' + follow + '</td>' +
+            '<td><div class="row-actions"><button type="button" class="link-btn" data-action="open" data-id="' + escapeHtml(c.id) + '">Open</button></div></td>';
+          tr.addEventListener('click', function (e) {
+            if (e.target && e.target.closest && e.target.closest('a')) return;
+            selectCompany(c.id);
+          });
+          rowsEl.appendChild(tr);
+        });
+      }
+
+      /* Detail panel */
+      var detailEmpty = document.getElementById('detail-empty');
+      var detailPanel = document.getElementById('detail-panel');
+      var detailName = document.getElementById('detail-heading');
+      var detailMeta = document.getElementById('detail-meta');
+      var detailBadges = document.getElementById('detail-badges');
+      var saveNote = document.getElementById('save-note');
+
+      var dStatus = document.getElementById('detail-status');
+      var dFit = document.getElementById('detail-fit');
+      var dContactName = document.getElementById('detail-contact-name');
+      var dContactTitle = document.getElementById('detail-contact-title');
+      var dContactEmail = document.getElementById('detail-contact-email');
+      var dContactPhone = document.getElementById('detail-contact-phone');
+      var dLastContact = document.getElementById('detail-last-contact');
+      var dNextFollowUp = document.getElementById('detail-next-followup');
+      var dNotes = document.getElementById('detail-notes');
+
+      function selectCompany(id) {
+        state.selectedId = id;
+        renderTable();
+        renderDetail();
+      }
+
+      function clearSaveNote() { saveNote.textContent = ''; saveNote.className = 'save-note'; }
+      function showSaveNote(msg, ok) { saveNote.textContent = msg; saveNote.className = 'save-note' + (ok ? ' ok' : ''); setTimeout(clearSaveNote, 2200); }
+
+      function renderDetail() {
+        var c = getCompany(state.selectedId);
+        if (!c) {
+          detailEmpty.style.display = 'block';
+          detailPanel.style.display = 'none';
+          return;
+        }
+        detailEmpty.style.display = 'none';
+        detailPanel.style.display = 'block';
+        detailName.textContent = c.name;
+        var metaParts = [];
+        if (c.segment) metaParts.push(escapeHtml(c.segment));
+        if (c.area || c.city) metaParts.push(escapeHtml([c.city, c.state].filter(Boolean).join(', ') + (c.area && c.area !== c.city ? ' (' + c.area + ')' : '')));
+        if (c.employees) metaParts.push(escapeHtml(c.employees + ' employees'));
+        if (c.website) {
+          var u = normalizeUrl(c.website);
+          metaParts.push('<a href="' + escapeHtml(u) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(u.replace(/^https?:\/\//i,'').replace(/\/$/,'')) + '</a>');
+        }
+        if (c.source) metaParts.push('<span class="muted">Source: ' + escapeHtml(c.source) + '</span>');
+        detailMeta.innerHTML = metaParts.join(' &middot; ');
+        detailBadges.innerHTML = '<span class="pill ' + statusClass(c.status) + '">' + escapeHtml(c.status) + '</span>' +
+          '<span class="pill ' + fitClass(c.fit) + '">Fit: ' + escapeHtml(c.fit) + '</span>' +
+          '<span class="pill" style="background:#F7F8FA;border-color:#E3E7EC;color:#5E6B7A;">' + escapeHtml(c.industry) + '</span>';
+
+        dStatus.value = c.status;
+        dFit.value = c.fit;
+        dContactName.value = c.contactName || '';
+        dContactTitle.value = c.contactTitle || '';
+        dContactEmail.value = c.contactEmail || '';
+        dContactPhone.value = c.phone || '';
+        dLastContact.value = c.lastContact || '';
+        dNextFollowUp.value = c.nextFollowUp || '';
+        dNotes.value = c.notes || '';
+        renderActivities();
+        clearSaveNote();
+      }
+
+      function renderActivities() {
+        var list = document.getElementById('activity-list');
+        var items = getActivities(state.selectedId);
+        if (!items.length) {
+          list.innerHTML = '<div class="muted" style="font-size:13px;">No activity yet. Log the first message or call.</div>';
+          return;
+        }
+        list.innerHTML = items.map(function (a) {
+          return '<div class="activity">' +
+            '<div class="activity-top">' +
+              '<div class="activity-type">' + escapeHtml(a.type || 'Activity') + '</div>' +
+              '<div class="activity-date">' + escapeHtml(displayDate(a.date || a.createdAt)) + '</div>' +
+            '</div>' +
+            '<div class="activity-text">' + escapeHtml(a.text || '') + '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function readDetailIntoCompany(c) {
+        c.status = dStatus.value;
+        c.fit = dFit.value;
+        c.contactName = dContactName.value.trim();
+        c.contactTitle = dContactTitle.value.trim();
+        c.contactEmail = dContactEmail.value.trim();
+        c.phone = dContactPhone.value.trim();
+        c.lastContact = dLastContact.value;
+        c.nextFollowUp = dNextFollowUp.value;
+        c.notes = dNotes.value.trim();
+        touchCompany(c);
+      }
+
+      /* Events */
+      searchEl.addEventListener('input', function () { state.filters.search = searchEl.value; renderTable(); });
+      industryEl.addEventListener('change', function () { state.filters.industry = industryEl.value; renderTable(); });
+      statusEl.addEventListener('change', function () { state.filters.status = statusEl.value; renderTable(); });
+      fitEl.addEventListener('change', function () { state.filters.fit = fitEl.value; renderTable(); });
+      sortEl.addEventListener('change', function () { state.filters.sort = sortEl.value; renderTable(); });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', function () {
+        state.filters = { search: '', industry: 'all', status: 'all', fit: 'all', sort: 'followup' };
+        searchEl.value = ''; industryEl.value = 'all'; statusEl.value = 'all'; fitEl.value = 'all'; sortEl.value = 'followup';
+        renderTable();
+      });
+
+      document.getElementById('save-detail-btn').addEventListener('click', function () {
+        var c = getCompany(state.selectedId);
+        if (!c) return;
+        readDetailIntoCompany(c);
+        saveData();
+        renderStats();
+        renderTable();
+        renderDetail();
+        showSaveNote('Saved.', true);
+      });
+
+      document.getElementById('mark-contacted-btn').addEventListener('click', function () {
+        var c = getCompany(state.selectedId);
+        if (!c) return;
+        readDetailIntoCompany(c);
+        c.lastContact = todayISO();
+        if (c.status === 'Not contacted') c.status = 'Contacted';
+        if (!c.nextFollowUp) {
+          var d = new Date(); d.setDate(d.getDate() + 3);
+          var off = d.getTimezoneOffset(); var local = new Date(d.getTime() - off * 60000);
+          c.nextFollowUp = local.toISOString().slice(0,10);
+        }
+        touchCompany(c);
+        saveData();
+        renderStats();
+        renderTable();
+        renderDetail();
+        showSaveNote('Marked contacted today.', true);
+      });
+
+      document.getElementById('add-activity-btn').addEventListener('click', function () {
+        var c = getCompany(state.selectedId);
+        if (!c) return;
+        var text = document.getElementById('activity-text').value.trim();
+        if (!text) { showSaveNote('Add a message or note first.', false); document.getElementById('activity-text').focus(); return; }
+        var type = document.getElementById('activity-type').value;
+        var date = document.getElementById('activity-date').value || todayISO();
+        var item = { id: uid('a'), companyId: c.id, type: type, date: date, text: text, createdAt: nowISO() };
+        state.data.activities.push(item);
+        // sensible status bumps
+        if (type === 'Reply received' && (c.status === 'Not contacted' || c.status === 'Contacted')) c.status = 'Replied';
+        if (type === 'Meeting' && c.status !== 'Won' && c.status !== 'Lost') c.status = 'Meeting booked';
+        if ((type === 'Email sent' || type === 'Call' || type === 'LinkedIn' || type === 'Voicemail') && c.status === 'Not contacted') c.status = 'Contacted';
+        if (!c.lastContact || date >= c.lastContact) c.lastContact = date;
+        touchCompany(c);
+        saveData();
+        document.getElementById('activity-text').value = '';
+        renderStats();
+        renderTable();
+        renderDetail();
+        showSaveNote('Activity added.', true);
+      });
+
+      document.getElementById('delete-company-btn').addEventListener('click', function () {
+        var c = getCompany(state.selectedId);
+        if (!c) return;
+        var ok = window.confirm('Delete "' + c.name + '" from this CRM? This only removes it from your local browser data.');
+        if (!ok) return;
+        state.data.companies = state.data.companies.filter(function (x) { return x.id !== c.id; });
+        state.data.activities = state.data.activities.filter(function (a) { return a.companyId !== c.id; });
+        state.selectedId = null;
+        saveData();
+        renderStats();
+        renderTable();
+        renderDetail();
+      });
+
+      /* Export / backup */
+      function downloadBlob(filename, content, type) {
+        var blob = new Blob([content], { type: type });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 0);
+      }
+
+      function toCsvValue(v) {
+        var s = String(v == null ? '' : v);
+        if (/[",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+
+      document.getElementById('export-btn').addEventListener('click', function () {
+        var cols = ['name','industry','segment','employees','city','area','website','phone','fit','status','contactName','contactTitle','contactEmail','lastContact','nextFollowUp','notes','source'];
+        var lines = [cols.join(',')];
+        sortCompanies(state.data.companies).forEach(function (c) {
+          lines.push(cols.map(function (k) { return toCsvValue(c[k]); }).join(','));
+        });
+        downloadBlob('indianapolis-outreach-crm.csv', lines.join('\n'), 'text/csv;charset=utf-8;');
+      });
+
+      document.getElementById('backup-btn').addEventListener('click', function () {
+        downloadBlob('indianapolis-outreach-crm-backup.json', JSON.stringify(state.data, null, 2), 'application/json');
+      });
+
+      document.getElementById('import-input').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var parsed = JSON.parse(String(reader.result || ''));
+            if (!parsed || !Array.isArray(parsed.companies)) throw new Error('Invalid backup file');
+            var ok = window.confirm('Import this backup? It will replace the CRM data currently stored in this browser.');
+            if (!ok) return;
+            state.data = {
+              meta: parsed.meta || clone(seed.meta || {}),
+              companies: parsed.companies.map(normalizeCompany),
+              activities: Array.isArray(parsed.activities) ? parsed.activities : []
+            };
+            state.selectedId = state.data.companies[0] ? state.data.companies[0].id : null;
+            saveData();
+            renderStats();
+            renderTable();
+            renderDetail();
+          } catch (err) {
+            window.alert('Could not import that file. Please choose a valid CRM backup JSON file.');
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      /* Modal */
+      var modal = document.getElementById('company-modal');
+      function openModal() {
+        modal.style.display = 'block';
+        document.getElementById('new-name').focus();
+      }
+      function closeModal() {
+        modal.style.display = 'none';
+        document.getElementById('new-company-error').style.display = 'none';
+        ['new-name','new-segment','new-employees','new-city','new-area','new-website','new-phone','new-notes'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; });
+        document.getElementById('new-industry').value = 'Manufacturing';
+        document.getElementById('new-fit').value = 'Medium';
+        document.getElementById('new-status').value = 'Not contacted';
+      }
+      document.getElementById('add-company-btn').addEventListener('click', openModal);
+      document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+      document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.style.display === 'block') closeModal(); });
+
+      document.getElementById('create-company-btn').addEventListener('click', function () {
+        var name = document.getElementById('new-name').value.trim();
+        var err = document.getElementById('new-company-error');
+        if (!name) { err.textContent = 'Company name is required.'; err.style.display = 'block'; document.getElementById('new-name').focus(); return; }
+        err.style.display = 'none';
+        var company = normalizeCompany({
+          id: uid('c'),
+          name: name,
+          industry: document.getElementById('new-industry').value,
+          segment: document.getElementById('new-segment').value.trim(),
+          employees: document.getElementById('new-employees').value.trim() || '51-200',
+          city: document.getElementById('new-city').value.trim() || 'Indianapolis',
+          state: 'IN',
+          area: document.getElementById('new-area').value.trim(),
+          website: document.getElementById('new-website').value.trim(),
+          phone: document.getElementById('new-phone').value.trim(),
+          fit: document.getElementById('new-fit').value,
+          status: document.getElementById('new-status').value,
+          notes: document.getElementById('new-notes').value.trim(),
+          source: 'Manual',
+          createdAt: nowISO(),
+          updatedAt: nowISO()
+        });
+        state.data.companies.unshift(company);
+        saveData();
+        closeModal();
+        state.selectedId = company.id;
+        renderStats();
+        renderTable();
+        renderDetail();
+      });
+
+      /* Init */
+      document.getElementById('activity-date').value = todayISO();
+      if (!state.selectedId && state.data.companies.length) {
+        // default to first due/high-fit/needs-contact
+        var sorted = sortCompanies(state.data.companies.slice());
+        state.selectedId = sorted[0].id;
+      }
+      renderStats();
+      renderTable();
+      renderDetail();
+    })();
+  </script>
+</body>
+</html>
